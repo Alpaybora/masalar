@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 7 · 29 Kasım 2026
+
+Tavlalar deposundaki mağaza ve menü iyileştirmeleri denetlendi; eksik kalan tek parça alındı.
+
+- **cekirdek** (`shell.js`): Oyun Ağı vitrini. Mağazada Öne çıkan ve Keşfet sekmelerinin en üstünde "Diğer oyunları oyna, inci kazan" kartı (ödüller, toplam inci, "Oyunlara bak"). Keşfet sekmesinde oyunun kendi rafları gösterilmez. Tavlalar `kit/shell.js` ile aynı kod.
+- **duzen** (`ortak-duzen.css`): vitrin kartının görünümü (tavlalar `gorunum.css` bölüm 7).
+- **cekirdek** (`lang/en.js`): beş yeni metnin İngilizcesi.
+- Alınmayanlar: dönem vitrini (`kit/donem.js`; her oyun kendi dönem tasarımlarını ister) ve dil paketi (`kit/diller.js`; tavlaların `kur.py` betiği üretir).
+
+Kurulduğu yerler: Bizingo, İzkapan.
+
 ## 6 · 29 Kasım 2026
 
 - **seramik** (yeni modül): seramik taşlar ortak depoya girdi; önceden yalnız İzkapan'ın deposundaydı. 12 üstten görsel (`{oyun}/img/seramik/<ad>.webp`) ve 3B paket (`{oyun}/glb/seramik.json`, köşe rengisiz sürüm). Görsel ve renkler tavlalar deposundaki taşlarla aynı (5. takımda koyu yeşim #0C4430). Kaynak ve üretim hattı: tavlalar `uretim/seramik-taslar`.

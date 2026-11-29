@@ -183,3 +183,26 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   .top #bShop.purse .pl{display:inline!important}
 }
 #sheet .bal{align-self:flex-start}   /* bakiye rozeti içeriği kadar geniş */
+
+/* ---------- 7. Oyun Ağı vitrini: "Diğer oyunları oyna, inci kazan" (Öne çıkan ve Keşfet'in en üstü, 29 Kasım 2026) ---------- */
+#sheet .agvit{flex:none;position:relative;overflow:hidden;margin:2px 0 14px;padding:14px 14px 12px;border-radius:16px;color:#fff8ea;
+  background:radial-gradient(120% 140% at 0% 0%,#3a6ad0 0%,rgba(58,106,208,0) 55%),radial-gradient(120% 140% at 100% 100%,#b23a7a 0%,rgba(178,58,122,0) 55%),linear-gradient(135deg,#1c2350 0%,#2b1a48 100%);
+  border:1px solid rgba(255,220,140,.55);box-shadow:0 4px 0 #0d0f26,0 10px 22px rgba(30,20,70,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+#sheet .agvit::after{content:"";position:absolute;top:-40%;bottom:-40%;width:30%;left:-50%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.22),rgba(255,255,255,0));animation:g3parilti 4.2s ease-in-out infinite;pointer-events:none}
+#sheet .agvit .agv-ust{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+#sheet .agvit .agv-ust b{font-size:18px;font-weight:900;line-height:1.2;letter-spacing:.01em;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+#sheet .agvit .agv-ust b::before{content:"🎮 "}
+#sheet .agvit .agv-rozet{flex:none;display:inline-flex;align-items:center;gap:4px;padding:5px 10px;border-radius:999px;font-weight:900;font-size:16px;color:var(--g3-ink);
+  background:linear-gradient(180deg,var(--g3-gold1),var(--g3-gold2) 55%,var(--g3-gold3));box-shadow:0 3px 0 var(--g3-gold4),inset 0 1px 0 rgba(255,255,255,.7);animation:g3nabiz 2.8s ease-in-out infinite}
+#sheet .agvit .agv-rozet.bitti{background:linear-gradient(180deg,#9fe6b8,#3fae6a);box-shadow:0 3px 0 #1d5e36;animation:none}
+#sheet .agvit ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+#sheet .agvit li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;line-height:1.3;padding:6px 9px;border-radius:10px;background:rgba(255,255,255,.1)}
+#sheet .agvit li>i:first-child{flex:none}
+#sheet .agvit li.bitti{opacity:.62;text-decoration:line-through;text-decoration-color:rgba(255,255,255,.5)}
+#sheet .agvit li .ok,#sheet .agvit .agv-rozet .ok{font-style:normal;font-weight:900;color:#9fe6b8}
+#sheet .agvit .agv-rozet.bitti .ok{color:#0e3a20}
+#sheet .agvit .agv-btn{position:relative;z-index:1;width:100%;margin-top:10px;min-height:46px;font-size:16px;font-weight:900;color:var(--g3-ink);border:1px solid #fff0bf;
+  background:linear-gradient(180deg,var(--g3-gold1),var(--g3-gold2) 55%,var(--g3-gold3));box-shadow:0 4px 0 var(--g3-gold4),0 6px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.7)}
+#sheet .agvit .agv-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--g3-gold4)}
+@media (prefers-reduced-motion:reduce){#sheet .agvit::after,#sheet .agvit .agv-rozet{animation:none}}

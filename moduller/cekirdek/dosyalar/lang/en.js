@@ -536,5 +536,10 @@ addLang("en", {
  "Ya da bir inci paketi seç:": "Or choose a pearl pack:",
  "Bedava inci": "Free pearls",
  "Bugün {0} hakkın kaldı": "{0} left today",
- "Reklam izle": "Watch an ad"
+ "Reklam izle": "Watch an ad",
+ "Diğer oyunları oyna, inci kazan": "Play our other games, earn pearls",
+ "Yeni oyunumuzu kur: oyun başına +{0}": "Install a new game of ours: +{0} per game",
+ "Bütün oyunlarımızın kurulum ödülü alındı": "Install rewards claimed for all our games",
+ "Bugün başka bir oyunumuzu aç: +{0}": "Open another of our games today: +{0}",
+ "Bugün başka bir oyunumuzda maç bitir: +{0}": "Finish a match in another of our games today: +{0}"
 });
