@@ -18,7 +18,7 @@ masalar/
 ├── kur.js             ← kurulum betiği
 ├── oyunlar.json       ← masa oyunlarının kaydı
 ├── SURUM, DEGISIKLIKLER.md
-├── moduller/          ← betikle kurulan ortak parçalar (ag, cekirdek, duzen)
+├── moduller/          ← betikle kurulan ortak parçalar (ag, cekirdek, duzen, seramik)
 ├── test/kur-test.js   ← betiğin sınaması
 ├── js/                ← Tintema çekirdeği (başvuru kopyası)
 │   ├── config.js      ← yapılandırma şablonu (oyuna özgü değerler boş)
@@ -47,6 +47,7 @@ Her oyun kökündeki `masalar.json` ile hangi modülü istediğini ve klasör yo
 | `ag` | Alpaybora Oyun Ağı (`js/alpaybora-network.js`) ve yerel ayar betiği (`ag_yerel.py`) | Tintema, İzkapan, Bizingo |
 | `cekirdek` | Kit çekirdeği: kabuk, ekonomi, mağaza iskeleti, görevler, Kulüp, ölçüm, günün bulmacası, 48 dilde çekirdek metni (66 dosya) | Bizingo, İzkapan (hepsi) |
 | `duzen` | Dikey telefon düzeni, puan kutusunda seviye, okunur mağaza | Bizingo |
+| `seramik` | Seramik taşlar: 6 takım (12 taş) üstten görsel ve gerçek 3B model paketi (`img/seramik/`, `glb/seramik.json`); kaynak tavlalar `uretim/seramik-taslar` | İzkapan |
 
 ## İki çekirdek
 

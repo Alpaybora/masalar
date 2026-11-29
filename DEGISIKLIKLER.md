@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 6 · 29 Kasım 2026
+
+- **seramik** (yeni modül): seramik taşlar ortak depoya girdi; önceden yalnız İzkapan'ın deposundaydı. 12 üstten görsel (`{oyun}/img/seramik/<ad>.webp`) ve 3B paket (`{oyun}/glb/seramik.json`, köşe rengisiz sürüm). Görsel ve renkler tavlalar deposundaki taşlarla aynı (5. takımda koyu yeşim #0C4430). Kaynak ve üretim hattı: tavlalar `uretim/seramik-taslar`.
+- İzkapan: `masalar.json` seramik modülünü ister; eski kopyalar (`game/img/tas/izk_tas_sr_*.webp`, `game/glb/c1.json`) kalktı, taş satırları yeni yolları kullanır.
+
 ## 5 · 29 Kasım 2026
 
 - **cekirdek**: reklamla bedava inci çekirdeğe taşındı (önceden üç tavla oyununda ayrı kopya). `Kit.eco.cfg.adInci = { n: 3, gun: 3 }` (reklam başına 3 inci, günde 3 kez), `Kit.eco.adInciKalan()`, çarşı satırı `Kit.shell.bedavaInci()` ve `reklam-inci` eylemi. Sayaç eski kayıt alanını (`rec.adInci`) kullanır. Tam sürümde ve reklam yokken görünmez.

@@ -1,0 +1,58 @@
+{
+ "aciklama": "Seramik taşlar: 6 takım (12 taş) el sırlı seramik disk; altın, gümüş ya da bakır halka, ortada seramik süs taşı. Üstten görsel (256 px WebP) ve gerçek 3B model paketi (meshopt + WebP, köşe rengisiz sürüm: masa oyunlarının 3B tahtası modeli birleştirirken COLOR_0'ı siler). Kaynak ve üretim hattı: Alpaybora/tavlalar uretim/seramik-taslar (tavla oyunları aynı taşları köşe renkli paketle satar).",
+ "dosyalar": [
+  {
+   "kaynak": "seramik.json",
+   "hedef": "{oyun}/glb/seramik.json"
+  },
+  {
+   "kaynak": "img/buz_porselen.webp",
+   "hedef": "{oyun}/img/seramik/buz_porselen.webp"
+  },
+  {
+   "kaynak": "img/deniz_camgobegi.webp",
+   "hedef": "{oyun}/img/seramik/deniz_camgobegi.webp"
+  },
+  {
+   "kaynak": "img/erguvan_sedef.webp",
+   "hedef": "{oyun}/img/seramik/erguvan_sedef.webp"
+  },
+  {
+   "kaynak": "img/gece_mercani.webp",
+   "hedef": "{oyun}/img/seramik/gece_mercani.webp"
+  },
+  {
+   "kaynak": "img/gunbatimi_kehribar.webp",
+   "hedef": "{oyun}/img/seramik/gunbatimi_kehribar.webp"
+  },
+  {
+   "kaynak": "img/iznik_fildisi.webp",
+   "hedef": "{oyun}/img/seramik/iznik_fildisi.webp"
+  },
+  {
+   "kaynak": "img/mercan_seramik.webp",
+   "hedef": "{oyun}/img/seramik/mercan_seramik.webp"
+  },
+  {
+   "kaynak": "img/obsidyen_bakir.webp",
+   "hedef": "{oyun}/img/seramik/obsidyen_bakir.webp"
+  },
+  {
+   "kaynak": "img/opal_bahce.webp",
+   "hedef": "{oyun}/img/seramik/opal_bahce.webp"
+  },
+  {
+   "kaynak": "img/safir_lacivert.webp",
+   "hedef": "{oyun}/img/seramik/safir_lacivert.webp"
+  },
+  {
+   "kaynak": "img/toprak_karisimi.webp",
+   "hedef": "{oyun}/img/seramik/toprak_karisimi.webp"
+  },
+  {
+   "kaynak": "img/yesim_sir.webp",
+   "hedef": "{oyun}/img/seramik/yesim_sir.webp"
+  }
+ ],
+ "oyunda": "Taş kataloğuna 6 satır: img 'seramik/<ad>' (oyunun görsel yolu bu biçimi game/img/seramik/<ad>.webp olarak çözer), glb 'game/glb/seramik.json#<ad>'. Takımlar ve renkler: tavlalar uretim/seramik-taslar/seramik.py. İzkapan: g: 'sera', ızgara rafı ve ücretli paket tas_seramik (izkapan_ekle.py)."
+}
