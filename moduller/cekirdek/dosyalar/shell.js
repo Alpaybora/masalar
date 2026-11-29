@@ -386,6 +386,13 @@
   }
   Kit.on('eksik-ag', () => { eksikYine = null; S.shopCat = 'ag'; showShop('', true); });
   S.eksik = showEksik;
+  // Reklamla bedava inci (oyunlardan çekirdeğe taşındı, 29 Kasım 2026). Oyun çarşısında S.bedavaInci() ile gösterir; tam sürümde ya da reklam yokken boş.
+  S.bedavaInci = function () {
+    if (E.p.full || !Kit.reklamVar()) return '';
+    const k = E.adInciKalan();
+    return '<div class="fld"><span>' + tx('Bedava inci') + '</span><div class="shop"><div class="it"><i class="inci big"></i><div class="tx"><b>+' + E.cfg.adInci.n + ' <i class="inci"></i></b><small>' + tx('Bugün {0} hakkın kaldı', k) + '</small></div><button class="btn sm" data-act="reklam-inci" type="button"' + (k > 0 ? '' : ' disabled') + '>' + tx('Reklam izle') + '</button></div></div></div>';
+  };
+  Kit.on('reklam-inci', () => { if (E.adInciKalan() > 0) Kit.showAd(() => { E.p.rec.adInci.n++; E.earn('inci', E.cfg.adInci.n); E.save(); showShop(); }); });
   Kit.on('eksik-al', b => { const p = E.cfg.products[+b.dataset.val], need = eksikNeed, yine = eksikYine, geri = eksikGeri; if (!p) return;
     E.purchase(p, ok => {
       if (!ok) { showEksik(need, yine, geri, true); return; }

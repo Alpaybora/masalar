@@ -19,6 +19,7 @@
     ads: { quiet: 3, gapEarly: 3, earlyUntil: 20, gap: 2, daily: 6, secs: 5, winPct: 25, backPct: 30 },
     pack: { akce: 200, inci: 10 },               // inciyle akçe paketi
     aid: 30,                                     // akçesi biten oyuncuya reklamla verilen akçe
+    adInci: { n: 3, gun: 3 },                    // reklamla bedava inci: reklam başına n, günde en çok 'gun' kez (29 Kasım 2026: bedava incinin ana yolu reklam ve Oyun Ağı)
     badgeInci: 2,                                // rozet başına hediye inci
     hint: 1, time: 1, timeSec: 15,               // ipucu ve ek süre bedeli (inci)
     ranks: [null,
@@ -142,6 +143,12 @@
   };
 
   // ---------- Ödüllü reklam sıklığı ----------
+  // Reklamla bedava inci: bugün kalan hak. Kayıt alanı rec.adInci (oyunlardaki eski sürümle aynı; sayaç taşınırken sıfırlanmaz).
+  E.adInciKalan = function () {
+    const r = E.p.rec = E.p.rec || {}, d = Kit.today();
+    if (!r.adInci || r.adInci.d !== d) r.adInci = { d: d, n: 0 };
+    return Math.max(0, (E.cfg.adInci.gun | 0) - r.adInci.n);
+  };
   // İlk 'quiet' oyunda hiç çıkmaz; 'earlyUntil' oyuna kadar 'gapEarly' oyunda bir, sonra 'gap' oyunda bir; günde en çok 'daily'.
   E.adAvailable = function () {
     const A = E.cfg.ads, p = E.p;

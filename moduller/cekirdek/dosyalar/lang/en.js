@@ -533,5 +533,8 @@ addLang("en", {
  "{0} oyunumuz seni bekliyor. Bedava, satın alma gerekmez.": "{0} of our games are waiting for you. Free, no purchase needed.",
  "Alpaybora oyunları arasında geçiş yap, ödülü burada al.": "Switch between Alpaybora games and collect the reward here.",
  "Oyunlara bak": "See the games",
- "Ya da bir inci paketi seç:": "Or choose a pearl pack:"
+ "Ya da bir inci paketi seç:": "Or choose a pearl pack:",
+ "Bedava inci": "Free pearls",
+ "Bugün {0} hakkın kaldı": "{0} left today",
+ "Reklam izle": "Watch an ad"
 });

@@ -51,7 +51,7 @@ Dosyalar: `www/js/app.js`, `www/js/logic.js`, `www/css/app.css`, `www/js/native.
 - **Teşvikler**: seri bonusu (+%3, en çok +%15), günlük hediye (7 günlük döngü), teselli kesesi (3 kayıptan sonra %25), kazanma incisi (en üst 3 açık seviyede, günde 5 oyun), rütbe hediyeleri.
 - **Günlük tavanlar** (`TAVAN`): kazanma incisi, akçe→inci, "akçem bitti" yardımı.
 - **İlke**: sahte geri sayım, sahte kıtlık, gizlice ayarlanan rakip yok.
-- **Kit çekirdeği (İzkapan, Bizingo ve tavlalar), 29 Kasım 2026:** günün yalnız ilk galibiyeti inci verir (`Kit.eco.cfg.winInciGun = 1`, oyun `GAME.eco` ile değiştirebilir; 0 sınırsız). "İncin yetmiyor" penceresinde önce Oyun Ağı kartı; ağ kurulum ödülü 40. Karar: tavlalar `disiplin/KARARLAR.md`, Ekonomi.
+- **Kit çekirdeği (İzkapan, Bizingo ve tavlalar), 29 Kasım 2026:** günün yalnız ilk galibiyeti inci verir (`Kit.eco.cfg.winInciGun = 1`, oyun `GAME.eco` ile değiştirebilir; 0 sınırsız). "İncin yetmiyor" penceresinde önce Oyun Ağı kartı; ağ kurulum ödülü 40; reklamla bedava inci çekirdekte (`adInci`: reklam başına 3, günde 3; `Kit.shell.bedavaInci()`). Karar: tavlalar `disiplin/KARARLAR.md`, Ekonomi.
 - **Ekonomi modeli** (`tools/eco.js`): oyuncu tipleri (temkinli/atak), 300 oyunluk simülasyon. `npm run eco` ile çalıştır.
 
 ### Temel ekonomi fonksiyonları

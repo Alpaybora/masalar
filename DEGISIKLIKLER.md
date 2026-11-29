@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 5 · 29 Kasım 2026
+
+- **cekirdek**: reklamla bedava inci çekirdeğe taşındı (önceden üç tavla oyununda ayrı kopya). `Kit.eco.cfg.adInci = { n: 3, gun: 3 }` (reklam başına 3 inci, günde 3 kez), `Kit.eco.adInciKalan()`, çarşı satırı `Kit.shell.bedavaInci()` ve `reklam-inci` eylemi. Sayaç eski kayıt alanını (`rec.adInci`) kullanır. Tam sürümde ve reklam yokken görünmez.
+- **cekirdek** (`lang/en.js`): "Bedava inci", "Bugün {0} hakkın kaldı", "Reklam izle".
+- İzkapan: inci sekmesinde bedava inci satırı (oyunun `game.js`'inde bir satır).
+
 ## 4 · 29 Kasım 2026
 
 Bedava inci dengesi (kullanıcı kararı: oyuncu bir yerde rezervini tüketip satın almaya, reklama ya da öteki oyunlarımıza yönelsin). Tavlalar deposundaki çekirdekle aynı.
