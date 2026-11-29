@@ -61,3 +61,4 @@ Bütün masa oyunlarında oyun ekranı şu düzendedir; yeni masa oyunu da böyl
 - Oyuncu kutusunda isim yazmaz; avatar, taş rengi ve puanın yanında **seviye** yazar.
 - Kurallar, Profil, Yeni oyun ve Mağaza simgeyle **ve yazıyla**, okunur büyüklükte, ortadaki boşluğa eşit dağılır. Hediye oyunun adının yanında.
 - Alt düğmeler ekran eninden biraz dardır, ortadadır; dokunma alanı 44 pikselin altına inmez.
+- Tintema kendi koduyla çalıştığı için aynı düzeni `www/css/app.css` sonundaki "Masa düzeni" bölümünde taşır; düzen değişince oraya da işlenir. Bizingo deposu açılınca `duzen` modülüyle kurulur.

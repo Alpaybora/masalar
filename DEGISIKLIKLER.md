@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 11 · 29 Kasım 2026
+
+- **duzen** (bölüm 8): menü yazıları büyüdü (dikey telefonda 10,5 pikselden 12 piksele; geniş ekranda en çok 18). Oyuncu kutuları biraz daha dar, menüye yer açıldı. Kullanıcı isteği: "Profil, mağaza ve kurallar yazı ile de yazsın; çok küçük kalmışlar."
+- Tintema bu düzeni kendi `css/app.css` dosyasında aynı kurallarla taşır (modülü kullanmaz); düzen değişince ona da işlenir.
+
+
 ## 10 · 29 Kasım 2026
 
 Kullanıcı kararı: öteki oyunlarımız oyuncuya "kardeş oyun" diye anılır; ara sıra, sıkmadan kardeş oyun bilgisi verilir ve okuyan 1 inci alır. Tavlalar deposuyla aynı.

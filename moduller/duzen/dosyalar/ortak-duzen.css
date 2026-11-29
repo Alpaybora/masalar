@@ -217,7 +217,7 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
      Mağaza düğmesi bakiyeyi yazının altında gösterir.
    - Alt düğmeler biraz daralır; dokunma alanı 44 px'in altına inmez. */
 @media (orientation:portrait){
-  body .app{display:grid;grid-template-columns:clamp(72px,19vw,180px) minmax(0,1fr) clamp(72px,19vw,180px);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;column-gap:6px;row-gap:5px}
+  body .app{display:grid;grid-template-columns:clamp(68px,18vw,180px) minmax(0,1fr) clamp(68px,18vw,180px);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;column-gap:6px;row-gap:5px}
   body .scores{display:contents}
   body #chip0{grid-column:1;grid-row:1} body .top{grid-column:2;grid-row:1} body #chip1{grid-column:3;grid-row:1}
   body .mid{display:none}
@@ -233,7 +233,7 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   body .chip .lv:empty{display:none!important}
   body .chip .sc{grid-column:3;grid-row:1;align-self:center;text-align:end;font-size:clamp(20px,4.6vw,32px);line-height:1}
   /* orta: ad ve Hediye üstte, yazılı menü altta */
-  body .top{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;align-self:stretch;max-width:none;min-width:0;column-gap:clamp(4px,1.4vw,12px);row-gap:clamp(3px,.8vw,8px);padding:0}
+  body .top{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;align-self:stretch;max-width:none;min-width:0;column-gap:clamp(3px,1.2vw,12px);row-gap:clamp(3px,.8vw,8px);padding:0}
   body .top .sp{display:none}
   body .top .mark,body .top.t-mark .mark,body .top.tight .mark{display:flex;order:0;flex:0 1 auto;min-width:0;align-items:center;gap:6px;font-size:clamp(13px,3vw,24px);letter-spacing:.08em}
   body .top .mark span{display:inline!important}
@@ -246,7 +246,7 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   body .top #bShop.purse{order:4;border-radius:11px;font-size:clamp(9.5px,2.2vw,14px)}
   body .top .lnk.tl svg,body .top.t-ico .lnk.tl svg,body .top.tighter .lnk.tl svg,body .top #bShop.purse .bag{display:block!important;width:clamp(19px,4.6vw,30px);height:clamp(19px,4.6vw,30px)}
   body .top .lnk.tl span,body .top.t-ico .lnk.tl span,body .top.tighter .lnk.tl span,body .top #bShop.purse .pl{display:block!important;-webkit-line-clamp:unset;max-width:100%;white-space:normal;overflow-wrap:normal;word-break:keep-all;overflow:hidden;text-align:center;
-    font-size:clamp(10.5px,2.7vw,17px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+    font-size:clamp(12px,3vw,18px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
   /* Mağaza: çanta, "Mağaza" yazısı, altında bakiye */
   body .top #bShop.purse{flex-wrap:wrap;flex-direction:row;align-content:center;column-gap:2px;row-gap:1px}
   body .top #bShop.purse .bag,body .top #bShop.purse .pl{flex:0 0 100%;margin:0 auto}
@@ -259,8 +259,8 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   body .actions .btn.tab{min-height:44px}
 }
 @media (orientation:portrait) and (max-width:360px){
-  body .app{grid-template-columns:66px minmax(0,1fr) 66px;column-gap:4px}
-  body .top .lnk.tl span,body .top #bShop.purse .pl{font-size:10px}
+  body .app{grid-template-columns:64px minmax(0,1fr) 64px;column-gap:4px}
+  body .top .lnk.tl span,body .top #bShop.purse .pl{font-size:11px}
   body .chip .lv{font-size:9.5px}
   body .top .mark span{letter-spacing:.04em}
 }
