@@ -184,7 +184,7 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
 }
 #sheet .bal{align-self:flex-start}   /* bakiye rozeti içeriği kadar geniş */
 
-/* ---------- 7. Oyun Ağı vitrini: "Diğer oyunları oyna, inci kazan" (Öne çıkan ve Keşfet'in en üstü, 29 Kasım 2026) ---------- */
+/* ---------- 7. Oyun Ağı vitrini: "Kardeş oyunları oyna, inci kazan" (Öne çıkan ve Keşfet'in en üstü, 29 Kasım 2026) ---------- */
 #sheet .agvit{flex:none;position:relative;overflow:hidden;margin:2px 0 14px;padding:14px 14px 12px;border-radius:16px;color:#fff8ea;
   background:radial-gradient(120% 140% at 0% 0%,#3a6ad0 0%,rgba(58,106,208,0) 55%),radial-gradient(120% 140% at 100% 100%,#b23a7a 0%,rgba(178,58,122,0) 55%),linear-gradient(135deg,#1c2350 0%,#2b1a48 100%);
   border:1px solid rgba(255,220,140,.55);box-shadow:0 4px 0 #0d0f26,0 10px 22px rgba(30,20,70,.35),inset 0 1px 0 rgba(255,255,255,.25)}

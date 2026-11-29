@@ -2,6 +2,7 @@
 
 ## 9 · 29 Kasım 2026
 
+<<<<<<< HEAD
 Kullanıcı kararı: "Barları daralt, menüyü ve oyun ismini ortadaki boşluğa yerleştir; isim ve avatarın olduğu yerde seviye yazsın; alttaki düğmeleri enlerinde biraz daralt, dokunmayı engellemeyecek kadar." ve "Profil, mağaza ve kurallar yazı ile de yazsın; çok küçük kalmışlar; ortadaki boşluğa dağılsınlar." **Bundan sonra bütün masa oyunlarında düzen budur** (`KURALLAR.md`, Düzen).
 
 - **duzen** (`ortak-duzen.css`, bölüm 8): dikey ekranın her eninde (önceden yalnız 700 pikselden dar telefonda) tek üst satır: dar oyuncu kutusu, ortada oyunun adı ve menü, dar oyuncu kutusu. Geniş dikey ekranda (katlanır telefon, tablet) eski iki satırlı düzen kalktı.
@@ -11,6 +12,15 @@ Kullanıcı kararı: "Barları daralt, menüyü ve oyun ismini ortadaki boşluğ
 - Yan tutulan ekranın düzeni değişmedi.
 
 Kurulduğu yer: İzkapan. Bizingo'nun deposu yok; Tintema bu modülü kullanmıyor (kendi kodu).
+=======
+Kullanıcı kararı: öteki oyunlarımız oyuncuya "kardeş oyun" diye anılır; ara sıra, sıkmadan kardeş oyun bilgisi verilir ve okuyan 1 inci alır. Tavlalar deposuyla aynı.
+
+- **ag** (`js/alpaybora-network.js`, sürüm 3): kardeş oyun bilgisi. Maç bitince kısa bir bildirim ("Kardeş oyunumuz …", "Oku +1"): en erken 2. maçta, sonra en çok 3 günde bir; okunmadan geçilirse 7 günde bire iner, okununca yeniden 3 gün. "Oku" bilgi kartını açar; kartı açıp 2,5 saniye açık tutan günde bir kez +1 inci alır. Keşfet'teki oyun satırına dokunmak da aynı kartı açar. Kurulu oyun tanıtılmaz; aynı maçta başka bir ağ bildirimi varsa bilgi çıkmaz. Oyun koduna dokunulmaz (dosya bütün oyunlarda aynı).
+- **ag**: "Diğer oyunlarımızı kur" → "Kardeş oyunlarımızı kur, inci kazan."; hatırlatma "Kardeş oyunlarımızı denedin mi?" (EN: sister games). Yeni metinler yalnız TR ve EN.
+- **cekirdek** (`shell.js`, `lang/en.js`): vitrin başlığı "Kardeş oyunları oyna, inci kazan".
+
+Kurulduğu yerler: Tintema, İzkapan, Bizingo.
+>>>>>>> 303bee7 (9: kardeş oyun bilgisi (okuyana +1 inci) ve "kardeş oyunlar" adı [skip ci])
 
 ## 8 · 29 Kasım 2026
 

@@ -6,14 +6,19 @@
 //  - "kurulu mu" sorusu cihaza sorulur (Capacitor AppLauncher.canOpenUrl: Android'de paket adı, iOS'ta adres şeması),
 //  - oyunlar arası geçiş adresle yapılır: alpaybora-<id>://ag?kaynak=<id>  (açılan oyun "ağdan geldi"yi böyle öğrenir),
 //  - kayıt her oyunun kendi 'alpayboraNet' anahtarındadır.
+// Kardeş oyun bilgisi (29 Kasım 2026): maç sonunda ara sıra kısa bir tanıtım; açıp okuyana günde bir kez +1 inci.
 // Ödüller (belge §7): başka bir Alpaybora oyunu kurulu bulununca o oyun için bir kez +40 inci; günde bir kez +5 inci
 // (bugün buradan başka bir oyunumuzu açtıysan ya da bu oyuna başka bir oyunumuzdan geldiysen). Hatırlatma 3., 10., 30. maçta, günde en çok bir.
 (function () {
   'use strict';
-  const SURUM = 2;
+  const SURUM = 3;
   const BETIK = (typeof document !== 'undefined' && document.currentScript && document.currentScript.dataset.oyun) || null;   // <script ... data-oyun="izkapan">
   // KESIF 25 → 40 (kullanıcı, 29 Kasım 2026): yeni kullanıcı getiren kurulum galibiyetten değerlidir; bedava incinin ana yolu ağ ve reklam.
   const KESIF = 40, GUNLUK = 5, OYNA = 15, HATIR = [3, 10, 30];
+  // Kardeş oyun bilgisi (kullanıcı, 29 Kasım 2026: "zaman zaman kardeş oyunlarla ilgili oyuncuyu sıkmadan bilgi verelim; bilgiyi açıp okursa 1 inci").
+  // Maç bitince kısa bir bildirim: en erken BILGI_ILK. maçta, sonra en çok BILGI_ARA günde bir. Okunmadan geçilirse ara BILGI_ARA_UZUN güne çıkar,
+  // okununca yeniden BILGI_ARA olur. Bilgiyi açıp BILGI_OKU_MS kadar açık tutan günde bir kez BILGI_ODUL inci alır. Keşfet'teki satıra dokunmak da aynı kartı açar.
+  const BILGI_ODUL = 1, BILGI_ARA = 3, BILGI_ARA_UZUN = 7, BILGI_ILK = 2, BILGI_OKU_MS = 2500;
   // Büyük çapraz görev (kullanıcı, 28 Kasım 2026: "görev öteki oyuna yönlendirecek; onu OYNADIĞINDA daha fazla para"):
   // ağdan gidilen oyunda bir maç bitirince hedef oyun imzalı bir dönüş adresi üretir; kaynak oyun imzayı doğrulayıp OYNA incisini verir.
   // İmza HMAC-SHA256, anahtar iki uygulamada da gömülüdür: istemci düzeyi bir bütünlük önlemidir, sunucu gelince sunucu imzasına taşınır.
@@ -33,8 +38,8 @@
 
   // Metinler: [baslik, alt, indir, ac, yakinda, ilk, alindi, gorev, tamam, hatir, kesfet, kazanc, kapat, d_tintema, d_izkapan, d_gulbaha, d_terstavla, d_hapis]
   const T = {
-    tr: ['Alpaybora Oyunları', 'Diğer oyunlarımızı kur, inci kazan.', 'İndir', 'Aç', 'Yakında', 'İlk kurulumda +{0}', 'Ödül alındı', 'Bugünün ağ görevi: başka bir oyunumuzu aç (+{0})', 'Bugünün ağ görevi tamam', 'Başka Alpaybora oyunlarını denedin mi? Keşfet\'te seni ödül bekliyor.', 'Keşfet', '+{0} inci kazandın', 'Kapat', 'Üçgen taşları eşleştir', 'Ortak piyonu kıstır', 'Kırmasız tavla', 'Taşlar ters yönde yarışır', 'Hapsetmeli tavla: rakibin pulunu kilitle.'],
-    en: ['Alpaybora Games', 'Install our other games and earn pearls.', 'Download', 'Open', 'Coming soon', '+{0} on first install', 'Reward claimed', 'Today\'s network task: open another of our games (+{0})', 'Today\'s network task is done', 'Have you tried other Alpaybora games? A reward is waiting in Discover.', 'Discover', 'You earned +{0} pearls', 'Close', 'Match the triangle tiles', 'Trap the shared pawn', 'Backgammon without hitting', 'Checkers race in reverse', 'Pinning backgammon: lock your opponent\'s checkers.'],
+    tr: ['Alpaybora Oyunları', 'Kardeş oyunlarımızı kur, inci kazan.', 'İndir', 'Aç', 'Yakında', 'İlk kurulumda +{0}', 'Ödül alındı', 'Bugünün ağ görevi: başka bir oyunumuzu aç (+{0})', 'Bugünün ağ görevi tamam', 'Kardeş oyunlarımızı denedin mi? Keşfet\'te seni ödül bekliyor.', 'Keşfet', '+{0} inci kazandın', 'Kapat', 'Üçgen taşları eşleştir', 'Ortak piyonu kıstır', 'Kırmasız tavla', 'Taşlar ters yönde yarışır', 'Hapsetmeli tavla: rakibin pulunu kilitle.'],
+    en: ['Alpaybora Games', 'Install our sister games and earn pearls.', 'Download', 'Open', 'Coming soon', '+{0} on first install', 'Reward claimed', 'Today\'s network task: open another of our games (+{0})', 'Today\'s network task is done', 'Have you tried our sister games? A reward is waiting in Discover.', 'Discover', 'You earned +{0} pearls', 'Close', 'Match the triangle tiles', 'Trap the shared pawn', 'Backgammon without hitting', 'Checkers race in reverse', 'Pinning backgammon: lock your opponent\'s checkers.'],
     de: ['Alpaybora-Spiele', 'Installiere unsere anderen Spiele und verdiene Perlen.', 'Herunterladen', 'Öffnen', 'Demnächst', '+{0} bei der ersten Installation', 'Belohnung erhalten', 'Netzwerk-Aufgabe heute: Öffne ein anderes unserer Spiele (+{0})', 'Netzwerk-Aufgabe für heute erledigt', 'Schon andere Alpaybora-Spiele probiert? In „Entdecken“ wartet eine Belohnung.', 'Entdecken', 'Du hast +{0} Perlen verdient', 'Schließen', 'Dreieckssteine zuordnen', 'Den gemeinsamen Bauern einkreisen', 'Backgammon ohne Schlagen', 'Die Steine laufen gegenläufig', 'Tavla mit Einsperren: blockiere die Steine des Gegners'],
     fr: ['Jeux Alpaybora', 'Installe nos autres jeux et gagne des perles.', 'Télécharger', 'Ouvrir', 'Bientôt', '+{0} à la première installation', 'Récompense obtenue', 'Mission réseau du jour : ouvre un autre de nos jeux (+{0})', 'Mission réseau du jour accomplie', 'As-tu essayé d\'autres jeux Alpaybora ? Une récompense t\'attend dans Découvrir.', 'Découvrir', 'Tu as gagné +{0} perles', 'Fermer', 'Assemble les tuiles triangulaires', 'Piège le pion commun', 'Backgammon sans prise', 'Les pions courent en sens inverse', 'Backgammon à blocage : enferme les pions adverses'],
     es: ['Juegos Alpaybora', 'Instala nuestros otros juegos y gana perlas.', 'Descargar', 'Abrir', 'Próximamente', '+{0} en la primera instalación', 'Recompensa obtenida', 'Tarea de red de hoy: abre otro de nuestros juegos (+{0})', 'Tarea de red de hoy completada', '¿Has probado otros juegos de Alpaybora? Te espera una recompensa en Descubrir.', 'Descubrir', 'Has ganado +{0} perlas', 'Cerrar', 'Empareja las fichas triangulares', 'Atrapa el peón común', 'Backgammon sin capturas', 'Las fichas corren en sentido contrario', 'Backgammon de bloqueo: encierra las fichas rivales'],
@@ -86,11 +91,27 @@
     'zh-TW': ['Alpaybora 遊戲', '安裝我們的其他遊戲，賺取珍珠。', '下載', '開啟', '即將推出', '首次安裝 +{0}', '已領取獎勵', '今日聯動任務：開啟我們的另一款遊戲（+{0}）', '今日聯動任務已完成', '試過 Alpaybora 的其他遊戲嗎？「探索」裡有獎勵等著你。', '探索', '你獲得了 +{0} 顆珍珠', '關閉', '拼合三角牌', '圍困共用棋子', '不打子的雙陸棋', '棋子反向賽跑', '困子雙陸棋：鎖住對手的棋子'],
   };
   T['sr-ME'] = T.cnr;
-  const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo'];
+  const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo',
+    'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo'];
   // Son 4 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
   T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
   T.tr.push('Üç yandan çevir, taşı al'); T.en.push('Surround on three sides to capture');   // d_bizingo (öteki diller İngilizceye düşer)
+  // Kardeş oyun bilgisi (bilgi, oku, okuOdul, bilgiNot, okundu, b_<oyun>): yalnız tr ve en; öteki diller İngilizceye düşer.
+  T.tr.push('Kardeş oyunumuz {0}', 'Oku', 'Oku +{0}', 'Okuyana bugün +{0} inci.', 'Okudun: +{0} inci',
+    'Üçgen taşları masadaki taşlarla eşleştirip dizersin. Kare, altıgen ve dikdörtgen taş takımları da var; her biri ayrı bir bulmaca.',
+    'İki oyuncu tek bir piyonu sırayla oynatır; piyonu götürdüğün yere kendi taşını bırakırsın. Piyon kıstırılınca çevresinde taşı çok olan kazanır.',
+    'Tavlanın kırmasız türü. Rakibin pulu kırılmaz; tek pul bile haneyi kapatır, oyun yol kesmeye dayanır.',
+    'Bildiğin tavla, ters yüz: taşlar ters yönde yarışır. Alıştığın hamleleri yeniden düşünmen gerekir.',
+    'Hapsetmeli tavla. Rakibin tek pulunun üstüne konarak onu hapsedersin; sen kalkana kadar o pul oynayamaz.',
+    'Üçgen hücreli tahtada strateji oyunu. Rakibin taşını üç yanından sararak alırsın.');
+  T.en.push('Our sister game {0}', 'Read', 'Read +{0}', 'Read it for +{0} pearl today.', 'Read: +{0} pearl',
+    'Match triangle tiles to the ones on the table. There are square, hexagon and rectangle tile sets too, each a puzzle of its own.',
+    'Two players take turns moving one shared pawn; you leave a stone of your colour where you take it. When the pawn is trapped, whoever has more stones around it wins.',
+    'Backgammon without hitting. Checkers are never hit; a single checker blocks a point, so the game is about cutting off paths.',
+    'The backgammon you know, turned around: the checkers race the other way. You will have to rethink your usual moves.',
+    'Backgammon with pinning. Land on a lone enemy checker to pin it; it cannot move until you leave.',
+    'A strategy game on a board of triangles. Capture a stone by surrounding it on three sides.');
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';
@@ -99,6 +120,7 @@
 
   // ---- kayıt ----
   const KEY = 'alpayboraNet';
+  const gunNo = () => Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5);   // yerel gün sayısı (aralık hesabı için)
   const bugun = () => { const d = new Date(); return d.getFullYear() * 10000 + (d.getMonth() + 1) * 100 + d.getDate(); };
   function oku() { try { const v = JSON.parse(localStorage.getItem(KEY) || 'null'); if (v && typeof v === 'object') return v; } catch (e) {} return {}; }
   let K = {};
@@ -107,6 +129,7 @@
     K.v = SURUM; K.kesif = K.kesif || {}; K.oyna = K.oyna || {}; K.acti = K.acti || {}; K.geldi = K.geldi || {};
     K.gorevGun = K.gorevGun || 0; K.hatirGun = K.hatirGun || 0; K.hatirSay = K.hatirSay || 0;
     K.buyukGun = K.buyukGun || 0; K.donusGun = K.donusGun || 0; K.nonce = Array.isArray(K.nonce) ? K.nonce : [];
+    const B = K.bilgi = (K.bilgi && typeof K.bilgi === 'object') ? K.bilgi : {}; B.son = B.son || 0; B.ara = B.ara || BILGI_ARA; B.sira = B.sira || 0; B.odulGun = B.odulGun || 0; B.okundu = B.okundu || {};
   }
 
   // ---- cihaz ----
@@ -201,6 +224,13 @@
       + '.agk .agg{margin-top:10px;padding:8px 10px;border-radius:10px;border:1px dashed rgba(217,165,32,.7);font-size:.88em}'
       + '.agh{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:9999;max-width:min(92vw,420px);display:flex;gap:10px;align-items:center;'
       + 'padding:10px 12px;border-radius:14px;background:#141a2e;color:#f4efe2;box-shadow:0 8px 28px rgba(0,0,0,.45);font-size:14px}'
+      + '.agh{width:max-content}.agh span{flex:1;min-width:0}.agh span b{display:block}.agh .agb{white-space:nowrap}.agk .agt[data-ag]{cursor:pointer}'
+      + '.agm{position:fixed;inset:0;z-index:10000;display:grid;place-items:center;padding:16px;background:rgba(8,10,20,.6)}'
+      + '.agmk{width:min(92vw,380px);box-sizing:border-box;display:grid;gap:8px;justify-items:center;text-align:center;padding:20px 16px 14px;border-radius:18px;background:#141a2e;color:#f4efe2;box-shadow:0 14px 40px rgba(0,0,0,.55);font-size:15px}'
+      + '.agmk .agi{width:58px;height:58px;border-radius:14px;display:grid;place-items:center;font-size:30px;color:#fff}.agmk>b{font-size:20px;line-height:1.2}.agmk>small{opacity:.8}'
+      + '.agmk>p{margin:4px 0 2px;line-height:1.45}.agmk .agmo{font-style:normal;font-weight:700;color:#ffd978;min-height:1.3em}'
+      + '.agmk .agmb{display:flex;gap:8px;width:100%;margin-top:4px}.agmk .agmb button{flex:1;min-height:44px;border:0;border-radius:12px;font:inherit;font-weight:700;cursor:pointer}'
+      + '.agmk .agb{background:#d9a520;color:#1b1400}.agmk .agb[disabled]{background:rgba(127,127,127,.3);color:inherit;cursor:default}.agmk .agx{background:rgba(255,255,255,.14);color:inherit}'
       + '.agh button{min-height:40px;border:0;border-radius:10px;padding:0 12px;font:inherit;font-weight:600;cursor:pointer}.agh .agb{background:#d9a520;color:#1b1400}.agh .agx{background:transparent;color:inherit;opacity:.7}';
     document.head.appendChild(s);
   }
@@ -214,7 +244,7 @@
       const btn = var_ ? '<button class="agb" type="button" data-ag="ac" data-id="' + o.id + '">' + t('ac') + '</button>'
         : sat ? '<button class="agb" type="button" data-ag="indir" data-id="' + o.id + '">' + t('indir') + '</button>'
         : '<button class="agb" type="button" disabled>' + t('yakinda') + '</button>';
-      return '<div class="ago" data-ago="' + o.id + '"><span class="agi" style="background:' + o.renk + '">' + o.ikon + '</span><span class="agt"><b>' + esc(o.ad) + '</b><small>' + esc(t('d_' + o.id)) + '</small><em>' + esc(not) + '</em></span>' + btn + '</div>';
+      return '<div class="ago" data-ago="' + o.id + '"><span class="agi" style="background:' + o.renk + '">' + o.ikon + '</span><span class="agt" data-ag="bilgi" data-id="' + o.id + '"><b>' + esc(o.ad) + ' ›</b><small>' + esc(t('d_' + o.id)) + '</small><em>' + esc(not) + '</em></span>' + btn + '</div>';
     };
     return '<div class="agk" data-agk><p>' + esc(t('alt')) + '</p><div class="agl">' + digerleri().map(satir).join('') + '</div>'
       + '<div class="agg">' + esc(K.gorevGun === g ? '✓ ' + t('tamam') : t('gorev', GUNLUK))
@@ -229,10 +259,60 @@
     document.body.appendChild(hBox);
     const b = hBox; setTimeout(() => { if (hBox === b) { b.remove(); hBox = null; } }, kesfetDugmesi ? 9000 : 2600);
   }
+  // ---- kardeş oyun bilgisi ----
+  const olc = (ad, veri) => { if (C.olc) try { C.olc(ad, veri); } catch (e) {} };
+  const dugme = o => kurulu[o.id] ? '<button class="agb" type="button" data-ag="ac" data-id="' + o.id + '">' + t('ac') + '</button>'
+    : satista(o) ? '<button class="agb" type="button" data-ag="indir" data-id="' + o.id + '">' + t('indir') + '</button>'
+    : '<button class="agb" type="button" disabled>' + t('yakinda') + '</button>';
+  function bilgiSiradaki() {   // sıradaki kurulu olmayan kardeş oyun; hepsi kuruluysa bilgi verilmez
+    const L = digerleri(), B = K.bilgi;
+    for (let i = 0; i < L.length; i++) { const o = L[(B.sira + i) % L.length]; if (!kurulu[o.id]) return o; }
+    return null;
+  }
+  function bilgiDene(toplam) {
+    const B = K.bilgi, n = gunNo();
+    if (typeof document === 'undefined' || toplam < BILGI_ILK || n - B.son < B.ara || bKart) return false;
+    const o = bilgiSiradaki(); if (!o) return false;
+    const L = digerleri(); B.son = n; B.ara = BILGI_ARA_UZUN; B.sira = (L.indexOf(o) + 1) % L.length; yaz();   // okunursa ara yeniden kısalır
+    const odul = B.odulGun !== bugun() && !!C.inciEkle;
+    setTimeout(() => {
+      if (bKart) return;
+      bildir(t('bilgi', o.ad), true);
+      if (hBox) hBox.innerHTML = '<span><b>' + esc(t('bilgi', o.ad)) + '</b>' + esc(t('d_' + o.id)) + '</span><button class="agb" type="button" data-ag="bilgi" data-id="' + o.id + '" data-kaynak="bildirim">'
+        + esc(odul ? t('okuOdul', BILGI_ODUL) : t('oku')) + '</button><button class="agx" type="button" data-ag="kapat" aria-label="' + esc(t('kapat')) + '">✕</button>';
+    }, 1400);
+    olc('ag_bilgi_goster', { hedef: o.id });
+    return true;
+  }
+  let bKart = null;
+  function bilgiKapat() { if (bKart) { bKart.remove(); bKart = null; } }
+  function bilgiAc(o, kaynak) {
+    if (!o || typeof document === 'undefined') return;
+    stilEkle(); if (hBox) { hBox.remove(); hBox = null; } bilgiKapat();
+    const B = K.bilgi, odul = B.odulGun !== bugun() && !!C.inciEkle;
+    const k = bKart = document.createElement('div'); k.className = 'agm'; k.setAttribute('role', 'dialog'); k.setAttribute('aria-modal', 'true'); k.setAttribute('aria-label', t('bilgi', o.ad));
+    k.innerHTML = '<div class="agmk"><span class="agi" style="background:' + o.renk + '">' + o.ikon + '</span><b>' + esc(o.ad) + '</b><small>' + esc(t('d_' + o.id)) + '</small><p>' + esc(t('b_' + o.id)) + '</p>'
+      + '<em class="agmo" aria-live="polite">' + (odul ? esc(t('bilgiNot', BILGI_ODUL)) : '') + '</em><div class="agmb">' + dugme(o) + '<button class="agx" type="button" data-ag="bilgi-kapat">' + esc(t('kapat')) + '</button></div></div>';
+    k.addEventListener('click', e => { if (e.target === k) bilgiKapat(); });
+    document.body.appendChild(k);
+    B.ara = BILGI_ARA; B.okundu[o.id] = gunNo(); yaz();
+    olc('ag_bilgi_ac', { hedef: o.id, kaynak: kaynak || 'kesfet' });
+    if (odul) setTimeout(() => {   // açıp okuyana: günde bir kez
+      if (bKart !== k || K.bilgi.odulGun === bugun()) return;
+      K.bilgi.odulGun = bugun(); yaz();
+      try { C.inciEkle(BILGI_ODUL, 'bilgi_' + o.id); } catch (e) {}
+      const e = k.querySelector('.agmo'); if (e) e.textContent = t('okundu', BILGI_ODUL);
+      olc('ag_odul', { neden: 'bilgi_' + o.id, inci: BILGI_ODUL });
+      if (C.yenile) try { C.yenile(); } catch (e2) {}
+    }, BILGI_OKU_MS);
+  }
+
   async function tikla(e) {
     const el = e.target.closest && e.target.closest('[data-ag]'); if (!el) return;
     const ne = el.dataset.ag, o = OYUNLAR.find(x => x.id === el.dataset.id);
     if (ne === 'kapat') { if (hBox) { hBox.remove(); hBox = null; } return; }
+    if (ne === 'bilgi-kapat') { bilgiKapat(); return; }
+    if (ne === 'bilgi') { bilgiAc(o, el.dataset.kaynak); return; }
     if (ne === 'don') { const u = el.dataset.url; if (hBox) { hBox.remove(); hBox = null; } if (u) adresAc(u); return; }
     if (ne === 'kesfet') { if (hBox) { hBox.remove(); hBox = null; } if (C.kesfetAc) C.kesfetAc(); return; }
     if (!o) return;
@@ -274,7 +354,9 @@
       o.toplam++; if (o.gun !== g) { o.gun = g; o.gunluk = 0; } o.gunluk++; yaz();
       // Büyük görev dönüşü: bugün ağdan gelindiyse, buradaki İLK biten maçta kaynak oyuna imzalı dönüş teklif edilir (günde bir kez).
       const kay = Object.keys(K.geldi).find(x => K.geldi[x] === g && OYUNLAR.some(o2 => o2.id === x));
+      let dolu = false;   // bu maçın sonunda başka bir ağ bildirimi çıkacaksa kardeş oyun bilgisi beklesin
       if (kay && K.donusGun !== g) {
+        dolu = true;
         K.donusGun = g; yaz();
         const n = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
         imza(['oyna', C.oyun, kay, String(g), n].join('|')).then(im => {
@@ -289,13 +371,16 @@
         });
       }
       const kalan = digerleri().some(x => !K.kesif[x.id] && (satista(x) || kurulu[x.id]));
-      if (HATIR.includes(o.toplam) && K.hatirGun !== g && kalan) { K.hatirGun = g; K.hatirSay++; yaz(); setTimeout(() => bildir(t('hatir'), !!C.kesfetAc), 1200); }
+      if (HATIR.includes(o.toplam) && K.hatirGun !== g && kalan) { dolu = true; K.hatirGun = g; K.hatirSay++; yaz(); setTimeout(() => bildir(t('hatir'), !!C.kesfetAc), 1200); }
+      if (!dolu) bilgiDene(o.toplam);
       return o.toplam;
     },
     caprazGorev() { const g = bugun(); return { tamam: K.gorevGun === g, buyukTamam: K.buyukGun === g, acti: Object.keys(K.acti).filter(k => K.acti[k] === g), geldi: Object.keys(K.geldi).filter(k => K.geldi[k] === g), odul: GUNLUK, buyukOdul: OYNA }; },
     // İnci yetmeyince gösterilecek ağ fırsatı: ödülü alınmamış (mağazada ya da kurulu) oyun sayısı ve ödüller.
     firsat() { const g = bugun(); return { kalan: digerleri().filter(x => !K.kesif[x.id] && (satista(x) || kurulu[x.id])).length, kesif: KESIF, gunluk: GUNLUK, oyna: OYNA, buyukTamam: K.buyukGun === g }; },
     kesifHtml, tara, baslik: () => t('baslik'), sekme: () => t('kesfet'),
+    // Kardeş oyun bilgisi: kartı elle açar (id), maç sonrası denemesini çağırır (sınamalar için).
+    bilgiAc: id => bilgiAc(OYUNLAR.find(x => x.id === id), 'el'), _bilgiDene: bilgiDene,
     kurulu: () => Object.assign({}, kurulu), kayit: () => JSON.parse(JSON.stringify(K)),
     _gelen: gelenAdres, _imza: imza,   // sınamalar için
   };

@@ -537,7 +537,7 @@ addLang("en", {
  "Bedava inci": "Free pearls",
  "Bugün {0} hakkın kaldı": "{0} left today",
  "Reklam izle": "Watch an ad",
- "Diğer oyunları oyna, inci kazan": "Play our other games, earn pearls",
+ "Kardeş oyunları oyna, inci kazan": "Play our sister games, earn pearls",
  "Yeni oyunumuzu kur: oyun başına +{0}": "Install a new game of ours: +{0} per game",
  "Bütün oyunlarımızın kurulum ödülü alındı": "Install rewards claimed for all our games",
  "Bugün başka bir oyunumuzu aç: +{0}": "Open another of our games today: +{0}",

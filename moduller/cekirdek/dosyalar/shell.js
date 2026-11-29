@@ -384,13 +384,13 @@
     return '<div class="shop eksik"><div class="it sec"><i class="inci big"></i><div class="tx"><b>' + ne + '</b><small>' + (f.kalan ? tx('{0} oyunumuz seni bekliyor. Bedava, satın alma gerekmez.', f.kalan) : tx('Alpaybora oyunları arasında geçiş yap, ödülü burada al.')) + '</small></div>'
       + '<button class="btn sm pri" data-act="eksik-ag" type="button">' + tx('Oyunlara bak') + '</button></div></div><p class="note">' + tx('Ya da bir inci paketi seç:') + '</p>';
   }
-  // Öne çıkan ve Keşfet'in en üstünde Oyun Ağı vitrini (kullanıcı, 29 Kasım 2026: "diğer oyunları oyna ve inci kazan diyelim; öne çıkanlar ve keşfette en üstte gözüksün").
+  // Öne çıkan ve Keşfet'in en üstünde Oyun Ağı vitrini (kullanıcı, 29 Kasım 2026: "diğer oyunları oyna ve inci kazan diyelim"; aynı gün "kardeş oyunları oyna" oldu; öne çıkanlar ve keşfette en üstte gözüksün").
   function agVitrin(cat) {
     const AG = window.AlpayboraNetwork, f = AG && AG.firsat ? AG.firsat() : null; if (!f || Kit.cfg.NO_AG) return '';
     const cg = AG.caprazGorev ? AG.caprazGorev() : {}, ok = '<i class="ok">✓</i>';
     const satir = (bitti, metin) => '<li class="' + (bitti ? 'bitti' : '') + '">' + (bitti ? ok : '<i class="inci"></i>') + '<span>' + metin + '</span></li>';
     const toplam = (f.kalan * f.kesif) + (cg.tamam ? 0 : f.gunluk) + (f.buyukTamam ? 0 : f.oyna);
-    return '<div class="agvit" role="region" aria-label="' + tx('Diğer oyunları oyna, inci kazan') + '"><div class="agv-ust"><b>' + tx('Diğer oyunları oyna, inci kazan') + '</b>'
+    return '<div class="agvit" role="region" aria-label="' + tx('Kardeş oyunları oyna, inci kazan') + '"><div class="agv-ust"><b>' + tx('Kardeş oyunları oyna, inci kazan') + '</b>'
       + (toplam ? '<span class="agv-rozet">+' + toplam + ' <i class="inci"></i></span>' : '<span class="agv-rozet bitti">' + ok + '</span>') + '</div><ul>'
       + (f.kalan ? satir(false, tx('Yeni oyunumuzu kur: oyun başına +{0}', f.kesif)) : satir(true, tx('Bütün oyunlarımızın kurulum ödülü alındı')))
       + satir(!!cg.tamam, tx('Bugün başka bir oyunumuzu aç: +{0}', f.gunluk))
