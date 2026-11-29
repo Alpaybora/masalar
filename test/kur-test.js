@@ -2,6 +2,7 @@
 // Kullanım: node test/kur-test.js   (gerçek modülleri kullanır; ortak depodaki dosyalara dokunmaz: ilerleme denemesi kopya depoda yapılır)
 'use strict';
 const fs = require('fs'), path = require('path'), os = require('os'), cp = require('child_process');
+const SURUM0 = fs.readFileSync(path.join(__dirname, '..', 'SURUM'), 'utf8').trim();
 const KOK = path.join(__dirname, '..'), T = fs.mkdtempSync(path.join(os.tmpdir(), 'masalar-')); let kotu = 0;
 const bak = (ok, ad, ek) => { if (!ok) kotu++; console.log((ok ? 'tamam  ' : 'SORUN  ') + ad + (ek ? ' · ' + ek : '')); };
 const kopya = (a, b) => cp.execSync('cp -r "' + a + '" "' + b + '"');
@@ -16,7 +17,7 @@ let r = calis('"' + oyun + '" --komutsuz');
 bak(r.kod === 0 && fs.existsSync(path.join(oyun, 'kit/alpaybora-network.js')) && fs.existsSync(path.join(oyun, 'tools/ag_yerel.py')) && fs.existsSync(path.join(oyun, 'masalar.kilit.json')), 'boş oyuna ilk kurulum', r.cikti.trim().split('\n').pop().trim());
 bak(!fs.existsSync(path.join(oyun, 'kit/shell.js')), 'bekletilen dosya kurulmaz');
 const kilit = JSON.parse(fs.readFileSync(path.join(oyun, 'masalar.kilit.json'), 'utf8'));
-bak(kilit.surum === '1' && kilit.bekleyen['kit/shell.js'] === 'deneme: birleştirilmedi' && !kilit.dosyalar['kit/shell.js'], 'kilit dosyası sürümü ve bekleyeni yazar');
+bak(kilit.surum === SURUM0 && kilit.bekleyen['kit/shell.js'] === 'deneme: birleştirilmedi' && !kilit.dosyalar['kit/shell.js'], 'kilit dosyası sürümü ve bekleyeni yazar');
 r = calis('"' + oyun + '" --denetle'); bak(r.kod === 0 && /temiz/.test(r.cikti), 'denetim temiz');
 const once = fs.readFileSync(path.join(oyun, 'masalar.kilit.json'), 'utf8'); r = calis('"' + oyun + '" --komutsuz'); bak(r.kod === 0 && fs.readFileSync(path.join(oyun, 'masalar.kilit.json'), 'utf8') === once, 'ikinci kurulum hiçbir şeyi değiştirmez');
 
@@ -29,10 +30,10 @@ r = calis('"' + oyun + '" --al kit/grid.js'); bak(r.kod === 0 && /elle/.test(fs.
 r = calis('"' + oyun + '" --komutsuz'); const r2 = calis('"' + oyun + '" --denetle'); bak(r.kod === 0 && r2.kod === 0, 'geri alınınca kurulum ve denetim geçer');
 
 // Ortak depo ilerler: oyun eski kalır, denetim söyler, kurulum günceller
-fs.appendFileSync(path.join(depo, 'moduller/cekirdek/dosyalar/ai.js'), '\n// ortak depoda yeni\n'); fs.writeFileSync(path.join(depo, 'SURUM'), '2\n');
+fs.appendFileSync(path.join(depo, 'moduller/cekirdek/dosyalar/ai.js'), '\n// ortak depoda yeni\n'); fs.writeFileSync(path.join(depo, 'SURUM'), '99\n');
 r = calis('"' + oyun + '" --denetle'); bak(r.kod === 1 && /ESKİ\s+kit\/ai\.js/.test(r.cikti), 'ortak depo ilerleyince denetim "eski" der');
 r = calis('"' + oyun + '" --fark'); bak(/GÜNCEL\s+kit\/ai\.js/.test(r.cikti) && !/yeni/.test(fs.readFileSync(path.join(oyun, 'kit/ai.js'), 'utf8')), '--fark yalnız gösterir, yazmaz');
-r = calis('"' + oyun + '" --komutsuz'); bak(r.kod === 0 && /ortak depoda yeni/.test(fs.readFileSync(path.join(oyun, 'kit/ai.js'), 'utf8')) && JSON.parse(fs.readFileSync(path.join(oyun, 'masalar.kilit.json'), 'utf8')).surum === '2', 'kurulum günceller, kilit yeni sürümü yazar');
+r = calis('"' + oyun + '" --komutsuz'); bak(r.kod === 0 && /ortak depoda yeni/.test(fs.readFileSync(path.join(oyun, 'kit/ai.js'), 'utf8')) && JSON.parse(fs.readFileSync(path.join(oyun, 'masalar.kilit.json'), 'utf8')).surum === '99', 'kurulum günceller, kilit yeni sürümü yazar');
 
 // Hiç kurulmamış, oyunda farklı duran dosya: sormadan ezilmez
 const oyun2 = path.join(T, 'tintema'); fs.mkdirSync(path.join(oyun2, 'www/js'), { recursive: true }); fs.writeFileSync(path.join(oyun2, 'www/js/alpaybora-network.js'), '// oyunun kendi eski kopyası\n');

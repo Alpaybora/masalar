@@ -41,6 +41,10 @@ Hedefteki `{kit}`, `{oyun}`, `{araclar}` oyunun `masalar.json` dosyasındaki `yo
 3. `node kur.js <oyun klasörü>`; modüllerin `oyunda` notlarındaki bağlantıları yap.
 4. Oyunun sınama komutuna denetimi ekle: `node ../masalar/kur.js . --denetle`.
 
+## Kilit dosyası
+
+`masalar.kilit.json` içindeki `surum`, o oyuna bir şey kuran son ortak sürümdür. Başka oyunun modülü için yapılan sürüm artışı kilidi değiştirmez; o oyunda gönderilecek bir şey çıkmaz.
+
 ## Bekleyen dosya
 
 Bir oyunun kendi kopyası ortak sürümden ayrılmışsa ve hemen birleştirilemiyorsa `masalar.json` içinde `beklet` listesine **nedeniyle** yazılır. Betik o dosyayı atlar ve her kurulumda, her denetimde sayısını söyler. Bekleyen dosya borçtur: birleştirilince listeden çıkar.

@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 2 · 29 Kasım 2026
+
+- **duzen**: `MasaDuzen.seviye` oyuncunun kendi seviyesini yazmıyordu (çekirdek `Kit` adını `const` ile tanımlar, `window.Kit` yoktur). Düzeltildi. Kurulduğu yer: Bizingo.
+
 ## 1 · 29 Kasım 2026
 
 İlk sürüm. Kurulum betiği (`kur.js`: kur, `--fark`, `--denetle`, `--al`, `--hepsi`) ve üç modül.

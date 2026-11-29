@@ -72,8 +72,9 @@ function kur(oyunKok, o) {
   const g = gonderim(), kilit = { not: 'Bu dosyayı kur.js yazar. Aşağıdaki dosyalar ortak depodan gelir (github.com/Alpaybora/masalar); oyunun içinde elle düzenlenmez.', surum: SURUM, dosyalar, bekleyen };
   if (g) kilit.gonderim = g;
   const eski = var_(P.kf) ? fs.readFileSync(P.kf, 'utf8') : '', sirali = JSON.stringify(kilit, null, 1) + '\n';
-  // gönderim kimliği tek başına değiştiyse kilit dosyası yeniden yazılmaz (her kurulumda boş fark çıkmasın)
-  const cekirdek = s => { try { const j = JSON.parse(s); delete j.gonderim; return JSON.stringify(j); } catch (e) { return ''; } };
+  // Kilit yalnız bu oyunun dosyaları ya da bekleyenleri değişince yeniden yazılır: surum, bu oyuna bir şey kuran son ortak sürümdür.
+  // (Başka oyunun modülü için yapılan sürüm artışı bu oyunun deposunda boş bir fark doğurmasın.)
+  const cekirdek = s => { try { const j = JSON.parse(s); delete j.gonderim; delete j.surum; return JSON.stringify(j); } catch (e) { return ''; } };
   if (cekirdek(eski) !== cekirdek(sirali)) fs.writeFileSync(P.kf, sirali);
   if (!o.komutsuz) for (const k of P.komut) { console.log('  $ ' + k); try { cp.execSync(k, { cwd: oyunKok, stdio: 'inherit' }); } catch (e) { console.log('  komut başarısız: ' + k); return 1; } }
   console.log('  kuruldu: ' + Object.keys(dosyalar).length + ' dosya' + (Object.keys(bekleyen).length ? ', bekleyen ' + Object.keys(bekleyen).length : ''));
