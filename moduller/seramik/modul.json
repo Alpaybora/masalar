@@ -1,5 +1,5 @@
 {
- "aciklama": "Seramik taşlar: 6 takım (12 taş) el sırlı seramik disk; altın, gümüş ya da bakır halka, ortada seramik süs taşı. Üstten görsel (256 px WebP) ve gerçek 3B model paketi (meshopt + WebP, köşe rengisiz sürüm: masa oyunlarının 3B tahtası modeli birleştirirken COLOR_0'ı siler). Kaynak ve üretim hattı: Alpaybora/tavlalar uretim/seramik-taslar (tavla oyunları aynı taşları köşe renkli paketle satar).",
+ "aciklama": "Seramik taşlar: 6 takım (12 taş) el sırlı seramik disk; altın, gümüş ya da bakır halka, ortada seramik süs taşı. Üstten görsel (256 px WebP) ve gerçek 3B model paketi (meshopt + WebP, köşe rengisiz). Kaynak (8. sürümden beri): kullanıcının teslim ettiği 12 GLB (masa_taslari_3b_seramik.zip), tavlalar uretim/seramik-taslar/paketle.py ile hazırlandı; 5. takımda yeşim #0C4430'a koyulaştırıldı.",
  "dosyalar": [
   {
    "kaynak": "seramik.json",

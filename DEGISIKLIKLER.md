@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 8 · 29 Kasım 2026
+
+- **seramik**: 3B paket ve 12 üstten görsel, kullanıcının teslim ettiği asıl modellerle değişti (`masa_taslari_3b_seramik.zip`; `oyunlar/masa-oyunlari-3b-tas-istemi.md` istemiyle üretilmiş 12 GLB, her biri 100×25×100, eklentisiz, doğrulamadan geçmiş). Önceki paket bu modellerin tavlalar `uretim/seramik-taslar` hattında koddan yeniden üretilmiş kopyasıydı. Adlar, yollar ve renkler aynı; oyun kodunda değişiklik gerekmez.
+- Hazırlık: tavlalar `paketle.py` ile (meshopt + WebP, oyundaki ölçü ve yön). 5. takımda yeşimin gövdesi 6. sürümdeki karara göre #0C4430'a koyulaştırıldı (modelde gövde renk çarpanı, görselde yeşil tonlar); başka bir şey değişmedi.
+
 ## 7 · 29 Kasım 2026
 
 Tavlalar deposundaki mağaza ve menü iyileştirmeleri denetlendi; eksik kalan tek parça alındı.
