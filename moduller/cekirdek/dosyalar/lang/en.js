@@ -524,5 +524,14 @@ addLang("en", {
  "Kaydedildi": "Saved",
  "VIP görünüm: tahta, pul, avatar, altın çerçeve": "VIP look: board, checkers, avatar, gold frame",
  "Pul": "Checkers",
- "Piyon": "Pawn"
+ "Piyon": "Pawn",
+ "Ödül: +{0} <i class=\"akce\"></i>": "Prize: +{0} <i class=\"akce\"></i>",
+ "Bugünkü galibiyet incisi: {0}/{1}.": "Today's win pearls: {0}/{1}.",
+ "Bugünkü galibiyet incisini aldın ({0}/{0}); yarın yine. Bedava inci: reklam ve Oyun Ağı.": "You've collected today's win pearls ({0}/{0}); more tomorrow. Free pearls: ads and the Game Network.",
+ "Oyunlarımızı kur: oyun başına +{0} <i class=\"inci\"></i>": "Install our games: +{0} <i class=\"inci\"></i> per game",
+ "Bugün başka bir oyunumuzda maç bitir: +{0} <i class=\"inci\"></i>": "Finish a match in another of our games today: +{0} <i class=\"inci\"></i>",
+ "{0} oyunumuz seni bekliyor. Bedava, satın alma gerekmez.": "{0} of our games are waiting for you. Free, no purchase needed.",
+ "Alpaybora oyunları arasında geçiş yap, ödülü burada al.": "Switch between Alpaybora games and collect the reward here.",
+ "Oyunlara bak": "See the games",
+ "Ya da bir inci paketi seç:": "Or choose a pearl pack:"
 });

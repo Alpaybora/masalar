@@ -6,13 +6,14 @@
 //  - "kurulu mu" sorusu cihaza sorulur (Capacitor AppLauncher.canOpenUrl: Android'de paket adı, iOS'ta adres şeması),
 //  - oyunlar arası geçiş adresle yapılır: alpaybora-<id>://ag?kaynak=<id>  (açılan oyun "ağdan geldi"yi böyle öğrenir),
 //  - kayıt her oyunun kendi 'alpayboraNet' anahtarındadır.
-// Ödüller (belge §7): başka bir Alpaybora oyunu kurulu bulununca o oyun için bir kez +25 inci; günde bir kez +5 inci
+// Ödüller (belge §7): başka bir Alpaybora oyunu kurulu bulununca o oyun için bir kez +40 inci; günde bir kez +5 inci
 // (bugün buradan başka bir oyunumuzu açtıysan ya da bu oyuna başka bir oyunumuzdan geldiysen). Hatırlatma 3., 10., 30. maçta, günde en çok bir.
 (function () {
   'use strict';
   const SURUM = 2;
   const BETIK = (typeof document !== 'undefined' && document.currentScript && document.currentScript.dataset.oyun) || null;   // <script ... data-oyun="izkapan">
-  const KESIF = 25, GUNLUK = 5, OYNA = 15, HATIR = [3, 10, 30];
+  // KESIF 25 → 40 (kullanıcı, 29 Kasım 2026): yeni kullanıcı getiren kurulum galibiyetten değerlidir; bedava incinin ana yolu ağ ve reklam.
+  const KESIF = 40, GUNLUK = 5, OYNA = 15, HATIR = [3, 10, 30];
   // Büyük çapraz görev (kullanıcı, 28 Kasım 2026: "görev öteki oyuna yönlendirecek; onu OYNADIĞINDA daha fazla para"):
   // ağdan gidilen oyunda bir maç bitirince hedef oyun imzalı bir dönüş adresi üretir; kaynak oyun imzayı doğrulayıp OYNA incisini verir.
   // İmza HMAC-SHA256, anahtar iki uygulamada da gömülüdür: istemci düzeyi bir bütünlük önlemidir, sunucu gelince sunucu imzasına taşınır.
@@ -292,6 +293,8 @@
       return o.toplam;
     },
     caprazGorev() { const g = bugun(); return { tamam: K.gorevGun === g, buyukTamam: K.buyukGun === g, acti: Object.keys(K.acti).filter(k => K.acti[k] === g), geldi: Object.keys(K.geldi).filter(k => K.geldi[k] === g), odul: GUNLUK, buyukOdul: OYNA }; },
+    // İnci yetmeyince gösterilecek ağ fırsatı: ödülü alınmamış (mağazada ya da kurulu) oyun sayısı ve ödüller.
+    firsat() { const g = bugun(); return { kalan: digerleri().filter(x => !K.kesif[x.id] && (satista(x) || kurulu[x.id])).length, kesif: KESIF, gunluk: GUNLUK, oyna: OYNA, buyukTamam: K.buyukGun === g }; },
     kesifHtml, tara, baslik: () => t('baslik'), sekme: () => t('kesfet'),
     kurulu: () => Object.assign({}, kurulu), kayit: () => JSON.parse(JSON.stringify(K)),
     _gelen: gelenAdres, _imza: imza,   // sınamalar için

@@ -11,6 +11,8 @@
     openCost: n => 4 + n * 4,                    // n. seviyeyi inciyle erken açmanın bedeli
     xpWin: 25,                                   // kazanınca ek ustalık puanı: seviye × xpWin
     winInci: [0, 3, 4, 6, 8],                    // kazanma incisi, lige göre
+    winInciGun: 1,                               // günde kaç galibiyet inci verir (0: sınırsız). Kullanıcı, 29 Kasım 2026: oyuncu rezervini tüketip satın almaya,
+                                                 //   reklama ve Oyun Ağı'na yönelsin; bedava incinin ana kaynağı reklam ve ağ, galibiyet değil.
     streak: { step: 3, max: 15 },                // seri bonusu: üst üste her galibiyet ödüle +%step ekler, en çok +%max
     daily: [null, { akce: 20, inci: 1 }, { akce: 30, inci: 1 }, { akce: 40, inci: 2 }, { akce: 60, inci: 2 }, { akce: 80, inci: 3 }, { akce: 100, inci: 3 }, { akce: 150, inci: 5 }],
     solace: { after: 3, pct: 25, min: 20 },      // üst üste 'after' kayıptan sonra teselli: son girişin %pct'i
@@ -45,7 +47,7 @@
     E.badges = BADGES.concat(game.badges || []);
     const first = Object.keys(E.sets)[0];
     E.fresh = () => ({ kmax: 1, akce: E.cfg.start.akce, inci: E.cfg.start.inci, xp: 0, games: 0, wins: 0, streak: 0, best: 0, lstreak: 0, last: [],
-      dayLast: '', dayN: 0, dayRun: 0, dayMax: '', adDay: '', adN: 0, adAt: -99, sets: [first], set: first, badges: [], full: false, noAds: false, rec: {} });
+      dayLast: '', dayN: 0, dayRun: 0, dayMax: '', wiDay: '', wiN: 0, adDay: '', adN: 0, adAt: -99, sets: [first], set: first, badges: [], full: false, noAds: false, rec: {} });
     E.p = Object.assign(E.fresh(), E.load());
     if (!Kit.cfg.SINIRSIZ_INCI && E.p.gelistirme) {   // sınırsız inciyle oynanmış kayıt mağaza sürümüne taşınmaz
       E.p = E.fresh(); E.save(); Kit.store.del('oyun'); Kit.store.del('secim');   // yarım kalan maç ve ilk açılış seçimi de gider: oyun baştan, alıştırmayla başlar
@@ -171,7 +173,11 @@
     if (r1 > r0) { w.rankUp = r1; w.rankAkce = 0; w.rankInci = 0; for (let r = r0 + 1; r <= r1; r++) { w.rankAkce += R[r].akce || 0; w.rankInci += R[r].inci || 0; } p.akce += w.rankAkce; p.inci += w.rankInci; }
     p.last.push(res.won ? 1 : 0); if (p.last.length > 20) p.last.shift();
     if (res.won) {
-      p.wins++; w.winInci = C.winInci[res.lig] || C.winInci[1]; p.inci += w.winInci;
+      p.wins++;
+      const gun = Kit.today(); if (p.wiDay !== gun) { p.wiDay = gun; p.wiN = 0; }
+      w.wiCap = C.winInciGun | 0;
+      if (!w.wiCap || p.wiN < w.wiCap) { w.winInci = C.winInci[res.lig] || C.winInci[1]; p.inci += w.winInci; p.wiN++; } else w.winInci = 0;
+      w.wiN = p.wiN;
       w.payout = res.prize || 0; p.akce += w.payout;
       w.streakN = p.streak + 1; w.streakBonus = Math.round((res.prize || 0) * Math.min(C.streak.max, C.streak.step * p.streak) / 100);
       p.akce += w.streakBonus; p.streak = w.streakN; p.best = Math.max(p.best, p.streak); p.lstreak = 0;

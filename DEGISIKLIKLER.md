@@ -1,5 +1,14 @@
 # Değişiklikler
 
+## 4 · 29 Kasım 2026
+
+Bedava inci dengesi (kullanıcı kararı: oyuncu bir yerde rezervini tüketip satın almaya, reklama ya da öteki oyunlarımıza yönelsin). Tavlalar deposundaki çekirdekle aynı.
+
+- **cekirdek** (`economy.js`): galibiyet incisine günlük tavan, `winInciGun: 1`. Günün yalnız ilk galibiyeti inci verir; sonrakiler yalnız akçe. Oyun `GAME.eco.winInciGun` ile değiştirebilir (0: sınırsız).
+- **cekirdek** (`shell.js`): sonuç penceresinde sayaç ("Bugünkü galibiyet incisi: 1/1"); "İncin yetmiyor" penceresinde paketlerden önce Oyun Ağı kartı (ödülü alınmamış oyun sayısı ya da günün büyük görevi) ve "Oyunlara bak" düğmesi.
+- **cekirdek** (`lang/en.js`): yeni metinlerin İngilizcesi.
+- **ag** (`js/alpaybora-network.js`): kurulum ödülü 25 → 40 inci; `firsat()` sorgusu (kalan oyun ve ödüller). Tavla oyunları aynı dosyayı taşır (tavlalar deposuna da işlendi).
+
 ## 3 · 29 Kasım 2026
 
 Bütün güncel iyileştirmeler ortak depoda birleşti; İzkapan'da bekleyen dosya kalmadı.

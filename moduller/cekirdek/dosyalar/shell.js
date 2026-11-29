@@ -370,11 +370,21 @@
     Kit.openDlg('<h2 id="dlgT">' + tx('İncin yetmiyor') + '</h2>' + balance()
       + '<p class="warn">' + tx('Bunun için {0} <i class="inci"></i> gerekiyor, sende {1} var. {2} <i class="inci"></i> eksik.', need, E.p.inci, lack) + '</p>'
       + '<p>' + (cd ? tx('Satın alma için internet bağlantısı gerekiyor.') : yine && !geri ? tx('Bir inci paketi seç; ödeme bitince alışverişin kendiliğinden tamamlanır.') : tx('Bir inci paketi seç; ödeme bitince kaldığın yerden sürdürürsün.')) + '</p>'
+      + agKart()
       + '<div class="shop eksik">' + L.map(x => '<div class="it' + (x === yeter ? ' sec' : '') + '"><i class="inci big"></i><div class="tx"><b>' + x.p.name + ' · ' + x.p.inci + ' <i class="inci"></i></b><small>' + (x === yeter ? tx('Eksiğini kapatır') : x.p.inci < lack ? tx('Tek başına yetmez') : tx('Daha çok inci, daha uygun')) + '</small></div>'
         + '<button class="btn sm' + (x === yeter ? ' pri' : '') + '" data-act="eksik-al" data-val="' + x.i + '" type="button"' + (cd ? ' disabled' : '') + (x === yeter ? ' data-focus' : '') + '>' + tx('Satın al') + ' · ' + x.p.price + '</button></div>').join('') + '</div>'
       + '<p class="note">' + (window.KIT_BILLING ? tx('Ödeme App Store ya da Google Play üzerinden yapılır.') : tx('Deneme modu: gerçek ödeme alınmaz, fiyatlar örnektir.')) + '</p>'
       + '<div class="foot"><button class="btn" data-act="eksik-carsi" type="button">' + tx('Bedava inci yolları') + '</button><button class="btn" data-act="kapat" type="button">' + tx('Vazgeç') + '</button></div>', 'eksik');
   }
+  // Oyun Ağı önce (kullanıcı, 29 Kasım 2026): inci yetmeyince ilk yol başka oyunlarımızı kurmak; ödülü alınmamış oyun yoksa günün büyük görevi.
+  function agKart() {
+    const AG = window.AlpayboraNetwork, f = AG && AG.firsat ? AG.firsat() : null; if (!f || Kit.cfg.NO_AG) return '';
+    const ne = f.kalan ? tx('Oyunlarımızı kur: oyun başına +{0} <i class="inci"></i>', f.kesif) : !f.buyukTamam ? tx('Bugün başka bir oyunumuzda maç bitir: +{0} <i class="inci"></i>', f.oyna) : '';
+    if (!ne) return '';
+    return '<div class="shop eksik"><div class="it sec"><i class="inci big"></i><div class="tx"><b>' + ne + '</b><small>' + (f.kalan ? tx('{0} oyunumuz seni bekliyor. Bedava, satın alma gerekmez.', f.kalan) : tx('Alpaybora oyunları arasında geçiş yap, ödülü burada al.')) + '</small></div>'
+      + '<button class="btn sm pri" data-act="eksik-ag" type="button">' + tx('Oyunlara bak') + '</button></div></div><p class="note">' + tx('Ya da bir inci paketi seç:') + '</p>';
+  }
+  Kit.on('eksik-ag', () => { eksikYine = null; S.shopCat = 'ag'; showShop('', true); });
   S.eksik = showEksik;
   Kit.on('eksik-al', b => { const p = E.cfg.products[+b.dataset.val], need = eksikNeed, yine = eksikYine, geri = eksikGeri; if (!p) return;
     E.purchase(p, ok => {
