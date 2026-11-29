@@ -1,0 +1,7 @@
+{
+  "name": "masalar",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Alpaybora masa oyunlarının ortak deposu ve kurulum betiği",
+  "scripts": { "test": "node test/kur-test.js", "hepsi": "node kur.js --hepsi ..", "denetle": "node kur.js --hepsi .. --denetle" }
+}

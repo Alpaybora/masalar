@@ -1,0 +1,9 @@
+{
+ "oyun": "yenioyun",
+ "yollar": { "kit": "www/kit", "oyun": "www/game", "araclar": "tools" },
+ "moduller": {
+  "ag": true,
+  "cekirdek": true,
+  "duzen": true
+ }
+}

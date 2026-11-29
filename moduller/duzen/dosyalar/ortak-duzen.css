@@ -1,0 +1,73 @@
+/* MASALAR · ortak düzen (modül: duzen). Bu dosya ortak depodan gelir (github.com/Alpaybora/masalar); oyunun içinde düzenlenmez.
+   Oyunun kendi game.css dosyasından SONRA yüklenir. Puan kutusunda avatar ayrı öğeyse sınıfı .bavx olmalıdır. */
+/* ---------- Gulbaha v92-v94'ten alınan düzen (29 Kasım 2026) ----------
+   Dikey telefonda tek üst satır: "Sen" ve rakip kutuları daralır; üst menü ve oyunun adı ikisinin arasına yerleşir. Üstte iki satır yerine tek satır kalır.
+   Seviye, isim ve avatarın altında yazar (orta yazı gerekmez). Alt araç çubuğu biraz incelir, dokunma alanı 40 px'in altına inmez.
+   Bizingo'ya uyarlama: avatar ayrı bir öğedir (.bavx), isimle aynı satırda durur. */
+.chip .lv{display:block;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.chip .lv b{color:var(--ink);font-weight:700}
+.chip .lv:empty{display:none!important}
+@media not ((orientation:portrait) and (max-width:699px)){ .chip .lv{display:none} }
+@media (orientation:portrait) and (max-width:699px){
+  .app{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;column-gap:6px;row-gap:5px}
+  .scores{display:contents}
+  #chip0{grid-column:1;grid-row:1} .top{grid-column:2;grid-row:1} #chip1{grid-column:3;grid-row:1}
+  .mid{display:none}
+  .stage{grid-column:1/-1;grid-row:2}.extra{grid-column:1/-1;grid-row:3}.timer{grid-column:1/-1;grid-row:4}.srow{grid-column:1/-1;grid-row:5}.actions{grid-column:1/-1;grid-row:6}.adband{grid-column:1/-1;grid-row:7}
+  .extra:empty,.timer:not(.on){display:none}
+  .timer.on{display:block}
+  .chip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:end;column-gap:4px;row-gap:1px;padding:5px 7px 4px}
+  .chip .bavx{grid-column:1;grid-row:1;align-self:center;margin-inline-end:1px}
+  .chip .bavx .bav,.chip .bavx img,.chip .bavx svg{width:24px;height:24px}
+  .chip .nm{grid-column:2/-1;grid-row:1;align-self:center;font-size:13px;line-height:1.12;display:block;white-space:normal;overflow-wrap:normal;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;max-height:2.3em}
+  .chip .nm::before{position:absolute;inset-inline-start:25px;top:23px;width:9px;height:9px;box-shadow:0 0 0 1.5px var(--panel)}   /* taş rengi noktası avatarın köşesine biner: dar kutuda isme yer kalır */
+  .chip .lv{display:block;grid-column:1/3;grid-row:2;align-self:end;padding-bottom:2px;white-space:normal;overflow-wrap:anywhere;font-size:10.5px}
+  .chip .sc{grid-column:3;grid-row:2;font-size:18px;text-align:end;align-self:end}
+  .top{flex-wrap:wrap;justify-content:center;align-content:center;align-self:center;column-gap:2px;row-gap:3px;max-width:178px;padding:0}
+  .top .sp{display:none}
+  .top .mark,.top.t-mark .mark{display:flex;flex:0 0 100%;justify-content:center;gap:5px;font-size:14px;letter-spacing:.1em}
+  .top .mark span,.top.tight .mark span{display:inline}
+  .top .mark svg{width:14px;height:13px}
+  .top .lnk.tl,.top.t-ico .lnk.tl{flex-direction:row;text-decoration:none;padding:4px;min-width:34px;min-height:34px;justify-content:center}
+  .top .lnk.tl svg,.top.t-ico .lnk.tl svg{display:block;width:21px;height:21px}
+  .top .lnk.tl span,.top.t-ico .lnk.tl span{display:none}
+  .top .giftb,.top.t-gift .giftb{padding:4px 8px;min-height:32px}
+  .top .giftb span{display:none}
+  .top .purse{min-height:30px;padding:3px 9px 3px 7px;font-size:12.5px}
+  .actions{gap:6px}
+  .actions .btn.tab{min-height:42px;padding:3px 2px 2px;gap:1px;font-size:11px}
+  .actions .btn.tab svg{width:19px;height:19px}
+}
+@media (orientation:portrait) and (max-width:699px) and (max-height:700px){
+  .actions .btn.tab{min-height:40px}
+  .chip .nm{font-size:12.5px}
+}
+@media (orientation:portrait) and (max-width:370px){
+  .top{max-width:150px}
+  .top .lnk.tl,.top.t-ico .lnk.tl{min-width:30px;padding:3px}
+  .top .purse .pl{display:none}
+  .chip{padding:4px 6px 3px}
+  .chip{column-gap:3px}
+  .chip .bavx .bav,.chip .bavx img,.chip .bavx svg{width:20px;height:20px}
+  .chip .nm{font-size:11.5px;letter-spacing:-.01em}
+  .chip .nm::before{inset-inline-start:19px;top:18px;width:8px;height:8px}
+}
+/* Üst menü düğmeleri artık kendi zeminiyle çizilir (kit.css, Gulbaha v94): görselli zeminde yazıları açık renge çeviren kural bu düğmelere uygulanmaz. */
+body.zem .top .lnk.tl{color:var(--ink);text-shadow:none}
+/* Mağaza daha okunur (Gulbaha v92): sekme düğmeleri biraz büyük ve koyu yazılı; yan tutulan telefonda sekmeler yana kayan tek satıra iner, ürünlere yer kalır. */
+.ctabs button{font-size:13.5px;min-height:42px;color:var(--ink)}
+.ctabs button.on{color:var(--on-accent,#fff)}
+.shop .it .tx b{line-height:1.25}
+.shop .it .tx small{line-height:1.35}
+@media (orientation:landscape) and (max-height:500px){
+  .ov{padding:6px 0 0}
+  .sheet{max-width:min(860px,96vw);padding:10px 16px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .sheet h2{font-size:18px}
+  .dtabs{margin:0 0 4px}.dtabs button{min-height:34px}
+  .ctabs{top:-10px;display:flex;flex-shrink:0;overflow-x:auto;overflow-y:hidden;gap:6px;margin:0 -2px 6px;padding:6px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ctabs::-webkit-scrollbar{display:none}
+  .ctabs button{flex:0 0 auto;min-height:38px;padding:6px 14px;white-space:nowrap}
+  .ctabs button br{display:none}
+  .foot{padding:6px 0 calc(8px + env(safe-area-inset-bottom));bottom:calc(-8px - env(safe-area-inset-bottom));margin-bottom:calc(-8px - env(safe-area-inset-bottom))}
+  .foot .btn{min-height:40px}
+}

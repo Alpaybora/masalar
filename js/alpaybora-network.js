@@ -10,9 +10,13 @@
 // (bugün buradan başka bir oyunumuzu açtıysan ya da bu oyuna başka bir oyunumuzdan geldiysen). Hatırlatma 3., 10., 30. maçta, günde en çok bir.
 (function () {
   'use strict';
-  const SURUM = 1;
+  const SURUM = 2;
   const BETIK = (typeof document !== 'undefined' && document.currentScript && document.currentScript.dataset.oyun) || null;   // <script ... data-oyun="izkapan">
-  const KESIF = 25, GUNLUK = 5, HATIR = [3, 10, 30];
+  const KESIF = 25, GUNLUK = 5, OYNA = 15, HATIR = [3, 10, 30];
+  // Büyük çapraz görev (kullanıcı, 28 Kasım 2026: "görev öteki oyuna yönlendirecek; onu OYNADIĞINDA daha fazla para"):
+  // ağdan gidilen oyunda bir maç bitirince hedef oyun imzalı bir dönüş adresi üretir; kaynak oyun imzayı doğrulayıp OYNA incisini verir.
+  // İmza HMAC-SHA256, anahtar iki uygulamada da gömülüdür: istemci düzeyi bir bütünlük önlemidir, sunucu gelince sunucu imzasına taşınır.
+  const SIR = 'alpaybora-ag-v1-c7f2a9';
   // Oyun kataloğu: bütün oyunlarda aynı liste. yayin.android / yayin.ios: mağazada var mı (yoksa kurulu değilken "Yakında" yazar).
   // ios: App Store kimliği (sayı) yayımlanınca yazılır.
   const OYUNLAR = [
@@ -21,6 +25,8 @@
     { id: 'gulbaha', ad: 'Gulbaha', paket: 'com.alpaybora.gulbaha', ikon: '❀', renk: '#c0504d', yayin: { android: false, ios: false }, ios: null },
     { id: 'terstavla', ad: 'Ters Tavla', paket: 'com.alpaybora.terstavla', ikon: '⇆', renk: '#4f81bd', yayin: { android: false, ios: false }, ios: null },
     { id: 'hapis', ad: 'Hapis', paket: 'com.alpaybora.hapis', ikon: '⛓', renk: '#7a3550', yayin: { android: false, ios: false }, ios: null },
+    // gizli: oyun kataloğa kayıtlıdır (kendi kopyası çalışsın diye) ama öteki oyunların listesinde ve yerel sorgularında görünmez. Paket kimliği kesinleşip oyun yayına yaklaşınca kaldırılır.
+    { id: 'bizingo', ad: 'Bizingo', paket: 'com.bizingo.bizingo', ikon: '▲', renk: '#1e4442', yayin: { android: false, ios: false }, ios: null, gizli: true },
   ];
   const sema = id => 'alpaybora-' + id;
 
@@ -79,7 +85,11 @@
     'zh-TW': ['Alpaybora 遊戲', '安裝我們的其他遊戲，賺取珍珠。', '下載', '開啟', '即將推出', '首次安裝 +{0}', '已領取獎勵', '今日聯動任務：開啟我們的另一款遊戲（+{0}）', '今日聯動任務已完成', '試過 Alpaybora 的其他遊戲嗎？「探索」裡有獎勵等著你。', '探索', '你獲得了 +{0} 顆珍珠', '關閉', '拼合三角牌', '圍困共用棋子', '不打子的雙陸棋', '棋子反向賽跑', '困子雙陸棋：鎖住對手的棋子'],
   };
   T['sr-ME'] = T.cnr;
-  const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis'];
+  const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo'];
+  // Son 4 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
+  T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
+  T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
+  T.tr.push('Üç yandan çevir, taşı al'); T.en.push('Surround on three sides to capture');   // d_bizingo (öteki diller İngilizceye düşer)
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';
@@ -95,6 +105,7 @@
   function duzelt() {
     K.v = SURUM; K.kesif = K.kesif || {}; K.oyna = K.oyna || {}; K.acti = K.acti || {}; K.geldi = K.geldi || {};
     K.gorevGun = K.gorevGun || 0; K.hatirGun = K.hatirGun || 0; K.hatirSay = K.hatirSay || 0;
+    K.buyukGun = K.buyukGun || 0; K.donusGun = K.donusGun || 0; K.nonce = Array.isArray(K.nonce) ? K.nonce : [];
   }
 
   // ---- cihaz ----
@@ -121,7 +132,7 @@
 
   // ---- ayar ----
   const C = { oyun: null, inciEkle: null, yenile: null, kesfetAc: null, olc: null };
-  const digerleri = () => OYUNLAR.filter(o => o.id !== C.oyun);
+  const digerleri = () => OYUNLAR.filter(o => o.id !== C.oyun && !o.gizli);
   function ver(n, neden) {
     if (!n || !C.inciEkle) return;
     try { C.inciEkle(n, neden); } catch (e) {}
@@ -142,14 +153,35 @@
     }
     if (degisti && C.yenile) try { C.yenile(); } catch (e) {}
   }
-  function gelenAdres(u) {
-    // alpaybora-<buoyun>://ag?kaynak=<id>
+  // HMAC-SHA256 imza (hex, 24 harf). WebCrypto yoksa null: büyük görev akışı o cihazda kapalı kalır.
+  async function imza(metin) {
+    try {
+      const c = (typeof crypto !== 'undefined' && crypto.subtle) ? crypto : null; if (!c) return null;
+      const enc = new TextEncoder();
+      const key = await c.subtle.importKey('raw', enc.encode(SIR), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+      const buf = await c.subtle.sign('HMAC', key, enc.encode(metin));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('').slice(0, 24);
+    } catch (e) { return null; }
+  }
+  async function gelenAdres(u) {
+    // alpaybora-<buoyun>://ag?kaynak=<id>[&oynadi=1&gun=..&n=..&im=..]
     try {
       if (!u || u.indexOf(sema(C.oyun) + '://') !== 0) return;
       const m = /[?&]kaynak=([a-z0-9_-]+)/i.exec(u), k = m && m[1];
       if (!k || k === C.oyun || !OYUNLAR.some(o => o.id === k)) return;
       K.geldi[k] = bugun(); yaz(); gunlukKontrol();
       if (C.olc) try { C.olc('ag_geldi', { kaynak: k }); } catch (e) {}
+      // Büyük görev dönüşü: gittiğin oyunda maç bittiyse imzalı ödül adresiyle dönersin.
+      const q = {}; for (const [, a, v] of u.matchAll(/[?&]([a-z]+)=([^&]*)/gi)) q[a.toLowerCase()] = decodeURIComponent(v);
+      if (q.oynadi === '1' && q.gun && q.n && q.im) {
+        const g = bugun();
+        if (String(g) !== q.gun || K.buyukGun === g || K.nonce.includes(q.n)) return;
+        const bek = await imza(['oyna', k, C.oyun, q.gun, q.n].join('|'));
+        if (!bek || bek !== q.im) return;
+        K.buyukGun = g; K.nonce.push(q.n); if (K.nonce.length > 30) K.nonce = K.nonce.slice(-30); yaz();
+        ver(OYNA, 'oyna_' + k);
+        if (C.olc) try { C.olc('ag_oyna_odul', { oyun: k }); } catch (e) {}
+      }
     } catch (e) {}
   }
 
@@ -184,7 +216,8 @@
       return '<div class="ago" data-ago="' + o.id + '"><span class="agi" style="background:' + o.renk + '">' + o.ikon + '</span><span class="agt"><b>' + esc(o.ad) + '</b><small>' + esc(t('d_' + o.id)) + '</small><em>' + esc(not) + '</em></span>' + btn + '</div>';
     };
     return '<div class="agk" data-agk><p>' + esc(t('alt')) + '</p><div class="agl">' + digerleri().map(satir).join('') + '</div>'
-      + '<div class="agg">' + esc(K.gorevGun === g ? '✓ ' + t('tamam') : t('gorev', GUNLUK)) + '</div></div>';
+      + '<div class="agg">' + esc(K.gorevGun === g ? '✓ ' + t('tamam') : t('gorev', GUNLUK))
+      + '<br>' + esc(K.buyukGun === g ? '✓ ' + t('buyukTamam') : t('buyuk', OYNA)) + '</div></div>';
   }
   let hBox = null;
   function bildir(msg, kesfetDugmesi) {
@@ -199,6 +232,7 @@
     const el = e.target.closest && e.target.closest('[data-ag]'); if (!el) return;
     const ne = el.dataset.ag, o = OYUNLAR.find(x => x.id === el.dataset.id);
     if (ne === 'kapat') { if (hBox) { hBox.remove(); hBox = null; } return; }
+    if (ne === 'don') { const u = el.dataset.url; if (hBox) { hBox.remove(); hBox = null; } if (u) adresAc(u); return; }
     if (ne === 'kesfet') { if (hBox) { hBox.remove(); hBox = null; } if (C.kesfetAc) C.kesfetAc(); return; }
     if (!o) return;
     if (ne === 'ac') {
@@ -237,14 +271,30 @@
     maSonrasi() {
       const g = bugun(), o = K.oyna[C.oyun] = K.oyna[C.oyun] || { toplam: 0, gun: 0, gunluk: 0 };
       o.toplam++; if (o.gun !== g) { o.gun = g; o.gunluk = 0; } o.gunluk++; yaz();
+      // Büyük görev dönüşü: bugün ağdan gelindiyse, buradaki İLK biten maçta kaynak oyuna imzalı dönüş teklif edilir (günde bir kez).
+      const kay = Object.keys(K.geldi).find(x => K.geldi[x] === g && OYUNLAR.some(o2 => o2.id === x));
+      if (kay && K.donusGun !== g) {
+        K.donusGun = g; yaz();
+        const n = Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+        imza(['oyna', C.oyun, kay, String(g), n].join('|')).then(im => {
+          if (!im) return;
+          const ko = OYUNLAR.find(o2 => o2.id === kay);
+          const u = sema(kay) + '://ag?kaynak=' + C.oyun + '&oynadi=1&gun=' + g + '&n=' + n + '&im=' + im;
+          setTimeout(() => {
+            bildir(t('don', ko ? ko.ad : kay, OYNA));
+            if (hBox) hBox.innerHTML = '<span>' + esc(t('don', ko ? ko.ad : kay, OYNA)) + '</span><button class="agb" type="button" data-ag="don" data-url="' + esc(u) + '">' + esc(t('geri')) + '</button><button class="agx" type="button" data-ag="kapat">✕</button>';
+          }, 1500);
+          if (C.olc) try { C.olc('ag_donus_teklif', { hedef: kay }); } catch (e) {}
+        });
+      }
       const kalan = digerleri().some(x => !K.kesif[x.id] && (satista(x) || kurulu[x.id]));
       if (HATIR.includes(o.toplam) && K.hatirGun !== g && kalan) { K.hatirGun = g; K.hatirSay++; yaz(); setTimeout(() => bildir(t('hatir'), !!C.kesfetAc), 1200); }
       return o.toplam;
     },
-    caprazGorev() { const g = bugun(); return { tamam: K.gorevGun === g, acti: Object.keys(K.acti).filter(k => K.acti[k] === g), geldi: Object.keys(K.geldi).filter(k => K.geldi[k] === g), odul: GUNLUK }; },
+    caprazGorev() { const g = bugun(); return { tamam: K.gorevGun === g, buyukTamam: K.buyukGun === g, acti: Object.keys(K.acti).filter(k => K.acti[k] === g), geldi: Object.keys(K.geldi).filter(k => K.geldi[k] === g), odul: GUNLUK, buyukOdul: OYNA }; },
     kesifHtml, tara, baslik: () => t('baslik'), sekme: () => t('kesfet'),
     kurulu: () => Object.assign({}, kurulu), kayit: () => JSON.parse(JSON.stringify(K)),
-    _gelen: gelenAdres,   // sınamalar için
+    _gelen: gelenAdres, _imza: imza,   // sınamalar için
   };
   if (typeof window !== 'undefined') window.AlpayboraNetwork = API;
 })();

@@ -1,0 +1,67 @@
+/* Görsel 2.5B · gorsel25.js parçalarının renkleri, gölgeleri ve hareketleri. Oyun kendi CSS'inde yalnızca --pc-* değişkenlerini değiştirir. */
+:root{
+  --pc-face:#fdfcf8; --pc-ink:#14203a; --pc-edge:#8e9ab3; --pc-side:#cdc3ab; --pc-back:#2f5fb8;   /* üst yüz, yazı, kenar çizgisi, yan yüz, kapalı yüz */
+  --pc-accent:#d9482b; --pc-gold:#c8962e; --pc-on-num:#fff;
+  --pc-shade:#101a33; --pc-sh1:.30; --pc-sh2:.15; --pc-sh3:.09;                                   /* gölge rengi ve üç katmanın koyuluğu */
+  --pc-n0:#5d6675; --pc-n1:#1f4fa8; --pc-n2:#12909c; --pc-n3:#1d8a4e; --pc-n4:#cf4630; --pc-n5:#7b4a9c;   /* benek renkleri */
+  --pc-font:inherit;
+}
+@media (prefers-color-scheme: dark){
+  :root{--pc-shade:#000; --pc-sh1:.5; --pc-sh2:.26; --pc-sh3:.16; --pc-back:#3b6fd0; --pc-accent:#f0694f; --pc-gold:#e0b04a}
+}
+
+/* Katmanlar */
+.pc-sh{fill:var(--pc-shade);stroke:var(--pc-shade);stroke-linejoin:round;stroke-linecap:round}
+.pc-l1{opacity:var(--pc-sh1)}.pc-l2{opacity:var(--pc-sh2)}.pc-l3{opacity:var(--pc-sh3)}
+.pc-side{fill:var(--pc-side);stroke:var(--pc-side);stroke-linejoin:round;stroke-linecap:round}
+.pc-lip{fill:#000;stroke:#000;stroke-linejoin:round;stroke-linecap:round;opacity:.2}
+.pc-ln{fill:none}
+.pc-face{fill:var(--pc-face);stroke:var(--pc-edge);stroke-width:1.2}
+.pc-back{fill:var(--pc-back);stroke:var(--pc-edge);stroke-width:1.2}
+.pc-ov{pointer-events:none}
+
+/* Süsler */
+.pc-pipsh{fill:#000;opacity:.22;pointer-events:none}
+.pc-pip{fill:var(--pc-n0)}
+.pc-pip.w0{fill:var(--pc-n0)}.pc-pip.w1{fill:var(--pc-n1)}.pc-pip.w2{fill:var(--pc-n2)}.pc-pip.w3{fill:var(--pc-n3)}.pc-pip.w4{fill:var(--pc-n4)}.pc-pip.w5{fill:var(--pc-n5)}
+.pc-socket{fill:#000;fill-opacity:.07}
+.pc-num{font-family:var(--pc-font);font-weight:700;fill:var(--pc-on-num);text-anchor:middle;pointer-events:none}
+.pc-num.pc-ink{fill:var(--pc-ink)}
+
+/* Durumlar: seçili, oynanabilir, son konan */
+.pc.sel .pc-face{stroke:var(--pc-accent);stroke-width:5}
+.pc.can .pc-face{stroke:var(--pc-gold);stroke-width:4.5}
+.pc.last .pc-face{stroke:var(--pc-accent);stroke-width:4}
+.pc.sel .pc-bev,.pc.can .pc-bev,.pc.last .pc-bev{display:none}
+.pc.dim{filter:saturate(.62)}   /* oynanamayan parça: soluklaştırma yok, yalnızca doygunluk düşer; okunaklı kalır */
+
+/* Hazır renk takımları: bir kapsayıcıya ya da tek parçaya data-pc-set ile verilir */
+[data-pc-set="iznik"]{--pc-face:#fdfcf8; --pc-ink:#14203a; --pc-edge:#8e9ab3; --pc-side:#cdc3ab}
+[data-pc-set="gece"]{--pc-face:#1b2a52; --pc-ink:#f2f4fa; --pc-edge:#6274ad; --pc-side:#0c1532; --pc-on-num:#0d1630;
+  --pc-n0:#9aa3b5; --pc-n1:#6f9cf5; --pc-n2:#35c6d0; --pc-n3:#48c783; --pc-n4:#f47a62; --pc-n5:#bb90e3}
+[data-pc-set="gul"]{--pc-face:#fff5f1; --pc-ink:#3a1420; --pc-edge:#b9989c; --pc-side:#d9b4ab;
+  --pc-n0:#77686c; --pc-n1:#b0336a; --pc-n2:#d2702a; --pc-n3:#5c8c38; --pc-n4:#c22f2b; --pc-n5:#8a4bb0}
+[data-pc-set="mermer"]{--pc-face:#f6f6f3; --pc-ink:#1c2433; --pc-edge:#a3abbb; --pc-side:#bcc2ce}
+[data-pc-set="sedef"]{--pc-face:#f7f0e6; --pc-ink:#2c2118; --pc-edge:#b7a18a; --pc-side:#c9b49c}
+[data-pc-set="zumrut"]{--pc-face:#0e3a33; --pc-ink:#f4ecd2; --pc-edge:#cfa945; --pc-side:#8a6a1e; --pc-on-num:#0a221e;
+  --pc-n0:#c3bca6; --pc-n1:#86b4ff; --pc-n2:#55d8d1; --pc-n3:#84de8f; --pc-n4:#ff9277; --pc-n5:#d6a8f4}
+[data-pc-set="ahsap"]{--pc-face:#d9a866; --pc-ink:#3a2410; --pc-edge:#8a5f30; --pc-side:#9a6a36}
+[data-pc-set="altin"]{--pc-face:#e8bd4f; --pc-ink:#4a3508; --pc-edge:#a67c1c; --pc-side:#a87b17}
+
+/* İki oyunculu oyunlar için hazır taş renkleri */
+.pc.p-acik{--pc-face:#f4efe4; --pc-ink:#2a2418; --pc-edge:#a39a86; --pc-side:#c1b69c}
+.pc.p-koyu{--pc-face:#2b3140; --pc-ink:#eef1f7; --pc-edge:#0f131c; --pc-side:#151923}
+.pc.p-kirmizi{--pc-face:#cf4630; --pc-ink:#fff; --pc-edge:#8f2a1b; --pc-side:#8c2c1e}
+.pc.p-mavi{--pc-face:#2f66c4; --pc-ink:#fff; --pc-edge:#1b3f85; --pc-side:#1d438a}
+
+/* Hareket */
+.pc.drop{animation:pc-drop .5s cubic-bezier(.3,.9,.4,1);transform-box:fill-box;transform-origin:center}
+@keyframes pc-drop{0%{transform:translateY(-46px) scale(1.16);opacity:0}22%{opacity:1}62%{transform:translateY(0) scale(1)}78%{transform:translateY(-4px) scale(1.01)}100%{transform:none}}
+.pc-sh.shin,.shin .pc-sh{animation:pc-shin .5s ease-out;transform-box:fill-box;transform-origin:center}
+@keyframes pc-shin{0%{transform:translate(14px,22px) scale(1.2);opacity:0}62%{transform:none;opacity:1}}
+.pc.lift{transform:translateY(-7px);transition:transform .14s ease-out}                      /* seçilen parça hafifçe kalkar */
+.pc.pop{animation:pc-pop .45s ease-out;transform-box:fill-box;transform-origin:center}     /* bonus, taş alma */
+@keyframes pc-pop{0%{transform:scale(1)}40%{transform:scale(1.18)}100%{transform:scale(1)}}
+.pc.bad{animation:pc-bad .32s linear;transform-box:fill-box;transform-origin:center}       /* geçersiz hamle */
+@keyframes pc-bad{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@media (prefers-reduced-motion: reduce){.pc.drop,.pc-sh.shin,.shin .pc-sh,.pc.pop,.pc.bad{animation:none}.pc.lift{transition:none}}

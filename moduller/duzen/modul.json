@@ -1,0 +1,14 @@
+{
+ "aciklama": "Dikey telefonda tek üst satır (Sen | menü ve oyun adı | rakip), seviye puan kutusunda, ince alt araç çubuğu; okunur mağaza sekmeleri; yan tutulan telefonda tek satır sekme. Kaynağı Gulbaha v92-v94.",
+ "dosyalar": [
+  {
+   "kaynak": "ortak-duzen.css",
+   "hedef": "{oyun}/ortak-duzen.css"
+  },
+  {
+   "kaynak": "masa-duzen.js",
+   "hedef": "{oyun}/masa-duzen.js"
+  }
+ ],
+ "oyunda": "index.html: oyunun game.css bağlantısından sonra <link rel=\"stylesheet\" href=\"game/ortak-duzen.css\">, game.js betiğinden önce <script src=\"game/masa-duzen.js\">; render içinde MasaDuzen.seviye(G)."
+}

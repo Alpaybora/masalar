@@ -1,0 +1,78 @@
+{
+ "aciklama": "Oyun çekirdeği (kit): kabuk, ekonomi, mağaza iskeleti, görevler, sezon, kumbara, Kulüp, VIP, ölçüm, çevrimiçi, Fotoğraf, 2,5B çizim. Kaynağı Gulbaha çekirdeği v95; üstüne masa oyunlarının kancaları: GAME.shopCats, GAME.shopTitle, GAME.shopBack, GAME.newTop (shell.js), KIT_ADS.interstitial ve CINTEMANI_* adları (native.js), GAME.noDice (vip.js).",
+ "dosyalar": [
+  {
+   "kaynak": "ai.js",
+   "hedef": "{kit}/ai.js"
+  },
+  {
+   "kaynak": "core.js",
+   "hedef": "{kit}/core.js"
+  },
+  {
+   "kaynak": "economy.js",
+   "hedef": "{kit}/economy.js"
+  },
+  {
+   "kaynak": "ek.css",
+   "hedef": "{kit}/ek.css"
+  },
+  {
+   "kaynak": "ek.js",
+   "hedef": "{kit}/ek.js"
+  },
+  {
+   "kaynak": "fonts.css",
+   "hedef": "{kit}/fonts.css"
+  },
+  {
+   "kaynak": "foto.js",
+   "hedef": "{kit}/foto.js"
+  },
+  {
+   "kaynak": "gorsel25.css",
+   "hedef": "{kit}/gorsel25.css"
+  },
+  {
+   "kaynak": "gorsel25.js",
+   "hedef": "{kit}/gorsel25.js"
+  },
+  {
+   "kaynak": "grid.js",
+   "hedef": "{kit}/grid.js"
+  },
+  {
+   "kaynak": "i18n.js",
+   "hedef": "{kit}/i18n.js"
+  },
+  {
+   "kaynak": "kit.css",
+   "hedef": "{kit}/kit.css"
+  },
+  {
+   "kaynak": "native.js",
+   "hedef": "{kit}/native.js"
+  },
+  {
+   "kaynak": "net.js",
+   "hedef": "{kit}/net.js"
+  },
+  {
+   "kaynak": "olcum.js",
+   "hedef": "{kit}/olcum.js"
+  },
+  {
+   "kaynak": "shell.js",
+   "hedef": "{kit}/shell.js"
+  },
+  {
+   "kaynak": "ui.js",
+   "hedef": "{kit}/ui.js"
+  },
+  {
+   "kaynak": "vip.js",
+   "hedef": "{kit}/vip.js"
+  }
+ ],
+ "kapsam_disi": "kit/lang (dil dosyaları), kit/vendor (three.js, html-to-image), kit/fonts: şimdilik her oyunun kendi kopyası."
+}

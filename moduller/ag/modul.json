@@ -1,0 +1,17 @@
+{
+ "aciklama": "Alpaybora Oyun Ağı: Keşfet listesi, kurulu oyun ödülü, günlük ağ görevi, büyük görev (imzalı dönüş), maç sonu hatırlatma; yerel (Android/iOS) ayar betiği. Katalog tek yerde durur: alpaybora-network.js içindeki OYUNLAR ve ag_yerel.py içindeki OYUNLAR aynı olmalı. Oyun Ağı dosyasının tek kopyası deponun kökündedir: js/alpaybora-network.js.",
+ "dosyalar": [
+  {
+   "kaynak": "../../../js/alpaybora-network.js",
+   "hedef": "{kit}/alpaybora-network.js"
+  },
+  {
+   "kaynak": "ag_yerel.py",
+   "hedef": "{araclar}/ag_yerel.py"
+  }
+ ],
+ "sonra": [
+  "python3 {araclar}/ag_yerel.py {id} {kok}"
+ ],
+ "oyunda": "index.html: <script src=\"…/alpaybora-network.js\" data-oyun=\"<id>\">; maç sonunda AlpayboraNetwork.maSonrasi(); mağazada Keşfet bölümü (kesifHtml)."
+}

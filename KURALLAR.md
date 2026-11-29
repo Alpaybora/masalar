@@ -1,0 +1,50 @@
+# Çalışma kuralı
+
+Kullanıcı kararı, 29 Kasım 2026: "Masa oyunlarında yaptığımız her düzenleme ve geliştirme ortak depoya girsin ve oyunlara kurulum betiğiyle kurulsun. Sonra bütün masa oyunlarına uygulansın."
+
+## Kural
+
+1. **Önce ortak depo.** Bir masa oyununda yapılan, başka masa oyununda da işe yarayacak her düzenleme ve geliştirme bu depoya girer (`moduller/`). Yalnız o oyuna ait olan (oyunun kuralları, kendi tahtası, kendi görselleri) oyunun deposunda kalır.
+2. **Oyuna betikle kurulur.** Ortak dosya oyuna elle kopyalanmaz: `node kur.js <oyun klasörü>`.
+3. **Ortak dosya oyunun içinde düzenlenmez.** `masalar.kilit.json` içinde adı geçen dosyalar ortak depoya aittir. Oyunun içinde değiştirilirse `--denetle` hata verir.
+4. **Sonra bütün masa oyunlarına.** Değişiklik `oyunlar.json` içindeki bütün oyunlara kurulur, her oyunun kendi sınamaları koşulur, depolar gönderilir.
+
+## Bir geliştirme nasıl yapılır
+
+1. Depoları yan yana indir (üst klasörde `masalar`, `tintema`, `izkapan`, `bizingo`).
+2. Değişikliği yap:
+   - Doğrudan burada, modülün kaynak dosyasında (`moduller/<modül>/dosyalar/`; Oyun Ağı için `js/alpaybora-network.js`); ya da
+   - bir oyunun içinde deneyip beğenince geri al: `node kur.js ../izkapan --al kit/shell.js`.
+3. `SURUM` dosyasındaki sayıyı bir artır, `DEGISIKLIKLER.md` başına ne değiştiğini yaz.
+4. `node test/kur-test.js` (betiğin kendi sınaması).
+5. Bütün oyunlara kur: `node kur.js --hepsi ..`
+6. Her oyunda o oyunun sınamalarını koş (Tintema: `npm test` ve `test/`; İzkapan: `npm test` ve `tests/`; Bizingo: `tools/duman.js` ve ötekiler).
+7. Önce bu depoyu, sonra oyunların depolarını gönder. Derleme isteniyorsa oyunun gönderim iletisine `[derle]` yazılır; yazılmazsa derleme çalışmaz.
+
+## Yeni ortak parça (modül) eklemek
+
+`moduller/<ad>/modul.json` ve `moduller/<ad>/dosyalar/`. `modul.json`:
+
+```json
+{ "aciklama": "ne işe yarar",
+  "dosyalar": [ { "kaynak": "dosya.js", "hedef": "{kit}/dosya.js" } ],
+  "sonra": [ "kurulumdan sonra oyunun kökünde çalışacak komut (isteğe bağlı)" ],
+  "oyunda": "oyunun kendi dosyalarında yapılması gereken bağlantı (script etiketi, çağrı)" }
+```
+
+Hedefteki `{kit}`, `{oyun}`, `{araclar}` oyunun `masalar.json` dosyasındaki `yollar` ile dolar; `{id}` oyunun kimliğidir. Dosya her oyunda bayt bayt aynı olmalıdır: oyuna göre değişen şey dosyanın içine yazılmaz, oyunun kendi dosyasından (yapılandırma, `GAME` alanı, `data-` özniteliği) okunur.
+
+## Yeni masa oyunu eklemek
+
+1. `oyunlar.json` içine yaz.
+2. Oyunun köküne `masalar.json` koy (örnek: `ornek/masalar.json`).
+3. `node kur.js <oyun klasörü>`; modüllerin `oyunda` notlarındaki bağlantıları yap.
+4. Oyunun sınama komutuna denetimi ekle: `node ../masalar/kur.js . --denetle`.
+
+## Bekleyen dosya
+
+Bir oyunun kendi kopyası ortak sürümden ayrılmışsa ve hemen birleştirilemiyorsa `masalar.json` içinde `beklet` listesine **nedeniyle** yazılır. Betik o dosyayı atlar ve her kurulumda, her denetimde sayısını söyler. Bekleyen dosya borçtur: birleştirilince listeden çıkar.
+
+## Oyun Ağı kataloğu
+
+Bütün Alpaybora oyunlarının listesi tek yerdedir: `js/alpaybora-network.js` (OYUNLAR) ve `moduller/ag/dosyalar/ag_yerel.py` (OYUNLAR, GIZLI). İkisi aynı olmalıdır; `test/kur-test.js` bunu denetler. Tavla oyunları (Gulbaha, Hapis, Ters Tavla) aynı dosyayı kendi depolarında taşır: katalog değişince onlara da işlenmelidir.
