@@ -21,7 +21,7 @@
   .chip .bavx .bav,.chip .bavx img,.chip .bavx svg{width:24px;height:24px}
   .chip .nm{grid-column:2/-1;grid-row:1;align-self:center;font-size:13px;line-height:1.12;display:block;white-space:normal;overflow-wrap:normal;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;max-height:2.3em}
   .chip .nm::before{position:absolute;inset-inline-start:25px;top:23px;width:9px;height:9px;box-shadow:0 0 0 1.5px var(--panel)}   /* taş rengi noktası avatarın köşesine biner: dar kutuda isme yer kalır */
-  .chip .lv{display:block;grid-column:1/3;grid-row:2;align-self:end;padding-bottom:2px;white-space:normal;overflow-wrap:anywhere;font-size:10.5px}
+  .chip .lv{display:block;grid-column:1/3;grid-row:2;align-self:end;padding-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;letter-spacing:-.02em;min-width:0}
   .chip .sc{grid-column:3;grid-row:2;font-size:18px;text-align:end;align-self:end}
   .top{flex-wrap:wrap;justify-content:center;align-content:center;align-self:center;column-gap:2px;row-gap:3px;max-width:178px;padding:0}
   .top .sp{display:none}
@@ -53,7 +53,6 @@
   .chip .nm::before{inset-inline-start:19px;top:18px;width:8px;height:8px}
 }
 /* Üst menü düğmeleri artık kendi zeminiyle çizilir (kit.css, Gulbaha v94): görselli zeminde yazıları açık renge çeviren kural bu düğmelere uygulanmaz. */
-body.zem .top .lnk.tl{color:var(--ink);text-shadow:none}
 /* Mağaza daha okunur (Gulbaha v92): sekme düğmeleri biraz büyük ve koyu yazılı; yan tutulan telefonda sekmeler yana kayan tek satıra iner, ürünlere yer kalır. */
 .ctabs button{font-size:13.5px;min-height:42px;color:var(--ink)}
 .ctabs button.on{color:var(--on-accent,#fff)}
@@ -71,3 +70,116 @@ body.zem .top .lnk.tl{color:var(--ink);text-shadow:none}
   .foot{padding:6px 0 calc(8px + env(safe-area-inset-bottom));bottom:calc(-8px - env(safe-area-inset-bottom));margin-bottom:calc(-8px - env(safe-area-inset-bottom))}
   .foot .btn{min-height:40px}
 }
+
+/* ================= Görünüm (Gulbaha v96-v99 gorunum.css'ten, masalar 3 · 29 Kasım 2026) =================
+   Kullanıcı isteği (28 Kasım 2026): Kurallar, Profil, Yeni oyun ve Hediye 3B şerit; düğmeler yazılarıyla ve büyük; Mağaza en belirgin düğme;
+   Çarşı / Sahip olduklarım sekmeleri 3B şerit; menüler ve ürün tanıtımları daha okunur. Tavlalardaki kuralların aynısı; yalnız tahtaya özel
+   bölümler (oyuncu kartı yüksekliği, tahtadaki adlar) alınmadı. Dikey telefonda üst satırın ikinci sırası: masa-duzen.js .top içine bir satır kırıcı (.kir) koyar. */
+:root{--g3-gold1:#ffe9a6;--g3-gold2:#e0b445;--g3-gold3:#a8761a;--g3-gold4:#6e4a0c;--g3-ink:#2a1a04}
+.top .kir{display:none}
+@media (orientation:portrait) and (max-width:699px){
+  .app{grid-template-columns:clamp(84px,25vw,108px) minmax(0,1fr) clamp(84px,25vw,108px)}   /* kutular sabit en; menü ortadaki boşluğu doldurur */
+  .top{justify-content:space-between;max-width:none;min-width:0;column-gap:2px;row-gap:3px;align-self:stretch}
+  .top .mark,.top.t-mark .mark{order:0;flex:0 1 auto;min-width:0;font-size:12px;letter-spacing:.03em}
+  .top .mark svg{display:none}
+  .top .purse{order:1;margin-inline-start:auto;font-size:11.5px;padding:3px 7px;min-height:28px;gap:3px}
+  .top .purse .bag{display:none}
+  .top .kir{display:block;order:2;flex-basis:100%;height:0}
+  .top .lnk.tl,.top .giftb{order:3}
+  .top .lnk.tl,.top.t-ico .lnk.tl{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;padding:2px 0;min-height:40px;align-items:center;align-self:stretch}
+  .top .lnk.tl svg,.top.t-ico .lnk.tl svg{width:21px;height:21px}
+  .top .lnk.tl span,.top.t-ico .lnk.tl span{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;white-space:normal;text-align:center;font-size:9.5px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
+  .top .giftb,.top.t-gift .giftb{flex:0 0 auto;align-self:center;padding:2px 6px}
+}
+@media (orientation:portrait) and (max-width:370px){
+  .app{grid-template-columns:78px minmax(0,1fr) 78px}
+  .top{max-width:none}
+  .top .purse .pl{display:none!important}
+  .top .lnk.tl span,.top.t-ico .lnk.tl span{font-size:9px}
+}
+/* ---------- 2. Üst şerit: Kurallar, Profil, Yeni oyun, Hediye = 3B şerit ---------- */
+.top .lnk.tl{position:relative;background:linear-gradient(180deg,#5a3b4c 0%,#3d2533 55%,#2c1824 100%);color:#fbeedd;border:1px solid #7a5468;
+  border-radius:11px;box-shadow:0 3px 0 #1a0d14,0 5px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22);text-shadow:0 1px 1px rgba(0,0,0,.55);
+  font-weight:700;letter-spacing:.01em;transition:transform .08s,box-shadow .08s}
+.top .lnk.tl::after{content:"";position:absolute;inset:1px 1px 52% 1px;border-radius:10px 10px 6px 6px;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0));pointer-events:none}
+.top .lnk.tl svg{color:#f3cf7a;filter:drop-shadow(0 1px 1px rgba(0,0,0,.5))}
+.top .lnk.tl span{color:#fbeedd}
+.top .lnk.tl:hover{border-color:#c9a24a}
+.top .lnk.tl:active{transform:translateY(2px);box-shadow:0 1px 0 #1a0d14,0 2px 5px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.2)}
+.top .giftb{background:linear-gradient(180deg,#ff6f86 0%,#d7314f 55%,#a5162f 100%);color:#fff;border:1px solid #ff9aab;
+  box-shadow:0 3px 0 #6b0a1c,0 5px 10px rgba(120,10,30,.4),inset 0 1px 0 rgba(255,255,255,.4);text-shadow:0 1px 1px rgba(0,0,0,.45);font-weight:800}
+.top .giftb:active{transform:translateY(2px);box-shadow:0 1px 0 #6b0a1c,0 2px 5px rgba(120,10,30,.4)}
+
+/* ---------- 3. Mağaza: en belirgin düğme (altın, parıltı geçişi, hafif nabız) ---------- */
+.top #bShop.purse{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--g3-gold1) 0%,var(--g3-gold2) 52%,var(--g3-gold3) 100%);
+  color:var(--g3-ink);border:1.5px solid #fff0bf;border-radius:12px;font-weight:800;
+  box-shadow:0 3px 0 var(--g3-gold4),0 6px 14px rgba(160,110,20,.45),0 0 0 2px rgba(255,214,107,.25),inset 0 1px 0 rgba(255,255,255,.75);
+  animation:g3nabiz 2.8s ease-in-out infinite}
+.top #bShop.purse .pl{font-weight:900;letter-spacing:.02em;color:var(--g3-ink);text-shadow:0 1px 0 rgba(255,255,255,.55)}
+.top #bShop.purse #akceN,.top #bShop.purse #inciN{color:var(--g3-ink);font-weight:800}
+.top #bShop.purse::after{content:"";position:absolute;top:-30%;bottom:-30%;width:38%;left:-60%;transform:skewX(-22deg);
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.75),rgba(255,255,255,0));animation:g3parilti 3.6s ease-in-out infinite;pointer-events:none}
+.top #bShop.purse:active{transform:translateY(2px);box-shadow:0 1px 0 var(--g3-gold4),0 2px 6px rgba(160,110,20,.45)}
+@keyframes g3parilti{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes g3nabiz{0%,100%{box-shadow:0 3px 0 var(--g3-gold4),0 6px 14px rgba(160,110,20,.45),0 0 0 2px rgba(255,214,107,.25),inset 0 1px 0 rgba(255,255,255,.75)}
+  50%{box-shadow:0 3px 0 var(--g3-gold4),0 6px 18px rgba(200,140,20,.6),0 0 0 4px rgba(255,214,107,.35),inset 0 1px 0 rgba(255,255,255,.75)}}
+@media (prefers-reduced-motion:reduce){.top #bShop.purse,.top #bShop.purse::after{animation:none}}
+body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
+
+/* ---------- 5. Mağaza penceresi: Çarşı / Sahip olduklarım = 3B şerit ---------- */
+#sheet .dtabs{display:flex;gap:8px;padding:0!important;margin:4px 0 14px;background:transparent!important;border-radius:0}
+#sheet .dtabs button{position:relative;flex:1;min-height:50px;border-radius:13px;font-size:16.5px!important;font-weight:900;letter-spacing:.02em;opacity:1!important;cursor:pointer;
+  color:#f5ead8!important;background:linear-gradient(180deg,#5c4352 0%,#3b2733 60%,#2a1a24 100%)!important;border:1px solid #6f5163!important;
+  box-shadow:0 4px 0 #170b12,0 7px 14px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.2)!important;text-shadow:0 1px 2px rgba(0,0,0,.6);transition:transform .08s}
+#sheet .dtabs button::after{content:"";position:absolute;inset:1px 1px 55% 1px;border-radius:12px 12px 8px 8px;background:linear-gradient(180deg,rgba(255,255,255,.2),rgba(255,255,255,0));pointer-events:none}
+#sheet .dtabs button[data-act="carsi"]::before{content:"🛍 ";}
+#sheet .dtabs button[data-act="sahip"]::before{content:"🎒 ";}
+#sheet .dtabs button.on{color:var(--g3-ink)!important;background:linear-gradient(180deg,var(--g3-gold1) 0%,var(--g3-gold2) 55%,var(--g3-gold3) 100%)!important;border-color:#fff0bf!important;
+  box-shadow:0 4px 0 var(--g3-gold4),0 8px 18px rgba(170,120,20,.45),inset 0 1px 0 rgba(255,255,255,.8)!important;text-shadow:0 1px 0 rgba(255,255,255,.5);transform:translateY(-1px)}
+#sheet .dtabs button:active{transform:translateY(3px);box-shadow:0 1px 0 #170b12!important}
+#sheet>h2#dlgT{font-size:24px;letter-spacing:.01em}
+
+/* Bakiye satırı: rozet gibi */
+#sheet .bal{display:inline-flex;gap:14px;padding:6px 14px;border-radius:999px;background:linear-gradient(180deg,#fffaf0,#f3e3bd);border:1px solid #e2c47a;
+  box-shadow:0 2px 0 #c9a24a,0 3px 8px rgba(160,110,20,.2);font-weight:800;font-size:16px;margin-bottom:6px}
+
+/* Kategori sekmeleri: 3B karo */
+#sheet .ctabs button{font-size:13px;min-height:42px;border-radius:11px;background:linear-gradient(180deg,#ffffff,#eef0ec);border:1px solid #cfd3cd;color:#1d2a24;
+  box-shadow:0 3px 0 #b7bcb5,0 4px 8px rgba(0,0,0,.08);transition:transform .08s}
+#sheet .ctabs button:active{transform:translateY(2px);box-shadow:0 1px 0 #b7bcb5}
+#sheet .ctabs button.on{color:#fff;background:linear-gradient(180deg,#2f6a58,#1f4a3e 60%,#163a30);border-color:#163a30;
+  box-shadow:0 3px 0 #0b241d,0 5px 10px rgba(20,60,50,.35),inset 0 1px 0 rgba(255,255,255,.2);text-shadow:0 1px 1px rgba(0,0,0,.4)}
+
+/* Bölüm başlıkları: şerit */
+#sheet .fld>span{display:inline-flex;align-items:center;gap:6px;font-size:15px!important;font-weight:800!important;color:#2a1a10!important;letter-spacing:.01em;
+  padding:4px 12px 4px 10px;border-radius:0 10px 10px 0;border-left:4px solid var(--g3-gold2);background:linear-gradient(90deg,rgba(224,180,69,.25),rgba(224,180,69,0));margin:6px 0 4px}
+
+/* Ürün kartları: kabarık, okunur, cazip */
+#sheet .shop .it{border-radius:13px;border:1px solid #e3d6b8;background:linear-gradient(180deg,#ffffff 0%,#fbf6ea 100%);
+  box-shadow:0 3px 0 #e0d0aa,0 6px 14px rgba(80,50,10,.1);padding:10px 12px;transition:transform .12s,box-shadow .12s}
+#sheet .shop .it:hover{transform:translateY(-2px);box-shadow:0 5px 0 #e0d0aa,0 10px 18px rgba(80,50,10,.14)}
+#sheet .shop .it .tx b{font-size:15px;font-weight:800;color:#1e140a;line-height:1.25}
+#sheet .shop .it .tx small{font-size:13px;color:#4d4033;line-height:1.35}
+#sheet .shop.grid .it .tx b{font-size:13px}
+/* Satın al / fiyat düğmeleri: altın 3B */
+#sheet .shop .it .btn.sm.pri,#sheet .shop .it .btn.pri{color:var(--g3-ink);font-weight:900;border:1px solid #fff0bf;
+  background:linear-gradient(180deg,var(--g3-gold1),var(--g3-gold2) 55%,var(--g3-gold3));box-shadow:0 3px 0 var(--g3-gold4),0 4px 10px rgba(160,110,20,.35),inset 0 1px 0 rgba(255,255,255,.7);
+  text-shadow:0 1px 0 rgba(255,255,255,.5)}
+#sheet .shop .it .btn.sm.pri:active,#sheet .shop .it .btn.pri:active{transform:translateY(2px);box-shadow:0 1px 0 var(--g3-gold4)}
+#sheet .shop .it .btn.sm[disabled]{opacity:.75}
+/* Görselli vitrin kartları */
+#sheet .vitrin{border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.3);outline:1px solid rgba(240,200,110,.55);outline-offset:-1px}
+#sheet .vitrin .vt b{font-size:17px;text-shadow:0 2px 4px #000}
+
+/* Vitrin kartında yazı düğmelerin yanında sıkışmasın: yazı üstte tam satır, düğmeler altta */
+#sheet .vitrin{flex-wrap:wrap;align-content:flex-end;row-gap:8px}
+#sheet .vitrin .vt{flex:1 1 100%}
+/* Yatık ekranda Kurallar, Profil, Yeni oyun yazıyla; Mağaza adı görünür (Hapis'teki gibi; kullanıcı, 28 Kasım 2026: "yazı ile de yazsın") */
+@media (min-aspect-ratio:4/3) and (min-width:540px){
+  .top .lnk.tl,.top.t-ico .lnk.tl{flex-direction:row;padding:6px 10px;min-height:34px;min-width:0}
+  .top .lnk.tl svg,.top.t-ico .lnk.tl svg{display:none}
+  .top .lnk.tl span,.top.t-ico .lnk.tl span{display:inline!important;font-size:13px;font-weight:700;white-space:nowrap}
+  .top .giftb span,.top.t-gift .giftb span{display:inline!important}
+  .top #bShop.purse .pl{display:inline!important}
+}
+#sheet .bal{align-self:flex-start}   /* bakiye rozeti içeriği kadar geniş */

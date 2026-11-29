@@ -48,13 +48,13 @@
   S.render = function () {
     const G = S.G; if (!G) return;
     G.players.forEach((p, k) => { const c = $('#chip' + k); c.querySelector('.nm').textContent = p.name; c.querySelector('.sc').textContent = p.score; c.classList.toggle('turn', !GAME.over(G) && GAME.seat(G) === k); });
-    $('#mid').innerHTML = G.mode === 'online' ? tx('<b>Çevrimiçi</b>') : G.k ? tx('Seviye <b>{0}</b> · ', G.k) + esc(GAME.stages[G.k].name) : tx('<b>Alıştırma</b>');
+    $('#mid').innerHTML = G.mode === 'online' ? tx('<b>Çevrimiçi</b>') : G.k ? tx('Seviye <b>{0}</b> · ', G.k) + esc(GAME.stages[G.k].name) : G.puz ? tx('<b>Günün bulmacası</b>') : tx('<b>Alıştırma</b>');
     GAME.render(G, S);
     $('#status span').innerHTML = S.warn ? '<b class="warn">' + S.warn + '</b>' : (S.note ? S.note + ' ' : '') + GAME.status(G, S);
     const acts = G.mode === 'online' ? [] : GAME.actions ? GAME.actions(G, S) : [];
     const fotoB = Kit.foto ? '<button class="btn tab" data-act="foto" type="button" title="' + tx('Ekran görüntüsü') + '" aria-label="' + tx('Ekran görüntüsü') + '">' + ICON.cam + '<span>' + tx('Fotoğraf') + '</span></button>' : '';   // ekran görüntüsü her oyunda (kit/foto.js)
     $('#actions').innerHTML = (G.mode === 'online' && !G.netOver ? '<button class="btn" data-act="net-cekil" type="button">' + tx('Çekil') + '</button>' : '') + acts.map(a => '<button class="btn' + (a.pri ? ' pri' : '') + (a.icon ? ' tab' : '') + '" data-game="' + a.id + '" type="button"' + (a.icon ? ' title="' + a.label + '"' : '') + (a.disabled ? ' disabled' : '') + '>' + (a.icon ? (ICON[a.icon] || a.icon) + '<span>' : '') + a.label + (a.cost && !E.p.full ? coin('inci', a.cost) : '') + (a.icon ? '</span>' : '') + '</button>').join('') + fotoB;
-    const ab = $('#adband'); if (ab) ab.hidden = !!(E.p.full || E.p.noAds || CFG.NO_ADS || (Kit.vip && Kit.vip.on()));   // VIP üyeye reklam kuşağı yok
+    const ab = $('#adband'); if (ab) ab.hidden = !!(E.p.full || E.p.noAds || CFG.NO_ADS || !Kit.reklamVar() || (Kit.vip && Kit.vip.on()));   // VIP üyeye reklam kuşağı yok
     syncTimer(); saveGame();
   };
   $('#actions').addEventListener('click', e => { if (e.target.closest('[data-act="net-cekil"]')) { netResign(); return; } if (e.target.closest('[data-act="foto"]')) { Kit.foto(); return; } const b = e.target.closest('[data-game]'); if (b && !b.disabled && S.G) { GAME.act(b.dataset.game, S.G, S); } });
@@ -98,7 +98,7 @@
   // ---------- Oyun akışı ----------
   // idle: açılışta arkada duran ücretsiz alıştırma oyunu (seçimleri değiştirmez).
   function startGame(idle) {
-    const o = S.opts, train = idle === true || o.train, k = train ? 0 : o.k;
+    const o = S.opts, puz = !!o.puz && !!GAME.puzzle, train = idle === true || o.train || puz, k = train ? 0 : o.k; o.puz = false;
     let fee = 0;
     if (!train && !Kit.online() && !cdSeviye(k)) { showOffline(); return; }   // çevrimdışıyken alıştırma ve oyunun izin verdiği seviyeler (kullanıcı, 21 ve 26 Kasım 2026)
     // Çevrimdışı seviyeli maç (kullanıcı, 26 Kasım 2026): giriş ücreti hesaptan alınır, kazanç çevrimdışı kesede kalır, hesaba ödül ve ilerleme yazılmaz.
@@ -112,14 +112,14 @@
     forfeit(S.G);
     Kit.gen++; Kit.closeDlg(); T.stop();
     if (fee) E.payFee(fee);
-    const G = S.G = GAME.create({ mode: o.mode, k, stage: k ? GAME.stages[k] : null });
-    G.mode = o.mode; G.k = k; G.fee = fee; G.prize = fee && !cd ? E.prizeOf(k) : 0;
+    const G = S.G = puz ? GAME.puzzle() : GAME.create({ mode: o.mode, k, stage: k ? GAME.stages[k] : null });   // günün bulmacası: oyun GAME.puzzle verir (İzkapan'dan)
+    G.mode = puz ? 'ai' : o.mode; G.k = k; G.fee = fee; G.prize = fee && !cd ? E.prizeOf(k) : 0;
     if (idle === true) G.bos = 1;   // açılışta arkada duran oyun: oyuncu kendisi başlatmadı (oyun bunu günlük ödül gibi tek seferlik haklarda kullanır)
     const boy = !train && k ? boyOf(k) : null; if (boy) { G.target = boy[1]; G.boy = boy[0]; G.prize = Math.round(G.prize * boy[2]); }   // kısa maç: hedef, ödül oranla
-    if (o.mode === 'ai' && !Kit.online()) { G.cd = 1; G.t0 = Date.now(); }   // çevrimdışı oyun (alıştırma ya da seviyeli): küçük kazanç çevrimdışı keseye
+    if (o.mode === 'ai' && !puz && !Kit.online()) { G.cd = 1; G.t0 = Date.now(); }   // çevrimdışı oyun (alıştırma ya da seviyeli): küçük kazanç çevrimdışı keseye
     if ((fee || cd) && Kit.vip && Kit.vip.masa()) { G.vip = true; if (fee && !cd) G.prize = Math.round(Kit.vip.odul(k) * (boy ? boy[2] : 1)); }   // VIP masası: aynı giriş, daha yüksek ödül (kit/vip.js)
     G.players.forEach(p => { p.name = tx(p.name); });
-    if (o.mode !== 'online') { const n1 = adMy(); if (n1) G.players[0].name = n1; if (o.mode === 'local') { const n2 = Kit.adTemiz(o.ad2); if (n2) G.players[1].name = n2; } }
+    if (o.mode !== 'online' && !puz) { const n1 = adMy(); if (n1) G.players[0].name = n1; if (o.mode === 'local') { const n2 = Kit.adTemiz(o.ad2); if (n2) G.players[1].name = n2; } }
     S.say(cd ? tx('Çevrimdışı maç: giriş −{0} <i class="akce"></i>. Kazancın çevrimdışı kesene eklenir.', fmt(fee)) : fee ? tx('Giriş −{0}, kazanana {1} <i class="akce"></i>.', fmt(fee), fmt(G.prize)) : '');
     if (GAME.reset) GAME.reset(G, S);
     S.render();
@@ -163,8 +163,8 @@
   });
   function introHtml(G) {
     const st = G.k ? GAME.stages[G.k] : null;
-    return '<div class="icard' + (G.vip ? ' vipc' : '') + '"><small>' + (G.vip ? tx('VIP MASASI') + ' · ' : '') + (st ? tx('SEVİYE {0} · {1}', G.k, esc(GAME.ligs[st.lig].name).toUpperCase()) : tx('ALIŞTIRMA')) + '</small><b>' + (st ? esc(st.name) : tx('Isınma turu')) + '</b><span>'
-      + (G.fee ? tx('Giriş <i class="akce"></i> {0}', fmt(G.fee)) + ' · ' + tx('Ödül <i class="akce"></i> {0}', fmt(G.prize)) : tx('Ücretsiz')) + '</span></div>';
+    return (GAME.introArt ? '<div class="iwrap">' + GAME.introArt(G) : '') + '<div class="icard' + (G.vip ? ' vipc' : '') + '"><small>' + (G.vip ? tx('VIP MASASI') + ' · ' : '') + (st ? tx('SEVİYE {0} · {1}', G.k, esc(GAME.ligs[st.lig].name).toUpperCase()) : (G.puz ? tx('GÜNÜN BULMACASI') : tx('ALIŞTIRMA'))) + '</small><b>' + (st ? esc(st.name) : G.puz ? tx('Tek raunt, kurulu konum') : tx('Isınma turu')) + '</b><span>'
+      + (G.fee ? tx('Giriş <i class="akce"></i> {0}', fmt(G.fee)) + ' · ' + tx('Ödül <i class="akce"></i> {0}', fmt(G.prize)) : tx('Ücretsiz')) + '</span></div>' + (GAME.introArt ? '</div>' : '');
   }
   function aiTurn() {
     const G = S.G; if (!G || GAME.over(G) || G.players[GAME.seat(G)].type !== 'ai') return;
@@ -180,6 +180,7 @@
       G.reward = E.credit({ assist: !!(GAME.assisted && GAME.assisted(G)), k: G.k, lig: ligOf(G.k), won: res.winner === 0, tie: res.winner == null, score: G.players[0].score, fee: G.fee, prize: G.prize, diff: Math.abs(G.players[0].score - G.players[1].score), G });
       if (G.vip && Kit.vip) G.reward.vip = Kit.vip.mac(G, res.winner === 0);
     }
+    if (ai && G.puz && !G.settled && GAME.settle) { G.settled = true; GAME.settle(G, res); }   // günün bulmacası: ödülsüz, yalnız yıldız (İzkapan'dan)
     if (ai && G.cd && !G.settled && G.ders == null) { G.settled = true; G.cdKaz = cdCredit(G, res.winner === 0); if (res.winner == null && G.fee) E.earn('akce', G.fee); }   // berabere: giriş geri verilir
     const w = G.reward || {}, won = ai ? res.winner === 0 : res.winner != null;
     if (res.winner == null) Kit.sfx('round'); else Kit.finale(won ? (w.rankUp || w.unlocked ? 'big' : 'win') : 'lose', !ai && won ? tx('{0} kazandı', G.players[res.winner].name) : w.unlocked ? tx('Seviye {0} açıldı: {1}', w.unlocked, GAME.stages[w.unlocked].name) : w.rankUp ? tx('Yeni rütbe: {0}', E.cfg.ranks[w.rankUp].name) : '');
@@ -187,7 +188,7 @@
   }
 
   // ---------- Pencere parçaları ----------
-  function balance() { return '<div class="bal"><span><i class="akce"></i> ' + fmt(E.p.akce) + '</span><span><i class="inci"></i> ' + E.p.inci + '</span></div>'; }
+  function balance() { return '<div class="bal"><span><i class="akce"></i> ' + fmt(E.p.akce) + '</span><span><i class="inci"></i> ' + E.inciYazi() + '</span></div>'; }
   function rankLine() {
     const R = E.cfg.ranks, r = E.rankOf(E.p.xp), A = R[r], N = R[r + 1], pct = N ? (E.p.xp - A.xp) / (N.xp - A.xp) * 100 : 100;
     return '<div class="rank"><div class="pl"><span>' + tx('Rütbe <b>{0}</b> · ödül bonusu <b>+%{1}</b>', A.name, A.bonus) + '</span><span class="xp">' + fmt(E.p.xp) + (N ? ' / ' + fmt(N.xp) : '') + '</span></div><div class="pb"><i style="width:' + pct.toFixed(0) + '%"></i></div><small>'
@@ -243,7 +244,7 @@
       if (!ai) body += '<p class="note">' + tx('Aynı telefonda oyun ücretsizdir; ilerleme ve ödül kazandırmaz.') + '</p>';
       else if (!sel) body += '<p class="warn">' + tx('Bu ligde açık seviyen yok.') + '</p>';
       else if (short > 0 && !Kit.online()) body += '<div class="need"><p class="warn">' + tx('Giriş için {0} <i class="akce"></i> eksik.', fmt(short)) + ' ' + CDBITTI() + '</p></div>';
-      else if (short > 0) body += '<div class="need"><p class="warn">' + tx('Giriş için {0} <i class="akce"></i> eksik.', fmt(short)) + '</p><div class="acts">' + (broke && !E.p.full ? '<button class="btn sm" data-act="yardim" type="button">' + tx('Reklam izle: +{0} <i class="akce"></i>', E.cfg.aid) + '</button>' : '')
+      else if (short > 0) body += '<div class="need"><p class="warn">' + tx('Giriş için {0} <i class="akce"></i> eksik.', fmt(short)) + '</p><div class="acts">' + (broke && !E.p.full ? '<button class="btn sm" data-act="yardim" type="button">' + (Kit.reklamVar() ? tx('Reklam izle: +{0} <i class="akce"></i>', E.cfg.aid) : tx('Destek al: +{0} <i class="akce"></i>', E.cfg.aid)) + '</button>' : '')
         + '<button class="btn sm pri" data-act="akce-al" type="button">' + tx('Akçe al: {0} <i class="akce"></i>', fmt(E.cfg.pack.akce)) + coin('inci', E.ip(E.cfg.pack.inci)) + '</button></div></div>';   // inci yetmezse doğrudan ödeme penceresi açılır
       if (G && !GAME.over(G) && G.fee && G.mode === 'ai') body += '<p class="note">' + tx('Süren oyunu bırakırsan maçı kaybetmiş sayılırsın; giriş ücreti geri gelmez: <i class="akce"></i> {0}', fmt(G.fee)) + '</p>';
     }
@@ -254,7 +255,10 @@
       + Kit.seg('mod', tx('Oyun'), [['1', tx('Alıştırma')], ['0', tx('Seviyeli oyun')]], o.train ? '1' : '0') + adAlani(o) + body
       + '<details class="more" id="dMore"' + (S.more || o.mode !== 'ai' ? ' open' : '') + '><summary>' + tx('Diğer ayarlar') + '</summary>' + Kit.seg('rakip', tx('Kime karşı'), [['ai', tx('Yapay zeka')], ['local', tx('Aynı telefonda 2 kişi')]], o.mode)
       + '<div class="fld"><span id="prefL">' + tx('Ses ve titreşim') + '</span><div class="seg" role="group" aria-labelledby="prefL"><button type="button" id="pref-sound" data-act="tercih" data-val="sound" aria-pressed="' + !!s.sound + '">' + (s.sound ? tx('Ses açık') : tx('Ses kapalı'))
-      + '</button><button type="button" id="pref-haptic" data-act="tercih" data-val="haptic" aria-pressed="' + !!s.haptic + '">' + (s.haptic ? tx('Titreşim açık') : tx('Titreşim kapalı')) + '</button></div></div>' + (Kit.yon ? Kit.yon.html() : '') + '</details>'
+      + '</button><button type="button" id="pref-haptic" data-act="tercih" data-val="haptic" aria-pressed="' + !!s.haptic + '">' + (s.haptic ? tx('Titreşim açık') : tx('Titreşim kapalı')) + '</button></div></div>'
+      + (Kit.full && Kit.full.can && Kit.full.can() ? '<div class="fld"><span id="tamL">' + tx('Görünüm') + '</span><div class="seg" role="group" aria-labelledby="tamL"><button type="button" data-act="tamekran" aria-pressed="' + Kit.full.on() + '">' + (Kit.full.on() ? tx('Tam ekran açık') : tx('Tam ekran kapalı')) + '</button></div></div>' : '')
+      + (Kit.yon ? Kit.yon.html() : '')   // ekran yönü (Profil'de de var)
+      + '</details>'
       + '<div class="fld"><label for="dLang">' + tx('Dil') + (I18N.lang === 'en' ? '' : ' · Language') + '</label><select id="dLang" class="sel" data-change="dil">' + LANG_LIST.filter(r => r[0] === 'tr' || LANGS[r[0]]).map(r => '<option value="' + r[0] + '"' + (r[0] === I18N.lang ? ' selected' : '') + '>' + r[1] + '</option>').join('') + '</select></div>'
       + (CFG.DEV_TOOLS ? '<div class="tst"><button class="lnk" data-act="t-ac" type="button">' + tx('Test: tüm seviyeleri aç') + '</button><button class="lnk" data-act="t-akce" type="button">' + tx('Test: 1.000 akçe ekle') + '</button><button class="lnk" data-act="t-sifir" type="button">' + tx('İlerlemeyi sıfırla') + '</button></div>' : '')
       + (Kit.net && Kit.net.enabled ? '<div class="fld"><button class="btn" data-act="net-lobi" type="button">' + tx('Çevrimiçi oyna') + '</button>' + (GAME.newExtra ? ' ' + GAME.newExtra() : '') + '</div>' : '')
@@ -272,10 +276,19 @@
   Kit.on('masa', b => { if (b.dataset.val === '1' && !(Kit.vip && Kit.vip.on())) { Kit.vip.show(); return; } S.opts.vip = b.dataset.val === '1'; saveOpts(); refocus(showNew, b); });
   Kit.on('rakip', b => { S.opts.mode = b.dataset.val; refocus(showNew, b); });
   Kit.on('tercih', b => { const k = b.dataset.val; Kit.settings[k] = !Kit.settings[k]; Kit.saveSettings(); if (Kit.settings[k]) { if (k === 'haptic') Kit.buzz('tap'); else Kit.sfx('take'); } refocus(Kit.dlg.kind === 'profil' ? showProfile : showNew, b); });
+  Kit.on('tamekran', b => { Kit.full.toggle(); setTimeout(() => refocus(Kit.dlg.kind === 'profil' ? showProfile : showNew, b), 120); });   // pencere içinden de açılır: çok dar ekranda üst şeritteki düğme gizlenir
   Kit.on('dil', sel => { Kit.settings.lang = sel.value; Kit.saveSettings(); saveGame(); location.reload(); });   // süren oyun kayıtlıdır, kaldığı yerden gelir
   Kit.on('basla', () => { saveOpts(); startGame(); });
+  // Hemen oyna: açık seviyelerin içinde girişi karşılanabilen en üst seviye; hiçbiri karşılanamıyorsa alıştırma.
+  Kit.on('hemen', () => {
+    const o = S.opts; let k = Math.min(E.p.kmax, E.max); o.mode = 'ai'; o.vip = false;
+    while (k > 1 && E.p.akce < feeOf(k)) k--;
+    if (E.p.akce >= feeOf(k) && (Kit.online() || cdSeviye(k))) { o.train = false; o.k = k; o.lig = ligOf(k); } else o.train = true;
+    saveOpts(); startGame();
+  });
+  Kit.on('bulmaca', () => { if (GAME.bulmaca) { GAME.bulmaca(); return; } S.opts.puz = true; startGame(); });   // oyun kendi bulmaca akışını GAME.bulmaca ile verebilir (Bizingo)
   Kit.on('erken-ac', () => { const nx = E.openNext(); if (nx) { S.opts.k = nx; S.opts.lig = ligOf(nx); S.opts.train = false; Kit.sfx('bonus'); showNew(); } else showEksik(E.openCost(E.p.kmax + 1), () => Kit.act('erken-ac')); });
-  Kit.on('yardim', () => { if (E.p.akce < GAME.stages[1].fee) Kit.showAd(() => { E.earn('akce', E.cfg.aid); showNew(); }); });
+  Kit.on('yardim', () => { if (E.p.akce < GAME.stages[1].fee) (Kit.reklamVar() ? Kit.showAd : cb => cb())(() => { E.earn('akce', E.cfg.aid); showNew(); }); });   // reklam yoksa kurtarma reklamsız verilir (oyuncu kilitlenmesin)
   Kit.on('gunluk', () => {
     const g = E.claimDaily(), k = Kit.dlg.kind;
     if (k === 'hediye') { if (Kit.vip && Kit.vip.due()) showDaily(); else Kit.closeDlg(); if (g) Kit.toast('+' + g.akce + ' <i class="akce"></i> · +' + g.inci + ' <i class="inci"></i>', 2600, true); } else if (k === 'carsi') showShop(); else showNew();
@@ -318,7 +331,7 @@
     if (nu) h += '<p class="unl">' + tx('Seviye {0} açıldı: {1}', nu, esc(GAME.stages[nu].name)) + '</p>'; else if (ai && !train && !G.cd) h += progressLine(false);
     if (GAME.resultExtra) h += GAME.resultExtra(G);   // oyunun kendi sonuç ekleri (Gulbaha: son oyunun tekrarı)
     h += '<div class="foot"><button class="btn" data-act="ayarlar" type="button">' + tx('Ayarlar') + '</button>' + (GAME.share ? '<button class="btn" data-act="paylas" type="button">' + tx('Paylaş') + '</button>' : '')
-      + (go ? '<button class="btn" data-act="yine" type="button">' + (train ? tx('Yine alıştırma') : tx('Yeni oyun{0}', again ? coin('akce', fmt(again)) : '')) + '</button><button class="btn pri" data-act="seviye" data-val="' + go + '" type="button" data-focus>' + tx('Seviye {0}{1} oyna{2}', go, suf('acc', go), GAME.stages[go].fee ? coin('akce', fmt(GAME.stages[go].fee)) : '') + '</button>'
+      + (go ? '<button class="btn" data-act="yine" type="button">' + (train ? (G.puz ? tx('Yeni oyun') : tx('Yine alıştırma')) : tx('Yeni oyun{0}', again ? coin('akce', fmt(again)) : '')) + '</button><button class="btn pri" data-act="seviye" data-val="' + go + '" type="button" data-focus>' + tx('Seviye {0}{1} oyna{2}', go, suf('acc', go), GAME.stages[go].fee ? coin('akce', fmt(GAME.stages[go].fee)) : '') + '</button>'
         : '<button class="btn pri" data-act="yine" type="button" data-focus>' + tx('Yeni oyun{0}', again ? coin('akce', fmt(again)) : '') + '</button>') + '</div>';
     Kit.openDlg(h, 'sonuc', { sticky: true });
   }
@@ -342,7 +355,8 @@
   const SHOPCATS = (GAME.shopCats || [['one', 'Öne çıkan'], ['tahta', 'Tahtalar'], ['zemin', 'Zeminler'], ['pul', 'Pul ve zar'], ['av', 'Avatar'], ['ses', 'Sesler'], ['inci', 'İnci ve üyelik']]).slice();   // GAME.shopCats: oyun kendi sekme listesini verir (Bizingo: Tintema düzeni)
   const CARSI = () => GAME.shopTitle || tx('Çarşı');   // GAME.shopTitle: pencerenin ve sekmenin adı (Bizingo: Mağaza)
   if (window.AlpayboraNetwork) SHOPCATS.push(['ag', '']);   // Keşfet: başlığı ağ modülünün kendi çevirisinden gelir
-  const catTabs = cat => '<div class="ctabs" role="tablist">' + SHOPCATS.map(c => '<button type="button" role="tab" data-act="ckat" data-val="' + c[0] + '" aria-selected="' + (c[0] === cat) + '"' + (c[0] === cat ? ' class="on"' : '') + '>' + (c[0] === 'ag' ? AG.sekme() : tx(c[1])) + '</button>').join('') + '</div>';
+  const shopCats = () => (GAME.noDice && !GAME.shopCats ? SHOPCATS.flatMap(c => c[0] === 'pul' ? [['pul', 'Pul'], ['piyon', 'Piyon']] : [c]) : SHOPCATS);   // zarsız oyun: Pul ve Piyon ayrı sekme (İzkapan'dan)
+  const catTabs = cat => '<div class="ctabs" role="tablist">' + shopCats().map(c => '<button type="button" role="tab" data-act="ckat" data-val="' + c[0] + '" aria-selected="' + (c[0] === cat) + '"' + (c[0] === cat ? ' class="on"' : '') + '>' + (c[0] === 'ag' ? AG.sekme() : tx(c[1])) + '</button>').join('') + '</div>';
   Kit.on('ckat', b => { S.shopCat = b.dataset.val; showShop(null, true); });
   // İnci yetmeyince oyuncu doğrudan satın almaya yönlendirilir (kullanıcı, 27 Kasım 2026: "yeterli paran ya da incin yok; hemen satın alma ve ödemeye doğru yönlendir").
   // need: gereken inci (indirimsiz); yine: ödeme bitince yarım kalan işi tamamlayan işlev. Eksiği kapatan en küçük paket öne çıkar; tek dokunuş ödeme ekranını açar.
@@ -378,9 +392,9 @@
       const st = E.sets[id], own = E.owns(id), on = E.p.set === id;
       if (st.pk && !own) return '';   // st.pk: yalnız pakette satılan tahta; alınmadıysa listede görünmez (oyunun paket rafında görünür)
       return '<div class="it" data-set="' + id + '">' + (GAME.setPreview ? GAME.setPreview(id) : '<i class="sw" style="background:' + ((st.vars && st.vars[st.swatch || Object.keys(st.vars)[0]]) || 'var(--accent)') + '"></i>') + '<div class="tx"><b>' + esc(st.name) + '</b><small>' + esc(st.desc || '') + '</small></div>'
-        + (on ? '<button class="btn sm" type="button" disabled>' + tx('Kullanılıyor') + '</button>' : own ? '<button class="btn sm" data-act="set" data-val="' + id + '" type="button">' + tx('Kullan') + '</button>' : st.vip ? '<button class="btn sm vipb" data-act="vip" type="button">' + tx('✦ VIP') + '</button>' : '<button class="btn sm" data-act="set" data-val="' + id + '" type="button">' + tx('Al') + coin('inci', st.price) + '</button>') + '</div>';
+        + (on ? '<button class="btn sm" type="button" disabled>' + tx('Kullanılıyor') + '</button>' : own ? '<button class="btn sm" data-act="set" data-val="' + id + '" type="button">' + tx('Kullan') + '</button>' : st.vip ? '<button class="btn sm vipb" data-act="vip" type="button">' + tx('✦ VIP') + '</button>' : '<button class="btn sm" data-act="set" data-val="' + id + '" type="button">' + tx('Al') + (st.liste ? '<s class="liste">' + E.ip(st.liste) + '</s>' : '') + coin('inci', st.price) + '</button>' + (st.liste ? '<em class="yeni">%' + Math.round((1 - st.price / st.liste) * 100) + '</em>' : '')) + '</div>';
     }).join('');
-    const prods = C.products.map((p, i) => { if (p.shelf) return ''; /* p.shelf: oyunun kendi rafında satılan ürün (Gulbaha: taş setleri) */ const owned = (p.permanent && E.p.full) || (p.noAds && (E.p.noAds || E.p.full)) || !!(p.owned && p.owned()); /* p.owned: oyunun kendi kalıcı ürünleri (Gulbaha: takımlar) */ const st = !owned && p.state ? p.state() : ''; /* p.state: henüz alınamayan ürünün düğme yazısı (kumbara doluyor) */ return '<div class="it"><div class="tx"><b>' + p.name + '</b><small>' + p.desc + '</small></div><button class="btn sm' + (owned ? '' : ' pri') + '" data-act="urun" data-val="' + i + '" type="button"' + (owned || st ? ' disabled' : '') + '>' + (owned ? (p.sub ? tx('Üyesin') : tx('Sahipsin')) : st || p.price) + '</button></div>'; }).join('');
+    const prods = C.products.map((p, i) => { if (p.shelf || (p.noAds && !Kit.reklamVar())) return ''; /* p.shelf: oyunun kendi rafında satılan ürün (Gulbaha: taş setleri) */ const owned = (p.permanent && E.p.full) || (p.noAds && (E.p.noAds || E.p.full)) || !!(p.owned && p.owned()); /* p.owned: oyunun kendi kalıcı ürünleri (Gulbaha: takımlar) */ const st = !owned && p.state ? p.state() : ''; /* p.state: henüz alınamayan ürünün düğme yazısı (kumbara doluyor) */ return '<div class="it"><div class="tx"><b>' + p.name + '</b><small>' + p.desc + '</small></div><button class="btn sm' + (owned ? '' : ' pri') + '" data-act="urun" data-val="' + i + '" type="button"' + (owned || st ? ' disabled' : '') + '>' + (owned ? (p.sub ? tx('Üyesin') : tx('Sahipsin')) : st || p.price) + '</button></div>'; }).join('');
     const akceRow = '<div class="fld"><span>' + tx('Giriş ücretin yetmediğinde') + '</span><div class="shop"><div class="it"><i class="akce big"></i><div class="tx"><b>' + fmt(C.pack.akce) + ' <i class="akce"></i></b></div><button class="btn sm" data-act="akce-al" type="button">' + tx('Al') + coin('inci', C.pack.inci) + '</button></div></div></div>';
     const magaza = '<div class="fld"><span>' + tx('Mağaza') + '</span><div class="shop">' + prods + '</div>' + (window.KIT_ADS && KIT_ADS.privacy ? '<p class="note"><button class="lnk" data-act="reklam-gizlilik" type="button">' + tx('Reklam gizlilik seçenekleri') + '</button></p>' : '') + '<p class="note">' + (window.KIT_BILLING ? '' : tx('Deneme modu: gerçek ödeme alınmaz, fiyatlar örnektir.')) + '</p></div>';
     const foot = (CFG.DEV_TOOLS ? '<div class="tst"><button class="lnk" data-act="t-inci" type="button">' + tx('Test: 20 inci ekle') + '</button></div>' : '')
@@ -407,17 +421,26 @@
       + (CFG.DEV_TOOLS ? '<div class="tst"><button class="lnk" data-act="t-inci" type="button">' + tx('Test: 20 inci ekle') + '</button></div>' : '')
       + '<div class="foot"><button class="btn" data-act="geri-yukle" type="button">' + tx('Satın alımları geri yükle') + '</button><button class="btn pri" data-act="kapat" type="button" data-focus>' + tx('Kapat') + '</button></div>', 'carsi', { back: backToResult() });
   }
-  Kit.on('set', b => { const id = b.dataset.val, own = Kit.dlg.kind === 'sahip', vip = Kit.dlg.kind === 'vip'; if (E.useSet(id)) { Kit.sfx('take'); S.render(); vip ? Kit.vip.show() : own ? showOwned() : showShop(); } else showEksik(E.sets[id].price, () => { if (E.useSet(id)) { Kit.sfx('take'); S.render(); showShop(); } }); });
+  Kit.on('set', b => { const id = b.dataset.val, own = Kit.dlg.kind === 'sahip', vip = Kit.dlg.kind === 'vip', vardi = E.owns(id); if (E.useSet(id)) { if (!vardi && Kit.olc) Kit.olc('urun_al', { tur: 'set', id, inci: E.sets[id].price, kampanya: E.sets[id].liste ? 1 : 0 }); Kit.sfx('take'); S.render(); vip ? Kit.vip.show() : own ? showOwned() : showShop(); } else showEksik(E.sets[id].price, () => { if (E.useSet(id)) { Kit.sfx('take'); S.render(); showShop(); } }); });
   Kit.on('akce-al', () => { const C = E.cfg, yeni = Kit.dlg.kind === 'yeni'; if (E.spend(C.pack.inci)) { E.earn('akce', C.pack.akce); Kit.sfx('take'); yeni ? showNew() : showShop(); } else showEksik(C.pack.inci, () => { if (E.spend(C.pack.inci)) { E.earn('akce', C.pack.akce); Kit.sfx('take'); yeni ? showNew() : showShop(); } }); });
   Kit.on('urun', b => { const p = E.cfg.products[+b.dataset.val]; E.purchase(p, (ok, test) => { if (ok) S.render(); showShop(ok && test ? tx('{0} eklendi (deneme alımı).', p.name) : ''); }); });
   Kit.on('reklam-gizlilik', () => { if (window.KIT_ADS && KIT_ADS.privacy) KIT_ADS.privacy(); });
   Kit.on('geri-yukle', () => E.restore(ok => { if (ok) showShop(); }));
 
   // ---------- Profil ----------
+  // Oyuncunun kendi adı: Profil'de yazılır (en çok 16 harf), maçta "Sen" yerine görünür. Kayıt: rec().myName (arkadaşlık ve hediye mesajları da kullanır).
+  const myName = () => String((E.p.rec && E.p.rec.myName) || '').trim();
+  document.addEventListener('change', e => {
+    if (!e.target || e.target.id !== 'pName') return;
+    const v = Kit.adTemiz(e.target.value), r = (E.p.rec = E.p.rec || {}), old = myName() || tx('Sen'); e.target.value = v;
+    r.myName = v; E.save(); Kit.sfx('place');
+    if (S.G) { S.G.players.forEach(p => { if (p.type === 'human' && (p.name === old || p.name === tx('Sen'))) p.name = v || tx('Sen'); }); S.render(); }
+    const n = $('#pNameOk'); if (n) n.textContent = v ? tx('Kaydedildi') : '';
+  });
   function showProfile() {
     const p = E.p, R = E.rank(), stat = (l, v) => '<div><dt>' + l + '</dt><dd>' + v + '</dd></div>', extra = GAME.stats ? GAME.stats(p) : [];
     const badges = E.badges.map(b => '<li class="' + (p.badges.indexOf(b.id) >= 0 ? 'got' : '') + '"><b>' + b.name + '</b><span>' + b.desc + '</span></li>').join('');
-    Kit.openDlg('<h2 id="dlgT">' + tx('Profil') + '</h2><div class="prank"><div class="no">' + E.rankOf(p.xp) + '</div><div><b>' + R.name + '</b><span>' + fmt(p.xp) + ' ' + tx('ustalık puanı') + '</span></div></div><p class="note">' + E.form() + '</p><dl class="stats">'
+    Kit.openDlg('<h2 id="dlgT">' + tx('Profil') + '</h2><div class="fld"><label for="pName">' + tx('Adın') + '</label><input id="pName" class="sel" maxlength="16" autocomplete="nickname" placeholder="' + tx('Sen') + '" value="' + esc(myName()) + '"><small id="pNameOk" class="note" aria-live="polite"></small></div><div class="prank"><div class="no">' + E.rankOf(p.xp) + '</div><div><b>' + R.name + '</b><span>' + fmt(p.xp) + ' ' + tx('ustalık puanı') + '</span></div></div><p class="note">' + E.form() + '</p><dl class="stats">'
       + stat(tx('Maç'), p.games) + stat(tx('Galibiyet'), p.wins) + (p.yardimli ? stat(tx('Yardımlı galibiyet'), p.yardimli) : '') + stat(tx('Galibiyet serisi'), p.streak) + stat(tx('En iyi seri'), p.best) + stat(tx('Günlük seri'), p.dayLast === Kit.today() || p.dayLast === Kit.yesterday() ? p.dayRun : 0) + stat(tx('Seviye'), p.kmax + ' / ' + E.max)
       + extra.map(x => stat(x[0], x[1])).join('') + '</dl><ul class="badges">' + badges + '</ul>'
       + '<div class="fld"><span id="sesL">' + tx('Seslendirme') + '</span><div class="seg" role="group" aria-labelledby="sesL"><button type="button" id="pref-voice" data-act="tercih" data-val="voice" aria-pressed="' + !!Kit.settings.voice + '">' + (Kit.settings.voice ? tx('Açık') : tx('Kapalı')) + '</button></div></div>'
@@ -449,7 +472,7 @@
   }
   Kit.on('tur', b => showTour(+b.dataset.val));
   Kit.on('tur-bitti', () => { Kit.closeDlg(); if (GAME.lessons) GAME.lessons(); });   // tur bitince ya da geçilince oyunun dersleri başlar (bitirilmediyse)
-  S.showShop = showShop; S.showNew = showNew; S.showRules = showRules; S.showProfile = showProfile; S.startGame = startGame;
+  S.showResult = showResult; S.showShop = showShop; S.showNew = showNew; S.showRules = showRules; S.showProfile = showProfile; S.startGame = startGame;
 
   // ---------- Başlat ----------
   $('#bRules').addEventListener('click', showRules);
@@ -466,7 +489,7 @@
   const N = Kit.net;
   function netAdopt(m) {   // m: sunucunun gönderdiği maç görünümü { seat, G, names, sure, left, rated }
     const G = S.G = m.G; G.mode = 'online'; G.k = 0; G.me = m.seat; G.sure = m.sure; G.rated = m.rated; G.fee = 0; G.prize = 0; G.hist = []; G.oppName = m.names[1 - m.seat];
-    G.players.forEach((p, i) => { p.type = i === m.seat ? 'human' : 'remote'; p.name = i === m.seat ? tx('Sen') : m.names[i]; });
+    G.players.forEach((p, i) => { p.type = i === m.seat ? 'human' : 'remote'; p.name = i === m.seat ? (myName() || tx('Sen')) : m.names[i]; });
     S.net = { over: null, left: m.left };
     if (GAME.reset) GAME.reset(G, S);
   }

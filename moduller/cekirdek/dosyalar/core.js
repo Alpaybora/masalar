@@ -36,6 +36,8 @@ Kit.sign = function (s) {
 };
 // Mağaza bağlantısı yokken deneme alımı ve sahte reklam yalnız prototipte (DENEME_ALIM ya da DEV_TOOLS) çalışır; yayında hiçbir şey bedava verilmez.
 Kit.trialOK = () => !!(Kit.cfg.DENEME_ALIM || Kit.cfg.DEV_TOOLS);
+// Reklam var mı (Ters Tavla v51'den): prototipte deneme reklamı; mağaza sürümünde yalnız STORE.ads içinde gerçek AdMob kimliği varsa. Yoksa kuşak, "Reklamsız" ürünü ve reklam izle düğmeleri gizlenir.
+Kit.reklamVar = () => { if (Kit.cfg.NO_ADS) return false; if (Kit.trialOK()) return true; const a = Kit.cfg.STORE && Kit.cfg.STORE.ads, ok = x => !!(x && (x.banner || x.rewarded)); return !!(a && (ok(a.ios) || ok(a.android))); };
 // Oyun değişince (yeni oyun, yeni el) bekleyen zamanlayıcılar geçersiz kalır: later() yalnızca aynı kuşakta çalışır.
 Kit.gen = 0;
 Kit.later = (fn, ms) => { const g = Kit.gen; setTimeout(() => { if (g === Kit.gen) fn(); }, ms); };

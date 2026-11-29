@@ -1,5 +1,5 @@
 {
- "aciklama": "Oyun çekirdeği (kit): kabuk, ekonomi, mağaza iskeleti, görevler, sezon, kumbara, Kulüp, VIP, ölçüm, çevrimiçi, Fotoğraf, 2,5B çizim. Kaynağı Gulbaha çekirdeği v95; üstüne masa oyunlarının kancaları: GAME.shopCats, GAME.shopTitle, GAME.shopBack, GAME.newTop (shell.js), KIT_ADS.interstitial ve CINTEMANI_* adları (native.js), GAME.noDice (vip.js).",
+ "aciklama": "Oyun çekirdeği (kit): kabuk, ekonomi, mağaza iskeleti, görevler, sezon, kumbara, Kulüp, VIP, ölçüm, çevrimiçi, Fotoğraf, 2,5B çizim ve çekirdek metinlerinin 48 dildeki çevirisi (lang/). Kaynağı Gulbaha çekirdeği v99; üstüne masa oyunlarının kancaları: GAME.shopCats, GAME.shopTitle, GAME.shopBack, GAME.newTop, GAME.puzzle (günün bulmacası), GAME.introArt (giriş resmi) (shell.js), KIT_ADS.interstitial ve CINTEMANI_* adları (native.js), GAME.noDice (vip.js, shell.js), GAMECFG.OLCUM_RIZA (olcum.js).",
  "dosyalar": [
   {
    "kaynak": "ai.js",
@@ -72,7 +72,200 @@
   {
    "kaynak": "vip.js",
    "hedef": "{kit}/vip.js"
+  },
+  {
+   "kaynak": "lang/af.js",
+   "hedef": "{kit}/lang/af.js"
+  },
+  {
+   "kaynak": "lang/ar.js",
+   "hedef": "{kit}/lang/ar.js"
+  },
+  {
+   "kaynak": "lang/az.js",
+   "hedef": "{kit}/lang/az.js"
+  },
+  {
+   "kaynak": "lang/be.js",
+   "hedef": "{kit}/lang/be.js"
+  },
+  {
+   "kaynak": "lang/bg.js",
+   "hedef": "{kit}/lang/bg.js"
+  },
+  {
+   "kaynak": "lang/bs.js",
+   "hedef": "{kit}/lang/bs.js"
+  },
+  {
+   "kaynak": "lang/cnr.js",
+   "hedef": "{kit}/lang/cnr.js"
+  },
+  {
+   "kaynak": "lang/cs.js",
+   "hedef": "{kit}/lang/cs.js"
+  },
+  {
+   "kaynak": "lang/da.js",
+   "hedef": "{kit}/lang/da.js"
+  },
+  {
+   "kaynak": "lang/de.js",
+   "hedef": "{kit}/lang/de.js"
+  },
+  {
+   "kaynak": "lang/el.js",
+   "hedef": "{kit}/lang/el.js"
+  },
+  {
+   "kaynak": "lang/en.js",
+   "hedef": "{kit}/lang/en.js"
+  },
+  {
+   "kaynak": "lang/es.js",
+   "hedef": "{kit}/lang/es.js"
+  },
+  {
+   "kaynak": "lang/et.js",
+   "hedef": "{kit}/lang/et.js"
+  },
+  {
+   "kaynak": "lang/fa.js",
+   "hedef": "{kit}/lang/fa.js"
+  },
+  {
+   "kaynak": "lang/fi.js",
+   "hedef": "{kit}/lang/fi.js"
+  },
+  {
+   "kaynak": "lang/fr.js",
+   "hedef": "{kit}/lang/fr.js"
+  },
+  {
+   "kaynak": "lang/ga.js",
+   "hedef": "{kit}/lang/ga.js"
+  },
+  {
+   "kaynak": "lang/he.js",
+   "hedef": "{kit}/lang/he.js"
+  },
+  {
+   "kaynak": "lang/hi.js",
+   "hedef": "{kit}/lang/hi.js"
+  },
+  {
+   "kaynak": "lang/hr.js",
+   "hedef": "{kit}/lang/hr.js"
+  },
+  {
+   "kaynak": "lang/hu.js",
+   "hedef": "{kit}/lang/hu.js"
+  },
+  {
+   "kaynak": "lang/hy.js",
+   "hedef": "{kit}/lang/hy.js"
+  },
+  {
+   "kaynak": "lang/id.js",
+   "hedef": "{kit}/lang/id.js"
+  },
+  {
+   "kaynak": "lang/is.js",
+   "hedef": "{kit}/lang/is.js"
+  },
+  {
+   "kaynak": "lang/it.js",
+   "hedef": "{kit}/lang/it.js"
+  },
+  {
+   "kaynak": "lang/ja.js",
+   "hedef": "{kit}/lang/ja.js"
+  },
+  {
+   "kaynak": "lang/ka.js",
+   "hedef": "{kit}/lang/ka.js"
+  },
+  {
+   "kaynak": "lang/kk.js",
+   "hedef": "{kit}/lang/kk.js"
+  },
+  {
+   "kaynak": "lang/ko.js",
+   "hedef": "{kit}/lang/ko.js"
+  },
+  {
+   "kaynak": "lang/lt.js",
+   "hedef": "{kit}/lang/lt.js"
+  },
+  {
+   "kaynak": "lang/lv.js",
+   "hedef": "{kit}/lang/lv.js"
+  },
+  {
+   "kaynak": "lang/mk.js",
+   "hedef": "{kit}/lang/mk.js"
+  },
+  {
+   "kaynak": "lang/ms.js",
+   "hedef": "{kit}/lang/ms.js"
+  },
+  {
+   "kaynak": "lang/nl.js",
+   "hedef": "{kit}/lang/nl.js"
+  },
+  {
+   "kaynak": "lang/no.js",
+   "hedef": "{kit}/lang/no.js"
+  },
+  {
+   "kaynak": "lang/pl.js",
+   "hedef": "{kit}/lang/pl.js"
+  },
+  {
+   "kaynak": "lang/pt.js",
+   "hedef": "{kit}/lang/pt.js"
+  },
+  {
+   "kaynak": "lang/ro.js",
+   "hedef": "{kit}/lang/ro.js"
+  },
+  {
+   "kaynak": "lang/ru.js",
+   "hedef": "{kit}/lang/ru.js"
+  },
+  {
+   "kaynak": "lang/sl.js",
+   "hedef": "{kit}/lang/sl.js"
+  },
+  {
+   "kaynak": "lang/sq.js",
+   "hedef": "{kit}/lang/sq.js"
+  },
+  {
+   "kaynak": "lang/sr.js",
+   "hedef": "{kit}/lang/sr.js"
+  },
+  {
+   "kaynak": "lang/sv.js",
+   "hedef": "{kit}/lang/sv.js"
+  },
+  {
+   "kaynak": "lang/ta.js",
+   "hedef": "{kit}/lang/ta.js"
+  },
+  {
+   "kaynak": "lang/uk.js",
+   "hedef": "{kit}/lang/uk.js"
+  },
+  {
+   "kaynak": "lang/uz.js",
+   "hedef": "{kit}/lang/uz.js"
+  },
+  {
+   "kaynak": "lang/zh.js",
+   "hedef": "{kit}/lang/zh.js"
   }
  ],
- "kapsam_disi": "kit/lang (dil dosyaları), kit/vendor (three.js, html-to-image), kit/fonts: şimdilik her oyunun kendi kopyası."
+ "kapsam_disi": "kit/lang (dil dosyaları), kit/vendor (three.js, html-to-image), kit/fonts: şimdilik her oyunun kendi kopyası.",
+ "oyunda": "index.html: her dil için <script src=\"kit/lang/<kod>.js\"> (oyunun kendi game/lang/<kod>.js dosyasından önce). Oyunda o dilin dosyası yoksa oyuna özel metinler İngilizceye düşer. Kullanım verisi varsayılan olarak açık rızayla gönderilir; config.js içinde OLCUM_RIZA: false verilirse baştan açıktır. Günün bulmacası için GAME.puzzle() ve GAME.settle(G), giriş resmi için GAME.introArt(G) verilir; verilmezse bu bölümler görünmez."
 }

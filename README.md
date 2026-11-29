@@ -45,7 +45,7 @@ Her oyun kökündeki `masalar.json` ile hangi modülü istediğini ve klasör yo
 | Modül | İçinde | Kurulu olduğu oyunlar |
 |---|---|---|
 | `ag` | Alpaybora Oyun Ağı (`js/alpaybora-network.js`) ve yerel ayar betiği (`ag_yerel.py`) | Tintema, İzkapan, Bizingo |
-| `cekirdek` | Kit çekirdeği: kabuk, ekonomi, mağaza iskeleti, görevler, Kulüp, ölçüm (18 dosya) | Bizingo (hepsi), İzkapan (13 dosya; 5 dosya bekliyor) |
+| `cekirdek` | Kit çekirdeği: kabuk, ekonomi, mağaza iskeleti, görevler, Kulüp, ölçüm, günün bulmacası, 48 dilde çekirdek metni (66 dosya) | Bizingo, İzkapan (hepsi) |
 | `duzen` | Dikey telefon düzeni, puan kutusunda seviye, okunur mağaza | Bizingo |
 
 ## İki çekirdek
@@ -78,12 +78,10 @@ Masa oyunları bugün iki ayrı kod tabanı üstünde duruyor:
 
 ## Bekleyenler
 
-- **İzkapan'ın çekirdeğinde 5 dosya birleştirilmedi:** `shell.js`, `olcum.js`, `ek.js`, `i18n.js`, `kit.css`. İzkapan'ın kopyası Gulbaha çekirdeğinin eski bir sürümünden ayrılmış; iki yanda da öbüründe olmayan özellik var (her dosyanın nedeni İzkapan'ın `masalar.json` dosyasında). İki karar gerekiyor: kullanım verisi izni (İzkapan'da açık rıza, ortak sürümde varsayılan açık) ve çevrimdışı oyun kuralları (ortak sürümde 26 Kasım kuralları, İzkapan'da eskisi).
-- **`duzen` İzkapan'a kurulmadı:** puan kutusunun yapısı ekranda denenmeden kurulmaz.
 - **Tintema çekirdeği modüle çevrilmedi:** kökteki `js/native.js`, `js/i18n.js`, `js/config.js`, `css/`, `lang/` şimdilik başvuru kopyasıdır, betik bunları kurmaz. Tintema'nın `www/js/app.js` dosyasındaki sistemler (mağaza, günlük sistemler) tek dosyanın içinde olduğu için parça parça kurulamaz.
 - **Bizingo'nun deposu yok.**
 - **Tavla oyunları** (Gulbaha, Hapis, Ters Tavla) aynı kit çekirdeğini ve Oyun Ağı dosyasını kendi depolarında taşır; `tavlalar` deposu ayrı.
 
 ## Kaynak
 
-Tintema v71 (28 Kasım 2026) — github.com/Alpaybora/Tintema. Kit çekirdeği: Gulbaha v95 (29 Kasım 2026) — github.com/Alpaybora/Gulbaha.
+Tintema v71 (28 Kasım 2026) — github.com/Alpaybora/Tintema. Kit çekirdeği ve görünüm: Gulbaha v99 (29 Kasım 2026) — github.com/Alpaybora/Gulbaha.

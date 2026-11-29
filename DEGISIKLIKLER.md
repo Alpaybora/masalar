@@ -1,5 +1,19 @@
 # Değişiklikler
 
+## 3 · 29 Kasım 2026
+
+Bütün güncel iyileştirmeler ortak depoda birleşti; İzkapan'da bekleyen dosya kalmadı.
+
+- **cekirdek**: Gulbaha v99 düzeyine çıktı (`core.js`, `economy.js`, `native.js`, `olcum.js`, `shell.js`): `Kit.reklamVar()`, hata kaydı (`js_hata`, Crashlytics), Bedava inci düğmesinin reklam durumuna uyması, v96-v98 düzeltmeleri.
+- **cekirdek**: İzkapan'ın kendi eklemeleri ortak sürüme girdi, artık her masa oyununda var: günün bulmacası (`GAME.puzzle`, `GAME.settle`; oyun kendi akışını `GAME.bulmaca` ile verebilir), giriş resmi (`GAME.introArt`), zarsız oyunda mağazada Pul ve Piyon ayrı sekme, Profil'de ad alanı, `urun_al` ölçümü, "Hemen oyna" eylemi çekirdekte.
+- **cekirdek**: kullanım verisi için tek dosya, iki davranış. Varsayılan açık rızadır (ikinci oturumda bir kez sorulur, izin yokken hiçbir olay cihazdan çıkmaz); oyunun `config.js` dosyası `OLCUM_RIZA: false` derse baştan açıktır.
+- **cekirdek**: çekirdek metinlerinin 48 dildeki çevirisi modüle girdi (`lang/`, Gulbaha v99 + İzkapan'ın bulmaca ve sekme metinleri). Yeni denetim: `node test/dil-test.js` (çekirdekteki her metnin İngilizcesi var mı, yer tutucular doğru mu).
+- **cekirdek**: Yeni oyun penceresindeki ad alanının görünümü (`.adin`) çekirdeğe alındı (`ek.css`).
+- **duzen**: Gulbaha v96-v99 görünümü (`gorunum.css`) alındı: Kurallar, Profil, Yeni oyun ve Hediye 3B şerit ve yazılı; Mağaza altın ve en belirgin düğme; mağaza penceresinde 3B sekmeler, rozet bakiye, kabarık ürün kartları, altın satın alma düğmeleri; yan tutulan ekranda yazılı düğmeler. Dikey telefonda kutular sabit en, menü ortadaki boşluğu doldurur.
+- İzkapan'da çevrimdışı kese (Kulüp üyeliğiyle hesaba aktarma) kalktı; yerine ortak sürümdeki 26 Kasım çevrimdışı kuralları geldi.
+
+Kurulduğu yerler: Bizingo (üç modül, 70 dosya), İzkapan (üç modül, bekleyen yok). Tintema'da değişen dosya yok (yalnız `ag` kurulu, o değişmedi).
+
 ## 2 · 29 Kasım 2026
 
 - **duzen**: `MasaDuzen.seviye` oyuncunun kendi seviyesini yazmıyordu (çekirdek `Kit` adını `const` ile tanımlar, `window.Kit` yoktur). Düzeltildi. Kurulduğu yer: Bizingo.

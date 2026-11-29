@@ -47,13 +47,24 @@
     E.fresh = () => ({ kmax: 1, akce: E.cfg.start.akce, inci: E.cfg.start.inci, xp: 0, games: 0, wins: 0, streak: 0, best: 0, lstreak: 0, last: [],
       dayLast: '', dayN: 0, dayRun: 0, dayMax: '', adDay: '', adN: 0, adAt: -99, sets: [first], set: first, badges: [], full: false, noAds: false, rec: {} });
     E.p = Object.assign(E.fresh(), E.load());
+    if (!Kit.cfg.SINIRSIZ_INCI && E.p.gelistirme) {   // sınırsız inciyle oynanmış kayıt mağaza sürümüne taşınmaz
+      E.p = E.fresh(); E.save(); Kit.store.del('oyun'); Kit.store.del('secim');   // yarım kalan maç ve ilk açılış seçimi de gider: oyun baştan, alıştırmayla başlar
+      setTimeout(() => Kit.toast && Kit.toast(tx('Geliştirme dönemi kaydı sıfırlandı.'), 6000), 1500);
+    }
+    gelistirme();
     if (!E.sets[E.p.set]) E.p.set = first;
     E.p.kmax = Math.min(E.max, Math.max(1, E.p.kmax | 0));
     E.applySet();
   };
   // İmzalı kayıt: her kayıtta ana kayıt ve yedeği yazılır. Ana kayıt elle değiştirildiyse (imza tutmuyorsa) yedeğe dönülür.
   // İmzası olmayan eski kayıt bir kez kabul edilir ve imzalanır.
-  const pack = p => { const d = Object.assign({}, p); delete d._s; d.tMax = Kit.clock.max; d._s = Kit.sign(JSON.stringify(d)); return d; };
+  // Geliştirme dönemi (config SINIRSIZ_INCI; kullanıcı, 22 Kasım 2026: "yaratım süresince sınırsız inci ver"): inci harcanınca azalmaz, kesede ∞ yazar.
+  // Büyük sayı yalnız bellektedir: kayda oyuncunun gerçek incisi yazılır ve kayıt "gelistirme" diye işaretlenir. Ayar kapatılınca (mağaza sürümü)
+  // işaretli kayıt açılışta sıfırlanır; sınırsız inciyle alınan hiçbir şey mağaza sürümüne geçmez. MAĞAZA SÜRÜMÜNDE AYAR false OLMALIDIR.
+  const COK = 99999;
+  E.inciYazi = () => (Kit.cfg.SINIRSIZ_INCI ? '∞' : E.p.inci);   // kesede ve bakiye satırlarında yazan inci
+  function gelistirme() { if (!Kit.cfg.SINIRSIZ_INCI) return; if (E.p.inci !== COK) E.gercekInci = E.p.inci; E.p.inci = COK; E.p.gelistirme = 1; }
+  const pack = p => { const d = Object.assign({}, p); delete d._s; if (Kit.cfg.SINIRSIZ_INCI) d.inci = E.gercekInci || 0; d.tMax = Kit.clock.max; d._s = Kit.sign(JSON.stringify(d)); return d; };
   const good = v => { if (!v || typeof v !== 'object') return false; if (!v._s) return 'eski'; const s = v._s, d = Object.assign({}, v); delete d._s; return Kit.sign(JSON.stringify(d)) === s; };
   E.load = function () {
     const a = Kit.store.get('ilerleme', null), b = Kit.store.get('ilerleme-y', null), ga = good(a);
@@ -65,8 +76,8 @@
     Kit.clock.max = Math.max(Kit.clock.max, +p.tMax || 0);
     return p;
   };
-  E.save = () => { const d = pack(E.p); Kit.store.set('ilerleme', d); Kit.store.set('ilerleme-y', d); };
-  E.reset = () => { E.p = E.fresh(); E.save(); E.applySet(); E.paint(); };
+  E.save = () => { if (Kit.cfg.SINIRSIZ_INCI) E.p.inci = COK; const d = pack(E.p); Kit.store.set('ilerleme', d); Kit.store.set('ilerleme-y', d); };
+  E.reset = () => { E.p = E.fresh(); gelistirme(); E.save(); E.applySet(); E.paint(); };
 
   // ---------- Görünüm setleri ----------
   // İki yol da desteklenir: CSS'te [data-set="..."] kuralları (Çintemani) ya da set tanımındaki vars ile değişken ezme (Oyun2).
@@ -86,7 +97,7 @@
   let buf = 0, bufT = 0;
   E.paint = function (delta) {
     const a = Kit.$('#akceN'), i = Kit.$('#inciN'), b = Kit.$('#bShop'), d = Kit.$('#purseD');
-    if (a) a.textContent = Kit.fmt(E.p.akce); if (i) i.textContent = E.p.inci;
+    if (a) a.textContent = Kit.fmt(E.p.akce); if (i) i.textContent = E.inciYazi();
     if (b) b.classList.toggle('gift', E.dailyDue());
     const gb = Kit.$('#bGift'); if (gb) gb.classList.toggle('due', E.dailyDue() || !!(Kit.vip && Kit.vip.due()));
     if (d && delta) { d.textContent = delta; d.classList.remove('go'); void d.offsetWidth; d.classList.add('go'); }
@@ -100,7 +111,7 @@
   };
   // İnci harcar. Tam sürüm sahibine bedava. Yetmezse false döner; çağıran çarşıyı açar.
   E.spend = function (n) {
-    if (!n || E.p.full) return true;
+    if (!n || E.p.full || Kit.cfg.SINIRSIZ_INCI) return true;
     if (E.p.inci < n) return false;
     E.p.inci -= n; E.save(); E.paint('−' + n); return true;
   };
@@ -132,7 +143,7 @@
   // İlk 'quiet' oyunda hiç çıkmaz; 'earlyUntil' oyuna kadar 'gapEarly' oyunda bir, sonra 'gap' oyunda bir; günde en çok 'daily'.
   E.adAvailable = function () {
     const A = E.cfg.ads, p = E.p;
-    if (p.full) return false;
+    if (p.full || !Kit.reklamVar()) return false;
     if (p.adDay !== Kit.today()) { p.adDay = Kit.today(); p.adN = 0; }
     return p.games > A.quiet && p.games - p.adAt >= (p.games <= A.earlyUntil ? A.gapEarly : A.gap) && p.adN < A.daily;
   };

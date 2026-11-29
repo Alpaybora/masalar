@@ -25,7 +25,7 @@
   const pending = {}; let store = null, plat = null;
   const coreOf = sid => Object.keys(cfg.products || {}).find(k => cfg.products[k] === sid);
   function initStore() {
-    const P = window.CdvPurchase; if (!P || !window.Kit || !Kit.eco || !Kit.eco.cfg) { setTimeout(initStore, 400); return; }
+    const P = window.CdvPurchase; if (!P || typeof Kit === 'undefined' || !Kit.eco || !Kit.eco.cfg) { setTimeout(initStore, 400); return; }
     store = P.store; plat = ios ? P.Platform.APPLE_APPSTORE : P.Platform.GOOGLE_PLAY;
     const list = Kit.eco.cfg.products.filter(p => cfg.products && cfg.products[p.id]);
     store.register(list.map(p => ({ id: cfg.products[p.id], platform: plat, type: p.sub ? P.ProductType.PAID_SUBSCRIPTION : p.inci || p.cons ? P.ProductType.CONSUMABLE : P.ProductType.NON_CONSUMABLE })));
@@ -70,7 +70,7 @@
     else if (!want && bannerOn) { bannerOn = false; AdMob.removeBanner().catch(() => {}); }
   }
   async function initAds() {
-    if (!AdMob) return;
+    if (!AdMob || !(ids.banner || ids.rewarded)) return;   // kimlik yoksa AdMob hiç başlamaz: iOS izleme izni ve rıza penceresi açılmaz
     try {
       await AdMob.initialize({ initializeForTesting: !!cfg.test });
       // iOS: izleme izni (App Tracking Transparency). Reddedilirse reklamlar kişiselleştirilmeden gösterilir.

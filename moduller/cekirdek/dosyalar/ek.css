@@ -53,3 +53,6 @@ button.vipban:active{transform:translateY(1px)}
 .note.vipin{color:var(--gold);margin:2px 0}
 .icard.vipc{border:2px solid #d9b04c;border-radius:16px;background:radial-gradient(120% 140% at 50% 0%,rgba(58,44,22,.85),rgba(8,6,5,.85));box-shadow:0 0 0 2px rgba(217,176,76,.35),0 10px 40px rgba(0,0,0,.4)}
 .icard.vipc small{color:#f3d27a}
+
+/* Oyuncu adı alanı (Yeni oyun). Kural Gulbaha oyun dosyasındaydı; alan çekirdekte çizildiği için kural da çekirdeğe alındı (masalar 3). */
+.adin{width:100%;box-sizing:border-box;font:inherit;font-size:16px;font-weight:700;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#ccc);background:var(--panel,#fff);color:var(--ink,#222)}

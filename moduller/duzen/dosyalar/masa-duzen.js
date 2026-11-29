@@ -5,9 +5,12 @@
 // Oyun her çizimde çağırır: render(G) { MasaDuzen.seviye(G); ... }
 (function () {
   const cevir = (s, a) => (typeof tx === 'function' ? tx(s, a) : String(s).replace('{0}', a));
+  // Üst menüye satır kırıcı: dikey telefonda oyun adı ve Mağaza üst sırada, yazılı düğmeler alt sırada durur (ortak-duzen.css, .top .kir).
+  const kir = () => { const t = document.querySelector('.top'); if (t && !t.querySelector('.kir')) { const k = document.createElement('i'); k.className = 'kir'; k.setAttribute('aria-hidden', 'true'); t.appendChild(k); } };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', kir); else kir();
   window.MasaDuzen = {
     seviye(G) {
-      if (!G || !G.players) return;
+      kir(); if (!G || !G.players) return;
       const sv = n => cevir('Seviye <b>{0}</b> · ', n).replace(/\s*·\s*$/, ''), eco = typeof Kit !== 'undefined' && Kit.eco && Kit.eco.p;   // Kit const ile tanımlıdır: window.Kit yoktur
       [0, 1].forEach(k => {
         const c = document.getElementById('chip' + k), sc = c && c.querySelector('.sc'); if (!sc) return;
