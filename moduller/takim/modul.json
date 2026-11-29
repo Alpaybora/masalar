@@ -1,0 +1,106 @@
+{
+ "aciklama": "Takımlar (kullanıcı kararı, 29 Kasım 2026): aynı temanın tahtası ve taşları tek dokunuşla alınır ve kullanılır. 6 tema: Cloisonné, İznik, Kintsugi, Babür, Nordik, Akan. Modül takım kataloğunu, mağaza rafını ve alım mantığını (masa-takim.js), 12 taş görselini (256 px WebP), 6 gerçek 3B taş paketini (meshopt + WebP) ve 6 tahta dokusunu taşır. Takım yeni bir ürün değildir; oyunun sattığı parçaların birlikte alınmasıdır. En az iki eksik parça birlikte alınırsa %15 düşülür.",
+ "dosyalar": [
+  {
+   "kaynak": "masa-takim.js",
+   "hedef": "{oyun}/masa-takim.js"
+  },
+  {
+   "kaynak": "img/tahta/izk_tahta_akan_doku.webp",
+   "hedef": "{oyun}/img/tahta/izk_tahta_akan_doku.webp"
+  },
+  {
+   "kaynak": "img/tahta/izk_tahta_cloisonne_doku.webp",
+   "hedef": "{oyun}/img/tahta/izk_tahta_cloisonne_doku.webp"
+  },
+  {
+   "kaynak": "img/tahta/izk_tahta_iznik_doku.webp",
+   "hedef": "{oyun}/img/tahta/izk_tahta_iznik_doku.webp"
+  },
+  {
+   "kaynak": "img/tahta/izk_tahta_kintsugi_doku.webp",
+   "hedef": "{oyun}/img/tahta/izk_tahta_kintsugi_doku.webp"
+  },
+  {
+   "kaynak": "img/tahta/izk_tahta_mughal_doku.webp",
+   "hedef": "{oyun}/img/tahta/izk_tahta_mughal_doku.webp"
+  },
+  {
+   "kaynak": "img/tahta/izk_tahta_nordik_doku.webp",
+   "hedef": "{oyun}/img/tahta/izk_tahta_nordik_doku.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_akan_a.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_akan_a.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_akan_b.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_akan_b.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_cloisonne_a.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_cloisonne_a.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_cloisonne_b.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_cloisonne_b.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_iznik_a.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_iznik_a.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_iznik_b.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_iznik_b.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_kintsugi_a.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_kintsugi_a.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_kintsugi_b.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_kintsugi_b.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_mughal_a.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_mughal_a.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_mughal_b.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_mughal_b.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_nordik_a.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_nordik_a.webp"
+  },
+  {
+   "kaynak": "img/tas/izk_tas_nordik_b.webp",
+   "hedef": "{oyun}/img/tas/izk_tas_nordik_b.webp"
+  },
+  {
+   "kaynak": "glb/tasp/akan.json",
+   "hedef": "{oyun}/glb/tasp/akan.json"
+  },
+  {
+   "kaynak": "glb/tasp/cloisonne.json",
+   "hedef": "{oyun}/glb/tasp/cloisonne.json"
+  },
+  {
+   "kaynak": "glb/tasp/iznik.json",
+   "hedef": "{oyun}/glb/tasp/iznik.json"
+  },
+  {
+   "kaynak": "glb/tasp/kintsugi.json",
+   "hedef": "{oyun}/glb/tasp/kintsugi.json"
+  },
+  {
+   "kaynak": "glb/tasp/mughal.json",
+   "hedef": "{oyun}/glb/tasp/mughal.json"
+  },
+  {
+   "kaynak": "glb/tasp/nordik.json",
+   "hedef": "{oyun}/glb/tasp/nordik.json"
+  }
+ ],
+ "oyunda": "index.html: <script src=\"game/masa-takim.js\"> (game.js'ten önce). game.js: MasaTakim.kur({ parcalar: t => [...], sonra, yetmedi }) ile oyunun kendi tahta ve taş kimliklerini bağlar; mağazada MasaTakim.raf() çizer. Tahtanın oyuna özel biçimi (üstten görünüş, hücre düzeni) oyunda kalır; doku ve taşlar modülden gelir. Yeni tema: kataloğa satır, görseller ve paket bu modüle eklenir."
+}

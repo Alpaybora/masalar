@@ -48,6 +48,7 @@ Her oyun kökündeki `masalar.json` ile hangi modülü istediğini ve klasör yo
 | `cekirdek` | Kit çekirdeği: kabuk, ekonomi, mağaza iskeleti, görevler, Kulüp, ölçüm, günün bulmacası, 48 dilde çekirdek metni (66 dosya) | Bizingo, İzkapan (hepsi) |
 | `duzen` | Dikey telefon düzeni, puan kutusunda seviye, okunur mağaza | Bizingo |
 | `seramik` | Seramik taşlar: 6 takım (12 taş) üstten görsel ve gerçek 3B model paketi (`img/seramik/`, `glb/seramik.json`); kaynak tavlalar `uretim/seramik-taslar` | İzkapan |
+| `takim` | Takımlar: aynı temanın tahtası ve taşları tek dokunuşla (6 tema); katalog, mağaza rafı, taş görselleri, 3B paketler, tahta dokuları (`masa-takim.js`, `img/tas/`, `glb/tasp/`, `img/tahta/`) | Bizingo, İzkapan |
 
 ## İki çekirdek
 

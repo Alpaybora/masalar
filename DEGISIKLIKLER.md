@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 13 · 29 Kasım 2026
+
+Kullanıcı kararı: "Bu taşlar ve tahtanın yüzey düzenlemesi çok iyi; bunlardan 6 tane takım yapalım; aynısını diğer oyunlar da alabilsin diye ortak repoya yolla."
+
+- **takim** (yeni modül): 6 takım (Cloisonné, İznik, Kintsugi, Babür, Nordik, Akan). Bir takım aynı temanın tahtası ve taşlarıdır (oyunda varsa piyonu da); tek dokunuşla alınır ve kullanılır. Takım yeni bir ürün değildir, oyunun sattığı parçaların birlikte alınmasıdır: en az iki eksik parça birlikte alınınca %15 düşülür, tek parça eksikse liste fiyatı ödenir, sende olan parçanın parası yeniden alınmaz.
+- Modülün taşıdıkları: katalog, mağaza rafı ve alım mantığı (`masa-takim.js`); 12 taş görseli (`img/tas/`), 6 gerçek 3B taş paketi (`glb/tasp/`), 6 tahta dokusu (`img/tahta/`). Dosyalar Bizingo ve İzkapan'da zaten aynı adla duruyordu; artık ortak depodan gelir.
+- Oyun yalnız kendi tahta ve taş kimliklerini bağlar (`MasaTakim.kur({ parcalar, sonra })`) ve rafı çizer (`MasaTakim.raf()`). Tahtanın oyuna özel biçimi (üstten görünüş, hücre düzeni) oyunda kalır.
+- Yeni sınama: `node test/takim-test.js` (katalog ile dosyalar, fiyat ve alım mantığı).
+
+Kurulduğu yerler: Bizingo (mağazada "Takımlar" sekmesi; tahta ve taşlar), İzkapan (Tahtalar sekmesinin başında ve Öne çıkan'da; tahta, taşlar ve piyon). Tintema'da bu temaların tahtası ve yuvarlak taşı olmadığı için kurulmadı.
+
 ## 12 · 29 Kasım 2026
 
 - **cekirdek** (`shell.js`, `lang/*.js` — 48 dil, `kit.css`, `ek.js`), **duzen** (`ortak-duzen.css`): "Sahip olduklarım" sekmesi **"Koleksiyonum"** olarak yeniden adlandırıldı. Kod anahtarı aynı kaldı (`sahip`), yalnız görünen metin değişti; bütün oyunlar bu değişikliği `node kur.js` ile alır.
