@@ -1,5 +1,17 @@
 # Değişiklikler
 
+## 9 · 29 Kasım 2026
+
+Kullanıcı kararı: "Barları daralt, menüyü ve oyun ismini ortadaki boşluğa yerleştir; isim ve avatarın olduğu yerde seviye yazsın; alttaki düğmeleri enlerinde biraz daralt, dokunmayı engellemeyecek kadar." ve "Profil, mağaza ve kurallar yazı ile de yazsın; çok küçük kalmışlar; ortadaki boşluğa dağılsınlar." **Bundan sonra bütün masa oyunlarında düzen budur** (`KURALLAR.md`, Düzen).
+
+- **duzen** (`ortak-duzen.css`, bölüm 8): dikey ekranın her eninde (önceden yalnız 700 pikselden dar telefonda) tek üst satır: dar oyuncu kutusu, ortada oyunun adı ve menü, dar oyuncu kutusu. Geniş dikey ekranda (katlanır telefon, tablet) eski iki satırlı düzen kalktı.
+- Oyuncu kutusu: avatar, taş rengi noktası, puan; altında seviye. İsim yazısı gizlenir.
+- Orta: üstte oyunun adı ve Hediye; altta Kurallar, Profil, Yeni oyun, Mağaza simgeli ve yazılı, büyük, boşluğa eşit dağılmış. Mağaza düğmesi bakiyeyi yazının altında gösterir.
+- Alt düğmeler: ekranın %90'ı (en çok 620 px), ortada; yükseklik en az 44 px.
+- Yan tutulan ekranın düzeni değişmedi.
+
+Kurulduğu yer: İzkapan. Bizingo'nun deposu yok; Tintema bu modülü kullanmıyor (kendi kodu).
+
 ## 8 · 29 Kasım 2026
 
 - **seramik**: 3B paket ve 12 üstten görsel, kullanıcının teslim ettiği asıl modellerle değişti (`masa_taslari_3b_seramik.zip`; `oyunlar/masa-oyunlari-3b-tas-istemi.md` istemiyle üretilmiş 12 GLB, her biri 100×25×100, eklentisiz, doğrulamadan geçmiş). Önceki paket bu modellerin tavlalar `uretim/seramik-taslar` hattında koddan yeniden üretilmiş kopyasıydı. Adlar, yollar ve renkler aynı; oyun kodunda değişiklik gerekmez.

@@ -1,5 +1,5 @@
 {
- "aciklama": "Dikey telefonda tek üst satır (Sen | menü ve oyun adı | rakip), seviye puan kutusunda, ince alt araç çubuğu; okunur mağaza sekmeleri; yan tutulan telefonda tek satır sekme. Kaynağı Gulbaha v92-v94.",
+ "aciklama": "Masa oyunlarının ekran düzeni (kullanıcı kararı, 29 Kasım 2026; KURALLAR.md, Düzen): dikey ekranın her eninde tek üst satır (dar oyuncu kutusu | oyunun adı ve yazılı menü | dar oyuncu kutusu), kutuda seviye, yazılı ve büyük Kurallar/Profil/Yeni oyun/Mağaza, biraz dar alt düğmeler; okunur mağaza sekmeleri; yan tutulan telefonda tek satır sekme. İlk kaynak Gulbaha v92-v94.",
  "dosyalar": [
   {
    "kaynak": "ortak-duzen.css",

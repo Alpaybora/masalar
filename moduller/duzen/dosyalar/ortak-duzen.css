@@ -206,3 +206,61 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   background:linear-gradient(180deg,var(--g3-gold1),var(--g3-gold2) 55%,var(--g3-gold3));box-shadow:0 4px 0 var(--g3-gold4),0 6px 14px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.7)}
 #sheet .agvit .agv-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--g3-gold4)}
 @media (prefers-reduced-motion:reduce){#sheet .agvit::after,#sheet .agvit .agv-rozet{animation:none}}
+
+/* ---------- 8. Kullanıcı düzeni (masalar 9 · 29 Kasım 2026): bütün masa oyunlarında, dikey ekranın her eninde ----------
+   Kullanıcı kararı: "Barları daralt, menüyü ve oyun ismini ortadaki boşluğa yerleştir; isim ve avatarın olduğu yerde seviye yazsın;
+   alttaki düğmeleri enlerinde biraz daralt, dokunmayı engellemeyecek kadar." ve "Profil, mağaza ve kurallar yazı ile de yazsın;
+   çok küçük kalmışlar; ortadaki boşluğa dağılsınlar." Bundan sonra bütün masa oyunlarında düzen budur.
+   - Üstte tek satır: dar oyuncu kutusu | oyunun adı ve menü | dar oyuncu kutusu. Geniş dikey ekranlarda da (katlanır telefon, tablet) aynı.
+   - Oyuncu kutusu: avatar, onun yanında seviye, puan. İsim yazısı gizlenir (taş rengi noktası avatarın köşesinde kalır).
+   - Orta: üst sırada oyunun adı ve Hediye; alt sırada Kurallar, Profil, Yeni oyun ve Mağaza simgeli ve yazılı, boşluğa eşit dağılır.
+     Mağaza düğmesi bakiyeyi yazının altında gösterir.
+   - Alt düğmeler biraz daralır; dokunma alanı 44 px'in altına inmez. */
+@media (orientation:portrait){
+  body .app{display:grid;grid-template-columns:clamp(72px,19vw,180px) minmax(0,1fr) clamp(72px,19vw,180px);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;column-gap:6px;row-gap:5px}
+  body .scores{display:contents}
+  body #chip0{grid-column:1;grid-row:1} body .top{grid-column:2;grid-row:1} body #chip1{grid-column:3;grid-row:1}
+  body .mid{display:none}
+  body .stage{grid-column:1/-1;grid-row:2} body .extra{grid-column:1/-1;grid-row:3} body .timer{grid-column:1/-1;grid-row:4}
+  body .srow{grid-column:1/-1;grid-row:5} body .actions{grid-column:1/-1;grid-row:6} body .adband{grid-column:1/-1;grid-row:7}
+  /* oyuncu kutusu: avatar + seviye + puan */
+  body .chip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:4px;row-gap:3px;padding:6px 7px 5px;align-self:stretch;align-content:center}
+  body .chip .bavx{grid-column:1;grid-row:1;align-self:center;margin:0}
+  body .chip .bavx .bav,body .chip .bavx img,body .chip .bavx svg{width:clamp(28px,6vw,46px);height:clamp(28px,6vw,46px)}
+  body .chip .nm{position:static;grid-column:2;grid-row:1;align-self:center;display:flex;font-size:0!important;color:transparent;overflow:visible;max-height:none;gap:0}
+  body .chip .nm::before{position:static;width:10px;height:10px}   /* taş rengi noktası avatarın yanında; isim yazısı gizli */
+  body .chip .lv{display:block!important;grid-column:1/-1;grid-row:2;align-self:end;text-align:center;font-size:clamp(10.5px,2.6vw,17px);line-height:1.1;letter-spacing:-.01em;padding:0;white-space:nowrap;overflow:hidden;text-overflow:clip}
+  body .chip .lv:empty{display:none!important}
+  body .chip .sc{grid-column:3;grid-row:1;align-self:center;text-align:end;font-size:clamp(20px,4.6vw,32px);line-height:1}
+  /* orta: ad ve Hediye üstte, yazılı menü altta */
+  body .top{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;align-self:stretch;max-width:none;min-width:0;column-gap:clamp(4px,1.4vw,12px);row-gap:clamp(3px,.8vw,8px);padding:0}
+  body .top .sp{display:none}
+  body .top .mark,body .top.t-mark .mark,body .top.tight .mark{display:flex;order:0;flex:0 1 auto;min-width:0;align-items:center;gap:6px;font-size:clamp(13px,3vw,24px);letter-spacing:.08em}
+  body .top .mark span{display:inline!important}
+  body .top .mark svg{display:block;width:clamp(14px,3vw,24px);height:clamp(13px,2.8vw,22px)}
+  body .top .giftb,body .top.t-gift .giftb{order:1;flex:0 0 auto;align-self:center;min-height:30px;padding:3px 8px}
+  body .top .giftb span,body .top.t-gift .giftb span{display:none!important}
+  body .top .kir{display:block!important;order:2;flex-basis:100%;height:0}
+  body .top .lnk.tl,body .top.t-ico .lnk.tl,body .top.tighter .lnk.tl,body .top #bShop.purse{order:3;flex:1 1 0;min-width:0;max-width:150px;min-height:clamp(52px,11vw,84px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;text-decoration:none;align-self:stretch}
+  body .top #bShop.purse{order:4;border-radius:11px;font-size:clamp(9.5px,2.2vw,14px)}
+  body .top .lnk.tl svg,body .top.t-ico .lnk.tl svg,body .top.tighter .lnk.tl svg,body .top #bShop.purse .bag{display:block!important;width:clamp(19px,4.6vw,30px);height:clamp(19px,4.6vw,30px)}
+  body .top .lnk.tl span,body .top.t-ico .lnk.tl span,body .top.tighter .lnk.tl span,body .top #bShop.purse .pl{display:block!important;-webkit-line-clamp:unset;max-width:100%;white-space:normal;overflow-wrap:normal;word-break:keep-all;overflow:hidden;text-align:center;
+    font-size:clamp(10.5px,2.7vw,17px);font-weight:800;line-height:1.08;letter-spacing:-.02em}
+  /* Mağaza: çanta, "Mağaza" yazısı, altında bakiye */
+  body .top #bShop.purse{flex-wrap:wrap;flex-direction:row;align-content:center;column-gap:2px;row-gap:1px}
+  body .top #bShop.purse .bag,body .top #bShop.purse .pl{flex:0 0 100%;margin:0 auto}
+  body .top #bShop.purse .bag{width:clamp(17px,4vw,28px);height:clamp(17px,4vw,28px)}
+  body .top #bShop.purse i.akce,body .top #bShop.purse i.inci{width:clamp(9px,2.2vw,15px);height:clamp(9px,2.2vw,15px)}
+  body .top #bShop.purse #akceN,body .top #bShop.purse #inciN{font-size:clamp(9px,2.2vw,15px);line-height:1;letter-spacing:-.03em}
+  body .top #bShop.purse{column-gap:1px;padding-inline:1px}
+  /* alt düğmeler: biraz dar, ortada */
+  body .actions{width:min(90%,620px);margin-inline:auto;gap:clamp(6px,1.6vw,14px)}
+  body .actions .btn.tab{min-height:44px}
+}
+@media (orientation:portrait) and (max-width:360px){
+  body .app{grid-template-columns:66px minmax(0,1fr) 66px;column-gap:4px}
+  body .top .lnk.tl span,body .top #bShop.purse .pl{font-size:10px}
+  body .chip .lv{font-size:9.5px}
+  body .top .mark span{letter-spacing:.04em}
+}

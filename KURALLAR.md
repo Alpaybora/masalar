@@ -52,3 +52,12 @@ Bir oyunun kendi kopyası ortak sürümden ayrılmışsa ve hemen birleştirilem
 ## Oyun Ağı kataloğu
 
 Bütün Alpaybora oyunlarının listesi tek yerdedir: `js/alpaybora-network.js` (OYUNLAR) ve `moduller/ag/dosyalar/ag_yerel.py` (OYUNLAR, GIZLI). İkisi aynı olmalıdır; `test/kur-test.js` bunu denetler. Tavla oyunları (Gulbaha, Hapis, Ters Tavla) aynı dosyayı kendi depolarında taşır: katalog değişince onlara da işlenmelidir.
+
+## Düzen (kullanıcı kararı, 29 Kasım 2026)
+
+Bütün masa oyunlarında oyun ekranı şu düzendedir; yeni masa oyunu da böyle açılır. Kaynak: `moduller/duzen/dosyalar/ortak-duzen.css` bölüm 8.
+
+- Üstte tek satır: dar oyuncu kutusu | ortada oyunun adı ve menü | dar oyuncu kutusu.
+- Oyuncu kutusunda isim yazmaz; avatar, taş rengi ve puanın yanında **seviye** yazar.
+- Kurallar, Profil, Yeni oyun ve Mağaza simgeyle **ve yazıyla**, okunur büyüklükte, ortadaki boşluğa eşit dağılır. Hediye oyunun adının yanında.
+- Alt düğmeler ekran eninden biraz dardır, ortadadır; dokunma alanı 44 pikselin altına inmez.
