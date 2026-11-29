@@ -1,5 +1,10 @@
 # Değişiklikler
 
+## 12 · 29 Kasım 2026
+
+- **cekirdek** (`shell.js`, `lang/*.js` — 48 dil, `kit.css`, `ek.js`), **duzen** (`ortak-duzen.css`): "Sahip olduklarım" sekmesi **"Koleksiyonum"** olarak yeniden adlandırıldı. Kod anahtarı aynı kaldı (`sahip`), yalnız görünen metin değişti; bütün oyunlar bu değişikliği `node kur.js` ile alır.
+
+
 ## 11 · 29 Kasım 2026
 
 - **duzen** (bölüm 8): menü yazıları büyüdü (dikey telefonda 10,5 pikselden 12 piksele; geniş ekranda en çok 18). Oyuncu kutuları biraz daha dar, menüye yer açıldı. Kullanıcı isteği: "Profil, mağaza ve kurallar yazı ile de yazsın; çok küçük kalmışlar."
@@ -93,3 +98,7 @@ Kurulduğu yerler: Bizingo (üç modül, 70 dosya), İzkapan (üç modül, bekle
 Kurulduğu yerler: Bizingo (üç modül, 22 dosya, bekleyen yok); İzkapan (ag ve cekirdek'ten 13 dosya, toplam 15; 5 dosya bekliyor); Tintema (ag, 2 dosya).
 
 İzkapan'da bu kurulumla gelenler: Oyun Ağı ikinci sürüm; çekirdeğin `core.js`, `ui.js`, `native.js` dosyaları Gulbaha v95 düzeyine çıktı (iPhone'da ses açma düzeltmesi, ekran yönü ve tam ekran altyapısı, resim paylaşma). Tintema'da: Oyun Ağı ikinci sürüm (büyük görev).
+
+## 7 · 29 Kasım 2026
+
+- **cekirdek** (`shell.js`, `lang/*.js` — 48 dil, `kit.css`, `ek.js`), **duzen** (`ortak-duzen.css`): "Sahip olduklarım" sekmesi **"Koleksiyonum"** olarak yeniden adlandırıldı. Kod anahtarı aynı kaldı (`sahip`), yalnız görünen metin değişti; bütün oyunlar bu değişikliği `node kur.js` ile alır.

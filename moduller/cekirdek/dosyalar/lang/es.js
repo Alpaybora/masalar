@@ -384,7 +384,7 @@ addLang("es", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Las partidas muy cortas no dan ganancias sin conexión.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Alcanzaste el límite de ganancias sin conexión de hoy ({0} partidas).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Tu bolsa sin conexión está llena ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mis cosas",
+ "Koleksiyonum": "Mis cosas",
  "Çarşıya git": "Ir al bazar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Necesitas {0} <i class=\"inci\"></i>, tienes {1}.",
  "İncin yetmiyor": "No tienes suficientes perlas",

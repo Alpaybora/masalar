@@ -114,7 +114,7 @@
     { id: 'emoD', ad: tx('Dünya paketi'), e: ['🌍', '🌸', '🏮', '🎎', '🎻', '🥁', '🪭', '🎊'], fiyat: 40 },
     { id: 'emoH', ad: tx('Hayvanlar paketi'), e: ['🐈', '🦊', '🐢', '🦉', '🐬', '🦁', '🐝', '🦚'], fiyat: 40 }];
   const emoHas = pk => !!(E.p.full || rec()[pk.id]);
-  X.ifadeSahip = () => EMO_PACKS.filter(emoHas).map(pk => ({ ad: pk.ad, e: pk.e }));   // "Sahip olduklarım" sekmesi için
+  X.ifadeSahip = () => EMO_PACKS.filter(emoHas).map(pk => ({ ad: pk.ad, e: pk.e }));   // "Koleksiyonum" sekmesi için
   X.emos = base => EMO_PACKS.reduce((l, pk) => (emoHas(pk) ? l.concat(pk.e) : l), base.slice());
   X.raf = () => '<div class="fld"><span>' + tx('İfadeler') + '</span><div class="shop">' + EMO_PACKS.map(pk => '<div class="it"><i class="ekemo" aria-hidden="true">' + pk.e.slice(0, 3).join('') + '</i><div class="tx"><b>' + pk.ad + '</b><small>' + pk.e.join(' ') + '</small></div>'
     + (emoHas(pk) ? '<button class="btn sm" type="button" disabled>' + tx('Sahipsin') + '</button>' : '<button class="btn sm" data-act="ek-ifade" data-val="' + pk.id + '" type="button">' + tx('Al') + ' · <i class="inci"></i>' + E.ip(pk.fiyat) + '</button>') + '</div>').join('') + '</div></div>';

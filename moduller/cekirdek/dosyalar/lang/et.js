@@ -384,7 +384,7 @@ addLang("et", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Väga lühikesed mängud ei anna võrguühenduseta tulu.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Jõudsid tänase võrguühenduseta tulu piirini ({0} mängu).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Sinu võrguühenduseta rahakott on täis ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Minu esemed",
+ "Koleksiyonum": "Minu esemed",
  "Çarşıya git": "Turule",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Vaja on {0} <i class=\"inci\"></i>, sul on {1}.",
  "İncin yetmiyor": "Pärleid pole piisavalt",

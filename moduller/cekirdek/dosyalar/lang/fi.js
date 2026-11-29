@@ -384,7 +384,7 @@ addLang("fi", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Hyvin lyhyistä peleistä ei saa offline-tuloja.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Olet saavuttanut tämän päivän offline-tulojen rajan ({0} peliä).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Offline-kukkarosi on täynnä ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Omat esineet",
+ "Koleksiyonum": "Omat esineet",
  "Çarşıya git": "Basaariin",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Tähän tarvitaan {0} <i class=\"inci\"></i>, sinulla on {1}.",
  "İncin yetmiyor": "Helmiä ei ole tarpeeksi",

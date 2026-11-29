@@ -384,7 +384,7 @@ addLang("da", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Meget korte spil giver ingen offlineindtjening.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Du har nået dagens grænse for offlineindtjening ({0} spil).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Din offlinepung er fuld ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mine genstande",
+ "Koleksiyonum": "Mine genstande",
  "Çarşıya git": "Til basaren",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Det kræver {0} <i class=\"inci\"></i>, du har {1}.",
  "İncin yetmiyor": "Ikke nok perler",

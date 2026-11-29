@@ -384,7 +384,7 @@ addLang("sq", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Lojërat shumë të shkurtra nuk japin fitime offline.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Arrite kufirin e sotëm të fitimeve offline ({0} lojëra).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Kuleta jote offline është plot ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Artikujt e mi",
+ "Koleksiyonum": "Artikujt e mi",
  "Çarşıya git": "Shko në pazar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Duhen {0} <i class=\"inci\"></i>, ke {1}.",
  "İncin yetmiyor": "Perla të pamjaftueshme",

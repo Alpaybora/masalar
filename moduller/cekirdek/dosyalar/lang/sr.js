@@ -384,7 +384,7 @@ addLang("sr", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Врло кратке игре не доносе офлајн зараду.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Досегнуо си данашње ограничење офлајн зараде ({0} игара).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Твој офлајн новчаник је пун ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Моји предмети",
+ "Koleksiyonum": "Моји предмети",
  "Çarşıya git": "На чаршију",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Потребно је {0} <i class=\"inci\"></i>, имаш {1}.",
  "İncin yetmiyor": "Нема довољно бисера",

@@ -384,7 +384,7 @@ addLang("he", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "משחקים קצרים מאוד לא מניבים רווח לא מקוון.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "הגעת למגבלת הרווח הלא מקוון של היום ({0} משחקים).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "הארנק הלא מקוון שלך מלא ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "הפריטים שלי",
+ "Koleksiyonum": "הפריטים שלי",
  "Çarşıya git": "לשוק",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "זה דורש {0} <i class=\"inci\"></i>, יש לך {1}.",
  "İncin yetmiyor": "אין מספיק פנינים",

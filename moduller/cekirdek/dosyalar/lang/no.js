@@ -384,7 +384,7 @@ addLang("no", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Svært korte spill gir ingen inntjening uten nett.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Du har nådd dagens grense for inntjening uten nett ({0} spill).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Lommeboken uten nett er full ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mine gjenstander",
+ "Koleksiyonum": "Mine gjenstander",
  "Çarşıya git": "Til basaren",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Dette krever {0} <i class=\"inci\"></i>, du har {1}.",
  "İncin yetmiyor": "Ikke nok perler",

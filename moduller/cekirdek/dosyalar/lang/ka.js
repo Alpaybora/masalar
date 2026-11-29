@@ -384,7 +384,7 @@ addLang("ka", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "ძალიან მოკლე თამაშები ოფლაინ შემოსავალს არ იძლევა.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "მიაღწიე დღევანდელი ოფლაინ შემოსავლის ლიმიტს ({0} თამაში).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "შენი ოფლაინ ქისა სავსეა ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "ჩემი ნივთები",
+ "Koleksiyonum": "ჩემი ნივთები",
  "Çarşıya git": "ბაზარში გადასვლა",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "საჭიროა {0} <i class=\"inci\"></i>, გაქვს {1}.",
  "İncin yetmiyor": "მარგალიტები არ გყოფნის",

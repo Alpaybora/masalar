@@ -384,7 +384,7 @@ addLang("hu", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "A nagyon rövid játszmák nem hoznak offline bevételt.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Elérted a mai offline bevételi korlátot ({0} játszma).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Az offline erszényed megtelt ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Tárgyaim",
+ "Koleksiyonum": "Tárgyaim",
  "Çarşıya git": "Irány a bazár",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Ehhez {0} <i class=\"inci\"></i> kell, neked {1} van.",
  "İncin yetmiyor": "Nincs elég gyöngy",

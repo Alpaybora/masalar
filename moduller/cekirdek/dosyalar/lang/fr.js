@@ -384,7 +384,7 @@ addLang("fr", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Les parties très courtes ne rapportent rien hors ligne.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Tu as atteint la limite de gains hors ligne du jour ({0} parties).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Ta bourse hors ligne est pleine ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mes objets",
+ "Koleksiyonum": "Mes objets",
  "Çarşıya git": "Aller au bazar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Il faut {0} <i class=\"inci\"></i>, tu en as {1}.",
  "İncin yetmiyor": "Pas assez de perles",

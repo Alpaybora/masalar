@@ -269,7 +269,7 @@ button,select,textarea{font:inherit;color:inherit}
   .app{row-gap:4px}.chip{padding:3px 8px 4px}.chip .nm{font-size:13px}.chip .sc{font-size:17px}.adband{min-height:28px;font-size:11px}.actions .btn{min-height:34px;padding:6px}.actions .btn.tab{min-height:38px;padding:3px 1px 2px;font-size:10px;gap:1px}.actions .btn.tab svg{width:17px;height:17px}
 }
 @media (max-width:300px){ .actions{gap:4px}.actions .btn.tab{font-size:9.5px;padding-left:0;padding-right:0} }
-/* Çarşı ve "Sahip olduklarım" sekmeleri */
+/* Çarşı ve "Koleksiyonum" sekmeleri */
 .dtabs{display:flex;gap:4px;padding:3px;margin:2px 0 10px;border-radius:12px;background:var(--line,rgba(0,0,0,.08))}
 .dtabs button{flex:1;min-height:38px;border:0;border-radius:9px;background:transparent;font:inherit;font-weight:700;color:inherit;opacity:.7;cursor:pointer}
 .dtabs button.on{background:var(--card,#fff);opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.15)}
@@ -291,7 +291,7 @@ button,select,textarea{font:inherit;color:inherit}
 /* Çevrimdışı kese kartı (profil, hediye penceresi, çevrimdışı uyarısı) */
 .cdkart{display:flex;flex-direction:column;gap:6px;margin:10px 0;padding:10px 12px;border-radius:12px;border:1px dashed var(--line);background:var(--panel)}
 .cdkart small{color:var(--muted);line-height:1.35}.cdkart .btn{align-self:flex-start}
-/* Çarşı / Sahip olduklarım sekmeleri (kullanıcı, 21 Kasım 2026: "siyah yaz, işaretlenince okunmuyor"): her temada açık zemin, siyah yazı */
+/* Çarşı / Koleksiyonum sekmeleri (kullanıcı, 21 Kasım 2026: "siyah yaz, işaretlenince okunmuyor"): her temada açık zemin, siyah yazı */
 .dtabs{background:#e4e7e4!important}
 .dtabs button{color:#1a1a1a!important;opacity:1!important}
 .dtabs button.on{background:#fff!important;color:#000!important;box-shadow:0 1px 4px rgba(0,0,0,.2),inset 0 0 0 1.5px #1a1a1a}

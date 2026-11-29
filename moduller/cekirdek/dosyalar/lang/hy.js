@@ -384,7 +384,7 @@ addLang("hy", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Շատ կարճ խաղերը անցանց եկամուտ չեն տալիս։",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Հասար այսօրվա անցանց եկամտի սահմանին ({0} խաղ)։",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Անցանց քսակդ լիքն է ({0} <i class=\"akce\"></i>)։",
- "Sahip olduklarım": "Իմ իրերը",
+ "Koleksiyonum": "Իմ իրերը",
  "Çarşıya git": "Գնալ շուկա",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Անհրաժեշտ է {0} <i class=\"inci\"></i>, ունես {1}։",
  "İncin yetmiyor": "Մարգարիտները բավարար չեն",

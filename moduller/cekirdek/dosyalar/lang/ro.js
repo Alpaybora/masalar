@@ -384,7 +384,7 @@ addLang("ro", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Jocurile foarte scurte nu aduc câștig offline.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Ai atins limita de câștig offline de azi ({0} jocuri).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Portofelul tău offline e plin ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Obiectele mele",
+ "Koleksiyonum": "Obiectele mele",
  "Çarşıya git": "Mergi la bazar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "E nevoie de {0} <i class=\"inci\"></i>, ai {1}.",
  "İncin yetmiyor": "Perle insuficiente",

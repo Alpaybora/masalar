@@ -384,7 +384,7 @@ addLang("cnr", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Vrlo kratke igre ne donose offline zaradu.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Dosegnuo si današnje ograničenje offline zarade ({0} igara).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Tvoj offline novčanik je pun ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Moji predmeti",
+ "Koleksiyonum": "Moji predmeti",
  "Çarşıya git": "Na pijacu",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Potrebno je {0} <i class=\"inci\"></i>, imaš {1}.",
  "İncin yetmiyor": "Nema dovoljno bisera",

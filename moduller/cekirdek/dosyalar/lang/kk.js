@@ -384,7 +384,7 @@ addLang("kk", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Өте қысқа ойындар офлайн табыс бермейді.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Бүгінгі офлайн табыс шегіне жеттің ({0} ойын).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Офлайн әмияның толы ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Менің заттарым",
+ "Koleksiyonum": "Менің заттарым",
  "Çarşıya git": "Базарға өту",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "{0} <i class=\"inci\"></i> қажет, сенде {1}.",
  "İncin yetmiyor": "Інжу жетпейді",

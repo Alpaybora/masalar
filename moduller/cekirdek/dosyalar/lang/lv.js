@@ -384,7 +384,7 @@ addLang("lv", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Ļoti īsas spēles nedod bezsaistes peļņu.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Tu sasniedzi šodienas bezsaistes peļņas limitu ({0} spēles).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Tavs bezsaistes maks ir pilns ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mani priekšmeti",
+ "Koleksiyonum": "Mani priekšmeti",
  "Çarşıya git": "Uz tirgu",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Vajag {0} <i class=\"inci\"></i>, tev ir {1}.",
  "İncin yetmiyor": "Nepietiek pērļu",

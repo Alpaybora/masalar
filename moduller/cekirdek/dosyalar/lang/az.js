@@ -384,7 +384,7 @@ addLang("az", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Çox qısa oyunlar oflayn qazanc vermir.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Bugünkü oflayn qazanc həddinə çatdın ({0} oyun).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Oflayn kisən doludur ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Əşyalarım",
+ "Koleksiyonum": "Əşyalarım",
  "Çarşıya git": "Bazara get",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "{0} <i class=\"inci\"></i> lazımdır, səndə {1} var.",
  "İncin yetmiyor": "Mirvari çatmır",

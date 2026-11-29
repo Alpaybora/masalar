@@ -384,7 +384,7 @@ addLang("de", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Sehr kurze Spiele bringen keinen Offline-Gewinn.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Du hast das heutige Limit für Offline-Gewinne erreicht ({0} Spiele).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Dein Offline-Beutel ist voll ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Meine Sachen",
+ "Koleksiyonum": "Meine Sachen",
  "Çarşıya git": "Zum Basar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Dafür brauchst du {0} <i class=\"inci\"></i>, du hast {1}.",
  "İncin yetmiyor": "Nicht genug Perlen",

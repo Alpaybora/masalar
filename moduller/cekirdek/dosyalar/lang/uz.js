@@ -384,7 +384,7 @@ addLang("uz", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Juda qisqa o‘yinlar oflayn daromad bermaydi.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Bugungi oflayn daromad chegarasiga yetding ({0} o‘yin).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Oflayn hamyoning to‘la ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Buyumlarim",
+ "Koleksiyonum": "Buyumlarim",
  "Çarşıya git": "Bozorga o‘tish",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "{0} <i class=\"inci\"></i> kerak, senda {1} bor.",
  "İncin yetmiyor": "Marvarid yetarli emas",

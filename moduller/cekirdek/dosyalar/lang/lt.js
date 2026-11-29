@@ -384,7 +384,7 @@ addLang("lt", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Labai trumpi žaidimai neduoda uždarbio be ryšio.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Pasiekei šiandienos uždarbio be ryšio ribą ({0} žaidimai).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Tavo piniginė be ryšio pilna ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mano daiktai",
+ "Koleksiyonum": "Mano daiktai",
  "Çarşıya git": "Į turgų",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Reikia {0} <i class=\"inci\"></i>, turi {1}.",
  "İncin yetmiyor": "Nepakanka perlų",

@@ -384,7 +384,7 @@ addLang("id", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Permainan yang sangat singkat tidak memberi pendapatan offline.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Kamu mencapai batas pendapatan offline hari ini ({0} permainan).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Dompet offline-mu penuh ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Barangku",
+ "Koleksiyonum": "Barangku",
  "Çarşıya git": "Ke pasar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Ini butuh {0} <i class=\"inci\"></i>, kamu punya {1}.",
  "İncin yetmiyor": "Mutiara tidak cukup",

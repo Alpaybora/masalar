@@ -384,7 +384,7 @@ addLang("is", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Mjög stuttir leikir gefa engar tekjur án nets.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Þú náðir tekjuhámarki dagsins án nets ({0} leikir).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Ónettengda veskið þitt er fullt ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mínir hlutir",
+ "Koleksiyonum": "Mínir hlutir",
  "Çarşıya git": "Fara á markaðinn",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Þetta kostar {0} <i class=\"inci\"></i>, þú átt {1}.",
  "İncin yetmiyor": "Ekki nógu margar perlur",

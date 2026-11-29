@@ -384,7 +384,7 @@ addLang("ja", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "ごく短いゲームではオフライン獲得はありません。",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "今日のオフライン獲得の上限（{0}ゲーム）に達しました。",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "オフライン財布がいっぱいです（{0} <i class=\"akce\"></i>）。",
- "Sahip olduklarım": "マイアイテム",
+ "Koleksiyonum": "マイアイテム",
  "Çarşıya git": "バザールへ",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "{0} <i class=\"inci\"></i>が必要です。所持数は{1}です。",
  "İncin yetmiyor": "真珠が足りません",

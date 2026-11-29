@@ -384,7 +384,7 @@ addLang("sv", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Mycket korta spel ger ingen offlineintjäning.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Du har nått dagens gräns för offlineintjäning ({0} spel).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Din offlineplånbok är full ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mina föremål",
+ "Koleksiyonum": "Mina föremål",
  "Çarşıya git": "Till basaren",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Det här kräver {0} <i class=\"inci\"></i>, du har {1}.",
  "İncin yetmiyor": "Inte tillräckligt med pärlor",

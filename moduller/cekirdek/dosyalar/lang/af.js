@@ -384,7 +384,7 @@ addLang("af", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Baie kort spele gee geen vanlyn verdienste nie.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Jy het vandag se vanlyn verdiensgrens bereik ({0} spele).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Jou vanlyn beursie is vol ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "My items",
+ "Koleksiyonum": "My items",
  "Çarşıya git": "Gaan na die mark",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Dit benodig {0} <i class=\"inci\"></i>, jy het {1}.",
  "İncin yetmiyor": "Nie genoeg pêrels nie",

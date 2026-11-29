@@ -384,7 +384,7 @@ addLang("ko", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "아주 짧은 게임은 오프라인 획득금이 없습니다.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "오늘의 오프라인 획득 한도({0}게임)에 도달했습니다.",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "오프라인 지갑이 가득 찼습니다({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "내 아이템",
+ "Koleksiyonum": "내 아이템",
  "Çarşıya git": "바자르로 가기",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "{0} <i class=\"inci\"></i>이(가) 필요합니다. 보유: {1}.",
  "İncin yetmiyor": "진주가 부족합니다",

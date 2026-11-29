@@ -384,7 +384,7 @@ addLang("fa", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "بازی‌های خیلی کوتاه درآمد آفلاین ندارند.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "به سقف درآمد آفلاین امروز رسیدی ({0} بازی).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "کیسه آفلاینت پر است ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "وسایل من",
+ "Koleksiyonum": "وسایل من",
  "Çarşıya git": "رفتن به بازار",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "{0} <i class=\"inci\"></i> لازم است، {1} داری.",
  "İncin yetmiyor": "مروارید کافی نیست",

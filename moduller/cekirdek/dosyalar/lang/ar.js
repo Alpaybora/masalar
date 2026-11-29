@@ -384,7 +384,7 @@ addLang("ar", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "الأدوار القصيرة جدًا لا تمنح ربحًا دون اتصال.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "بلغت حد أرباح اليوم دون اتصال ({0} أدوار).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "كيسك دون اتصال ممتلئ ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "أغراضي",
+ "Koleksiyonum": "أغراضي",
  "Çarşıya git": "اذهب إلى السوق",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "يتطلب هذا {0} <i class=\"inci\"></i>، ولديك {1}.",
  "İncin yetmiyor": "اللؤلؤ لا يكفي",

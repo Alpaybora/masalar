@@ -384,7 +384,7 @@ addLang("sl", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Zelo kratke igre ne prinašajo zaslužka brez povezave.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Dosegel si današnjo omejitev zaslužka brez povezave ({0} iger).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Tvoja mošnja brez povezave je polna ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Moji predmeti",
+ "Koleksiyonum": "Moji predmeti",
  "Çarşıya git": "Na tržnico",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Potrebuješ {0} <i class=\"inci\"></i>, imaš {1}.",
  "İncin yetmiyor": "Premalo biserov",

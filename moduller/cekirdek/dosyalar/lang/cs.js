@@ -384,7 +384,7 @@ addLang("cs", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Velmi krátké hry nepřinášejí offline výdělek.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Dosáhl jsi dnešního limitu offline výdělku ({0} her).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Tvá offline peněženka je plná ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Moje věci",
+ "Koleksiyonum": "Moje věci",
  "Çarşıya git": "Na bazar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Potřebuješ {0} <i class=\"inci\"></i>, máš {1}.",
  "İncin yetmiyor": "Málo perel",

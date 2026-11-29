@@ -384,7 +384,7 @@ addLang("el", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Τα πολύ σύντομα παιχνίδια δεν δίνουν κέρδη εκτός σύνδεσης.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Έφτασες το σημερινό όριο κερδών εκτός σύνδεσης ({0} παιχνίδια).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Το πορτοφόλι σου εκτός σύνδεσης είναι γεμάτο ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Τα πράγματά μου",
+ "Koleksiyonum": "Τα πράγματά μου",
  "Çarşıya git": "Πήγαινε στο παζάρι",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Χρειάζεται {0} <i class=\"inci\"></i>, έχεις {1}.",
  "İncin yetmiyor": "Δεν φτάνουν τα μαργαριτάρια",

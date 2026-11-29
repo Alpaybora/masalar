@@ -376,7 +376,7 @@ addLang("en", {
  "Kurucuyu arkadaş listene de ekle; hediyeleşmek için arkadaş olmanız gerekir.": "Add the founder to your friends list too; you must be friends to exchange gifts.",
  "{0} takımım \"{1}\"a katıl! Profil > Takım > Davet kodu: {2}": "Join my {0} team \"{1}\"! Profile > Team > Invite code: {2}",
  "Takım: {0}": "Team: {0}",
- "Sahip olduklarım": "My items",
+ "Koleksiyonum": "My items",
  "Çarşıya git": "Go to the bazaar",
  "Bronz VIP": "Bronze VIP",
  "Gümüş VIP": "Silver VIP",

@@ -384,7 +384,7 @@ addLang("ru", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Очень короткие партии не дают офлайн-выигрыша.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Достигнут дневной предел офлайн-выигрыша (партий: {0}).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Офлайн-кошелёк полон ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Мои вещи",
+ "Koleksiyonum": "Мои вещи",
  "Çarşıya git": "На базар",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Нужно {0} <i class=\"inci\"></i>, у тебя {1}.",
  "İncin yetmiyor": "Не хватает жемчуга",

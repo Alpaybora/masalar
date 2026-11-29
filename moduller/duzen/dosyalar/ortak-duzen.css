@@ -73,7 +73,7 @@
 
 /* ================= Görünüm (Gulbaha v96-v99 gorunum.css'ten, masalar 3 · 29 Kasım 2026) =================
    Kullanıcı isteği (28 Kasım 2026): Kurallar, Profil, Yeni oyun ve Hediye 3B şerit; düğmeler yazılarıyla ve büyük; Mağaza en belirgin düğme;
-   Çarşı / Sahip olduklarım sekmeleri 3B şerit; menüler ve ürün tanıtımları daha okunur. Tavlalardaki kuralların aynısı; yalnız tahtaya özel
+   Çarşı / Koleksiyonum sekmeleri 3B şerit; menüler ve ürün tanıtımları daha okunur. Tavlalardaki kuralların aynısı; yalnız tahtaya özel
    bölümler (oyuncu kartı yüksekliği, tahtadaki adlar) alınmadı. Dikey telefonda üst satırın ikinci sırası: masa-duzen.js .top içine bir satır kırıcı (.kir) koyar. */
 :root{--g3-gold1:#ffe9a6;--g3-gold2:#e0b445;--g3-gold3:#a8761a;--g3-gold4:#6e4a0c;--g3-ink:#2a1a04}
 .top .kir{display:none}
@@ -126,7 +126,7 @@
 @media (prefers-reduced-motion:reduce){.top #bShop.purse,.top #bShop.purse::after{animation:none}}
 body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
 
-/* ---------- 5. Mağaza penceresi: Çarşı / Sahip olduklarım = 3B şerit ---------- */
+/* ---------- 5. Mağaza penceresi: Çarşı / Koleksiyonum = 3B şerit ---------- */
 #sheet .dtabs{display:flex;gap:8px;padding:0!important;margin:4px 0 14px;background:transparent!important;border-radius:0}
 #sheet .dtabs button{position:relative;flex:1;min-height:50px;border-radius:13px;font-size:16.5px!important;font-weight:900;letter-spacing:.02em;opacity:1!important;cursor:pointer;
   color:#f5ead8!important;background:linear-gradient(180deg,#5c4352 0%,#3b2733 60%,#2a1a24 100%)!important;border:1px solid #6f5163!important;

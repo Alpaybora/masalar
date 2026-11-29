@@ -384,7 +384,7 @@ addLang("zh", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "过短的对局没有离线收益。",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "你已达到今天的离线收益上限（{0}局）。",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "你的离线钱包已满（{0} <i class=\"akce\"></i>）。",
- "Sahip olduklarım": "我的物品",
+ "Koleksiyonum": "我的物品",
  "Çarşıya git": "前往集市",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "需要 {0} <i class=\"inci\"></i>，你有 {1}。",
  "İncin yetmiyor": "珍珠不足",

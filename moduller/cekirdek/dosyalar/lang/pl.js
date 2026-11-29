@@ -384,7 +384,7 @@ addLang("pl", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Bardzo krótkie gry nie dają zarobku offline.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Osiągnąłeś dzisiejszy limit zarobku offline ({0} gier).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Twoja sakiewka offline jest pełna ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Moje przedmioty",
+ "Koleksiyonum": "Moje przedmioty",
  "Çarşıya git": "Idź na bazar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "To wymaga {0} <i class=\"inci\"></i>, masz {1}.",
  "İncin yetmiyor": "Za mało pereł",

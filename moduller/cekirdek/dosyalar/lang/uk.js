@@ -384,7 +384,7 @@ addLang("uk", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Дуже короткі ігри не дають офлайн-заробітку.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Ти досяг сьогоднішнього ліміту офлайн-заробітку ({0} ігор).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Твій офлайн-гаманець повний ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Мої речі",
+ "Koleksiyonum": "Мої речі",
  "Çarşıya git": "На базар",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Потрібно {0} <i class=\"inci\"></i>, у тебе {1}.",
  "İncin yetmiyor": "Бракує перлин",

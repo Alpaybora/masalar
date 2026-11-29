@@ -384,7 +384,7 @@ addLang("hi", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "बहुत छोटे खेलों से ऑफ़लाइन कमाई नहीं होती।",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "आप आज की ऑफ़लाइन कमाई की सीमा पर पहुँच गए ({0} खेल)।",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "आपका ऑफ़लाइन बटुआ भरा है ({0} <i class=\"akce\"></i>)।",
- "Sahip olduklarım": "मेरी चीज़ें",
+ "Koleksiyonum": "मेरी चीज़ें",
  "Çarşıya git": "बाज़ार जाएँ",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "इसके लिए {0} <i class=\"inci\"></i> चाहिए, आपके पास {1} हैं।",
  "İncin yetmiyor": "मोती काफ़ी नहीं",

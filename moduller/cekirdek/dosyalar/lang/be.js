@@ -384,7 +384,7 @@ addLang("be", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Вельмі кароткія партыі не даюць афлайн-заробку.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Ты дасягнуў сённяшняга ліміту афлайн-заробку ({0} партый).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Твой афлайн-кашалёк поўны ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Мае прадметы",
+ "Koleksiyonum": "Мае прадметы",
  "Çarşıya git": "На рынак",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Патрэбна {0} <i class=\"inci\"></i>, у цябе {1}.",
  "İncin yetmiyor": "Не хапае перлаў",

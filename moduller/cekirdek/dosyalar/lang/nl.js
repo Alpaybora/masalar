@@ -384,7 +384,7 @@ addLang("nl", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Zeer korte spellen leveren geen offline opbrengst op.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Je hebt de offline opbrengstgrens van vandaag bereikt ({0} spellen).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Je offline beurs is vol ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mijn items",
+ "Koleksiyonum": "Mijn items",
  "Çarşıya git": "Naar de bazaar",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Hiervoor is {0} <i class=\"inci\"></i> nodig, je hebt er {1}.",
  "İncin yetmiyor": "Niet genoeg parels",

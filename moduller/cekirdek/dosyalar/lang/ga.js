@@ -384,7 +384,7 @@ addLang("ga", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "Ní thugann cluichí an-ghearra aon tuilleamh as líne.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "Shroich tú teorainn tuillimh as líne an lae inniu ({0} cluiche).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "Tá do sparán as líne lán ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "Mo mhíreanna",
+ "Koleksiyonum": "Mo mhíreanna",
  "Çarşıya git": "Téigh chuig an mbasár",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "Teastaíonn {0} <i class=\"inci\"></i>, tá {1} agat.",
  "İncin yetmiyor": "Níl go leor péarlaí agat",

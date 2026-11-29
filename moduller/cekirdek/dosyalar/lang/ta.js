@@ -384,7 +384,7 @@ addLang("ta", {
  "Çok kısa süren oyun çevrimdışı kazanç vermez.": "மிகக் குறுகிய ஆட்டங்கள் ஆஃப்லைன் வருமானம் தராது.",
  "Bugünkü çevrimdışı kazanç sınırına ulaştın ({0} oyun).": "இன்றைய ஆஃப்லைன் வருமான வரம்பை அடைந்தாய் ({0} ஆட்டங்கள்).",
  "Çevrimdışı kesen dolu ({0} <i class=\"akce\"></i>).": "உன் ஆஃப்லைன் பணப்பை நிரம்பியது ({0} <i class=\"akce\"></i>).",
- "Sahip olduklarım": "என் பொருட்கள்",
+ "Koleksiyonum": "என் பொருட்கள்",
  "Çarşıya git": "சந்தைக்குச் செல்",
  "Bunun için {0} <i class=\"inci\"></i> gerekiyor, sende {1} var.": "{0} <i class=\"inci\"></i> தேவை, உன்னிடம் {1} உள்ளது.",
  "İncin yetmiyor": "முத்துகள் போதவில்லை",

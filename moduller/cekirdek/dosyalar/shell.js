@@ -343,9 +343,9 @@
 
   // ---------- Çarşı ----------
   // Çarşı ile "Sahip olduklarım" arasında sekme (kullanıcı, 19 Kasım 2026). Oyun GAME.sahip() ile kendi listesini verir.
-  const shopTabs = on => GAME.sahip ? '<div class="dtabs" role="tablist"><button type="button" role="tab" data-act="carsi" aria-selected="' + (on === 'carsi') + '"' + (on === 'carsi' ? ' class="on"' : '') + '>' + CARSI() + '</button><button type="button" role="tab" data-act="sahip" aria-selected="' + (on === 'sahip') + '"' + (on === 'sahip' ? ' class="on"' : '') + '>' + tx('Sahip olduklarım') + '</button></div>' : '';
+  const shopTabs = on => GAME.sahip ? '<div class="dtabs" role="tablist"><button type="button" role="tab" data-act="carsi" aria-selected="' + (on === 'carsi') + '"' + (on === 'carsi' ? ' class="on"' : '') + '>' + CARSI() + '</button><button type="button" role="tab" data-act="sahip" aria-selected="' + (on === 'sahip') + '"' + (on === 'sahip' ? ' class="on"' : '') + '>' + tx('Koleksiyonum') + '</button></div>' : '';
   function showOwned(msg) {
-    Kit.openDlg('<h2 id="dlgT">' + tx('Sahip olduklarım') + '</h2>' + shopTabs('sahip') + (msg ? '<p class="warn">' + msg + '</p>' : '') + balance() + GAME.sahip()
+    Kit.openDlg('<h2 id="dlgT">' + tx('Koleksiyonum') + '</h2>' + shopTabs('sahip') + (msg ? '<p class="warn">' + msg + '</p>' : '') + balance() + GAME.sahip()
       + '<div class="foot"><button class="btn" data-act="carsi" type="button">' + (GAME.shopBack || tx('Çarşıya git')) + '</button><button class="btn pri" data-act="kapat" type="button" data-focus>' + tx('Kapat') + '</button></div>', 'sahip');
   }
   S.showOwned = showOwned; S.showDaily = showDaily;
