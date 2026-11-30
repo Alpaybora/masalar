@@ -75,3 +75,6 @@ Bütün masa oyunlarında oyun ekranının üst satırı tavla oyunlarındaki d�
 - Tavlalarda üst satır değişirse buraya da işlenir; `node test/duzen-test.js` ayrışmayı gösterir.
 - Tintema kendi koduyla çalıştığı için aynı düzeni `www/css/app.css` sonundaki "Masa düzeni" bölümünde taşır; düzen değişince oraya da işlenir.
 - 29 Kasım'daki ilk düzen (dar kutu, isim yok, büyük yazılı dört düğme) bu kararla kalktı.
+
+## Diller
+- 30 Kasım 2026 kararı: ortak depo yalnız Türkçe (kaynak) ve İngilizce taşır. Öteki dillerin dosyaları kaldırıldı; dil listesinde yalnız TR ve EN var (`LANG_LIST`; öteki satırlar `LANG_SONRA`da bekler). Diller en sona kalır, yayından önce geri eklenir.

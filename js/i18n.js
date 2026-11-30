@@ -4,7 +4,9 @@
 // Dil açılışta belirlenir (kayıtlı seçim, yoksa telefonun dili); değiştirince sayfa yeniden yüklenir.
 const LANGS = {};
 // kod, kendi dilindeki adı, sayı ve tarih biçimi, sağdan sola mı
-const LANG_LIST = [
+// 30 Kasım 2026: ortak depoda yalnız Türkçe ve İngilizce (öteki diller en sona kalır; satırlar LANG_SONRA'da).
+const LANG_LIST = [['tr', 'Türkçe', 'tr-TR'], ['en', 'English', 'en-US']];
+const LANG_SONRA = [
   ['tr', 'Türkçe', 'tr-TR'], ['en', 'English', 'en-US'], ['de', 'Deutsch', 'de-DE'], ['fr', 'Français', 'fr-FR'], ['es', 'Español', 'es-ES'],
   ['pt', 'Português', 'pt-BR'], ['it', 'Italiano', 'it-IT'], ['ru', 'Русский', 'ru-RU'], ['ar', 'العربية', 'ar-u-nu-latn', true],
   ['he', 'עברית', 'he-IL', true], ['fa', 'فارسی', 'fa-IR-u-nu-latn', true],
@@ -34,7 +36,7 @@ const I18N = { lang: 'tr', locale: 'tr-TR', rtl: false, want: null };
 })();
 // Dil dosyaları yüklendikten sonra çağrılır: istenen dil yoksa İngilizce, o da yoksa Türkçe.
 function initLang() {
-  const has = c => c === 'tr' || !!LANGS[c];
+  const has = c => c === 'tr' || (!!LANGS[c] && LANG_LIST.some(r => r[0] === c));
   const code = has(I18N.want) ? I18N.want : has('en') ? 'en' : 'tr', row = LANG_LIST.find(r => r[0] === code) || LANG_LIST[0];
   I18N.lang = code; I18N.locale = row[2]; I18N.rtl = !!row[3];
   if (typeof document !== 'undefined') { document.documentElement.lang = code; document.documentElement.dir = I18N.rtl ? 'rtl' : 'ltr'; }

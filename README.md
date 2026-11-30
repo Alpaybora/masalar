@@ -28,7 +28,7 @@ masalar/
 │   ├── alpaybora-network.js  ← Alpaybora Oyun Ağı (tek kopya; oyunlara kur.js kurar)
 │   └── i18n.js        ← 50 dil desteği altyapısı
 ├── css/, fonts/, img/, index.html   ← Tintema çekirdeğinin stil ve görselleri
-└── lang/              ← dil dosyaları (TR, EN + 48 dil)
+└── lang/              ← dil dosyaları (yalnız TR kaynak ve EN; öteki diller en sona kalır)
 ```
 
 ## Kurulum betiği
@@ -47,7 +47,7 @@ Her oyun kökündeki `masalar.json` ile hangi modülü istediğini ve klasör yo
 | Modül | İçinde | Kurulu olduğu oyunlar |
 |---|---|---|
 | `ag` | Alpaybora Oyun Ağı (`js/alpaybora-network.js`) ve yerel ayar betiği (`ag_yerel.py`) | Tintema, İzkapan, Bizingo, Komikan |
-| `cekirdek` | Kit çekirdeği: kabuk, ekonomi, mağaza iskeleti, görevler, Kulüp, ölçüm, günün bulmacası, 48 dilde çekirdek metni (66 dosya) | Bizingo, İzkapan, Komikan |
+| `cekirdek` | Kit çekirdeği: kabuk, ekonomi, mağaza iskeleti, görevler, Kulüp, ölçüm, günün bulmacası, çekirdek metninin İngilizcesi | Bizingo, İzkapan, Komikan |
 | `duzen` | Dikey telefon düzeni, puan kutusunda seviye, okunur mağaza | Bizingo, İzkapan, Komikan |
 | `seramik` | Seramik taşlar: 6 takım (12 taş) üstten görsel ve gerçek 3B model paketi (`img/seramik/`, `glb/seramik.json`); kaynak tavlalar `uretim/seramik-taslar` | İzkapan, Komikan |
 | `takim` | Takımlar: aynı temanın tahtası ve taşları tek dokunuşla (6 tema); katalog, mağaza rafı, taş görselleri, 3B paketler, tahta dokuları (`masa-takim.js`, `img/tas/`, `glb/tasp/`, `img/tahta/`) | Bizingo, İzkapan, Komikan |

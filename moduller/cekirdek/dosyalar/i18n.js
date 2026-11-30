@@ -7,7 +7,10 @@
 // İkisi de LANGS[kod] sözlüğüne Object.assign ile eklenir. Dil değişince sayfa yeniden yüklenir.
 const LANGS = {};
 // kod, kendi dilindeki adı, sayı ve tarih biçimi, sağdan sola mı
-const LANG_LIST = [
+// 30 Kasım 2026 kararı (kullanıcı: "ortak klasörden Türkçe İngilizce dışındaki dilleri kaldır"): ortak çekirdek yalnız Türkçe ve İngilizce taşır.
+// Öteki diller en sona kalır; geri gelince satırları LANG_SONRA'dan LANG_LIST'e taşınır (biçim ve sağdan sola bilgisi orada duruyor).
+const LANG_LIST = [['tr', 'Türkçe', 'tr-TR'], ['en', 'English', 'en-US']];
+const LANG_SONRA = [
   ['tr', 'Türkçe', 'tr-TR'], ['en', 'English', 'en-US'], ['de', 'Deutsch', 'de-DE'], ['fr', 'Français', 'fr-FR'], ['es', 'Español', 'es-ES'],
   ['pt', 'Português', 'pt-BR'], ['it', 'Italiano', 'it-IT'], ['nl', 'Nederlands', 'nl-NL'], ['pl', 'Polski', 'pl-PL'], ['ru', 'Русский', 'ru-RU'],
   ['ar', 'العربية', 'ar-u-nu-latn', true], ['he', 'עברית', 'he-IL', true], ['zh', '中文', 'zh-CN'], ['ja', '日本語', 'ja-JP'], ['ko', '한국어', 'ko-KR'],
@@ -48,7 +51,7 @@ const PLURALS = (function () {
 })();
 // Dil dosyaları yüklendikten sonra çağrılır: istenen dil yoksa İngilizce, o da yoksa Türkçe.
 function initLang() {
-  const has = c => c === 'tr' || !!LANGS[c];
+  const has = c => c === 'tr' || (!!LANGS[c] && LANG_LIST.some(r => r[0] === c));
   const code = has(I18N.want) ? I18N.want : has('en') ? 'en' : 'tr', row = LANG_LIST.find(r => r[0] === code) || LANG_LIST[0];
   I18N.lang = code; I18N.locale = row[2]; I18N.rtl = !!row[3]; I18N.plural = PLURALS[code] || (n => (n === 1 ? 0 : 1));
   if (typeof document !== 'undefined') { document.documentElement.lang = code; document.documentElement.dir = I18N.rtl ? 'rtl' : 'ltr'; }
@@ -88,4 +91,4 @@ function fixSignedNumbers() {
     .observe(document.documentElement, { childList: true, subtree: true, characterData: true });
   fix(document.body);
 }
-if (typeof module !== 'undefined') module.exports = { LANGS, LANG_LIST, I18N, addLang, initLang, tx };
+if (typeof module !== 'undefined') module.exports = { LANGS, LANG_LIST, LANG_SONRA, I18N, addLang, initLang, tx };
