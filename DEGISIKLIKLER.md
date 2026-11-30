@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 18 · 30 Kasım 2026
+
+- **yerli.json**: iOS derlemesi en yeni SDK ile yapılır (kullanıcı: "ios son sürüm 27 sdk"). `ios.enAzSdk` 26 → **27**; `xcode-27` koşucusu bunu verir. Apple'ın alt sınırı hâlâ 26, Nisan 2027'de 27'ye çıkması bekleniyor.
+- Altı oyunun iOS iş akışındaki SDK denetimi 27'ye çekildi.
+- Uygulamanın çalıştığı en düşük iOS yine **15.0**: SDK sürümüyle ilgisi yok, yükseltilirse oyun eski telefonlara kurulamaz.
+
 ## 17 (30 Kasım 2026)
 - duzen: bakiye (altın / inci) dik telefonda Profil'in yanında küçük bir rozet (`#bBakiye`, masa-duzen.js Mağaza düğmesindeki sayıları aynalar; dokununca Mağaza açılır). Yatık düzende gizli. Oyuncu kartları biraz daha dar, düğme yazıları 9 px.
 ## 16 · 30 Kasım 2026
