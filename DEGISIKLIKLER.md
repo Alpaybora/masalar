@@ -1,5 +1,7 @@
 # Değişiklikler
 
+## 17 (30 Kasım 2026)
+- duzen: bakiye (altın / inci) dik telefonda Profil'in yanında küçük bir rozet (`#bBakiye`, masa-duzen.js Mağaza düğmesindeki sayıları aynalar; dokununca Mağaza açılır). Yatık düzende gizli. Oyuncu kartları biraz daha dar, düğme yazıları 9 px.
 ## 16 · 30 Kasım 2026
 
 Kullanıcı kararı: "Tüm oyunlar Android ve iOS'un son sürümlerine uyumlu ve uygun hale getirilecek; tüm oyunlara uygula."

@@ -15,7 +15,30 @@
     const c1 = document.getElementById('mid') || document.getElementById('chip1') || null, dar = !!(MQ && MQ.matches);
     if (dar && top.parentNode !== sc) { sc.insertBefore(top, c1); sc.classList.add('ust'); }
     else if (!dar && top.parentNode === sc) { app.insertBefore(top, sc); sc.classList.remove('ust'); }
+    bakiyeKur();
     if (typeof Kit !== 'undefined' && Kit.fitTop) Kit.fitTop();
+  }
+  // Bakiye Profil'in yanında (kullanıcı, 30 Kasım 2026: "profil sekmesinin yanına yazabilirsin"): Mağaza düğmesindeki sayıların aynası; dokununca Mağaza açılır.
+  let bakGoz = null;
+  function bakiyeKur() {
+    const top = document.querySelector('.top'), pr = document.getElementById('bProfile'), sh = document.getElementById('bShop');
+    if (!top || !pr || !sh) return;
+    let b = document.getElementById('bBakiye');
+    if (!b) {
+      b = document.createElement('button'); b.type = 'button'; b.id = 'bBakiye'; b.className = 'bakiye';
+      b.innerHTML = '<span><i class="akce"></i><b class="ba"></b></span><span><i class="inci"></i><b class="bi"></b></span>';
+      b.addEventListener('click', () => sh.click());
+      pr.insertAdjacentElement('afterend', b);
+    }
+    const yaz = () => {
+      const a = document.getElementById('akceN'), i = document.getElementById('inciN');
+      const ba = b.querySelector('.ba'), bi = b.querySelector('.bi');
+      if (a && ba.textContent !== a.textContent) ba.textContent = a.textContent;
+      if (i && bi.textContent !== i.textContent) bi.textContent = i.textContent;
+      b.setAttribute('aria-label', (sh.getAttribute('aria-label') || '') + ': ' + ba.textContent + ', ' + bi.textContent);
+    };
+    yaz();
+    if (!bakGoz && window.MutationObserver) { bakGoz = new MutationObserver(yaz); bakGoz.observe(sh, { subtree: true, childList: true, characterData: true }); }
   }
   const kir = ustKur;
   if (MQ) { if (MQ.addEventListener) MQ.addEventListener('change', ustKur); else if (MQ.addListener) MQ.addListener(ustKur); }

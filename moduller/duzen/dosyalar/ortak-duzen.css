@@ -90,17 +90,29 @@
 .scores.ust .top #bRules{flex:.5 1 0;min-width:24px}
 .scores.ust .top #bRules span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .scores.ust .top #bRules svg{width:17px;height:17px}
-.scores.ust .top #bShop.purse{order:4;flex:1.1 1 0;min-width:0;margin:0;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:2px 3px;min-height:38px;border-radius:11px}
+.scores.ust .top #bShop.purse{order:4;flex:1.22 1 0;min-width:0;margin:0;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:2px 3px;min-height:38px;border-radius:11px}
 .scores.ust .top #bShop.purse .bag{display:block!important;width:20px;height:20px}
 .scores.ust .top #bShop.purse .pl{display:block!important;font-size:10px;line-height:1.1;letter-spacing:0;font-weight:800}
 .scores.ust .top #bShop.purse>i.akce,.scores.ust .top #bShop.purse>i.inci,.scores.ust .top #bShop.purse #akceN,.scores.ust .top #bShop.purse #inciN{display:none}
 .scores.ust .top .giftb{order:5;flex:0 0 auto;align-self:stretch;min-height:38px;padding:2px 5px}
-.scores.ust .top .giftb svg{width:18px;height:18px}
+.scores.ust .top .giftb svg{width:16px;height:16px}
+.scores.ust .top .lnk.tl{padding:0!important}
+.scores.ust .top .lnk.tl span,.scores.ust .top #bShop.purse .pl{font-size:9px!important;letter-spacing:-.03em!important}
+.scores.ust .top .giftb{padding:2px 3px!important}
+.scores.ust .top{flex:1 1 auto;width:100%}
 .scores.ust .top .lnk.tl span,.scores.ust .top #bShop.purse .pl{font-size:9.5px!important;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
 .scores.ust .top .lnk.tl span{-webkit-line-clamp:2;white-space:normal}
 .scores.ust .top .lnk.tl,.scores.ust .top #bShop.purse{min-height:40px;max-height:46px}
 .scores.ust>.chip,.scores.ust>#chip0,.scores.ust>#chip1{align-self:end!important;margin-bottom:2px}
-.scores.ust .chip,.scores.ust #chip0,.scores.ust #chip1{width:clamp(74px,22vw,104px)!important}
+.scores.ust .chip,.scores.ust #chip0,.scores.ust #chip1{width:clamp(64px,18.5vw,104px)!important}
+/* Bakiye Profil'in yanında: iki satır (altın / inci), dar; yatık düzende gizli (orada Mağaza düğmesi bakiyeyi zaten gösterir). */
+.top .bakiye{display:none}
+.scores.ust .top .bakiye{order:3;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;flex:0 1 auto;min-width:0;min-height:40px;padding:2px 3px;
+  border-radius:9px;border:1px solid #e2c47a;background:linear-gradient(180deg,#fffaf0,#f3e3bd);box-shadow:0 2px 0 #c9a24a;color:#2b1c05;font-weight:800;font-size:9.5px;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;cursor:pointer}
+.scores.ust .top .bakiye span{display:flex;align-items:center;gap:2px;white-space:nowrap}
+.scores.ust .top .bakiye i{width:9px!important;height:9px!important;min-width:0;flex:none;margin:0!important;background-size:contain}
+.scores.ust .top .bakiye b{color:#2b1c05}
+@media (max-width:374px){.scores.ust .top .bakiye{font-size:9px;padding:2px 2px}.scores.ust .top .lnk.tl span,.scores.ust .top #bShop.purse .pl{font-size:9px!important}}
 @media (max-width:374px){.scores.ust .top{column-gap:2px}.scores.ust .top .giftb{padding:2px 3px}}
 
 /* ---------- 1. Oyuncu kartları (Sen / Yapay zeka): yükseklik yarıya ---------- */
@@ -243,3 +255,4 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   .actions{width:min(90%,620px);margin-inline:auto;gap:clamp(6px,1.6vw,14px)}
   .actions .btn.tab{min-height:44px}
 }
+@media (max-width:374px){.scores.ust .top #bShop.purse .pl{font-size:8.5px!important;letter-spacing:-.05em!important}.scores.ust .top #bShop.purse{padding:2px 1px}}
