@@ -70,6 +70,7 @@ Bütün masa oyunlarında oyun ekranının üst satırı tavla oyunlarındaki d�
 - Dik ekranda tek hat (30 Kasım 2026 kararı): üst bantta oyuncu kartı | oyunun adı | oyuncu kartı; altında bütün eni kullanan düğme satırı: Kurallar (yarım boy, yalnız simge) · Profil · bakiye · Yeni oyun · altın Mağaza · Hediye. Bakiye Profil'in yanında küçük bir rozettir (altın üstte, inci altta; dokununca Mağaza açılır).
 - Oyuncu kartında avatar ve **isim** üstte, **seviye** ve puan altta yazar.
 - Profil, Yeni oyun ve Mağaza simgeyle **ve yazıyla** 3B şerit olarak durur. Pencerelerdeki bakiye rozeti her temada koyu yazılıdır.
+- Sahne: tahtanın altında ayrı fon yoktur, tahta arka zeminin üstünde durur; bütün tahtalarda ışık ve toz katmanı (3B hava) vardır; yatık telefonda tahta ekran yüksekliğine sığar.
 - Alt düğmeler ekran eninden biraz dardır (%90), ortadadır; dokunma alanı 44 pikselin altına inmez (29 Kasım kararı).
 - Tavlalarda üst satır değişirse buraya da işlenir; `node test/duzen-test.js` ayrışmayı gösterir.
 - Tintema kendi koduyla çalıştığı için aynı düzeni `www/css/app.css` sonundaki "Masa düzeni" bölümünde taşır; düzen değişince oraya da işlenir.

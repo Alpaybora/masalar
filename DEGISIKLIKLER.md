@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 20 (30 Kasım 2026)
+- duzen (Sahne): yatık telefonda 3B/Görsel tahta ekran yüksekliğine sığar; tahtanın altındaki ikinci fon (sahne plakası, gölge, çerçeve) yok; bütün tahtalarda 3B hava: sıcak ışık nefes alır, havada toz (masa-duzen.js #stage'e .hava katmanını ekler), 3B ve Görsel tahtanın altında yere düşen gölge; Görsel tahtada resmin kare kenarları zemine erir. Önce İzkapan v67-v69'da denendi.
+
 ## 19 (30 Kasım 2026)
 - duzen: dik telefonda oyuncu kartları üst bantta, oyunun adıyla aynı hatta (masa-duzen.js adı kartların arasına taşır); düğmeler (Kurallar yarım, Profil, bakiye, Yeni oyun, Mağaza, Hediye) alttaki satırda bütün eni kullanır, yazılar 11 px.
 

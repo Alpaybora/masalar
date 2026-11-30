@@ -281,3 +281,40 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   .scores.ust .top .bakiye{font-size:10px;padding:2px 4px}
   .scores.ust>.mark{font-size:12px}
 }
+
+/* ---------- Sahne (30 Kasım 2026): yatık telefonda sığan tahta, tek fon, bütün tahtalarda 3B hava. masa-duzen.js #stage'e .hava katmanını ekler. ---------- */
+/* Yatık telefon (kullanıcı, 30 Kasım 2026: "telefonu yatay yapınca tahta ekran dışına çıkıyor"): 3B/Görsel sahne enine göre değil
+   ekranın yüksekliğine göre boyutlanır; oranı korunur, sol sütunda ortalanır. */
+@media (min-aspect-ratio:4/3) and (min-width:540px){
+  .app:has(#stage.b3on){height:100dvh;max-height:100dvh;overflow:hidden}
+  #stage.b3on{width:auto;height:100%;max-width:100%;max-height:100%;justify-self:center;align-self:center;flex:none}
+}
+/* Tahtanın altındaki ikinci fon kalktı (kullanıcı, 30 Kasım 2026: "tahtanın arkasında iki tane fon var; tahtanın altındakini kaldıralım"):
+   sahnenin kendi plakası, gölgesi ve çerçevesi yok; tahta doğrudan arka zeminin (ya da sayfanın) üstünde durur. */
+#stage,body.masa #stage,body[data-zem] #stage,body.masa[data-zem] #stage,body[data-zem]:not(.masa) #stage{background:transparent!important;box-shadow:none!important;border:0!important}
+/* Bütün tahtalarda 3B hava (kullanıcı, 30 Kasım 2026: önce Görsel tahtalar, sonra "tüm tahtalara ve oyunlara uygula"): sıcak ışık, toz, yere düşen gölge; Görsel tahtada ayrıca resmin kare kenarlar arka zemine erir; tahtanın
+   altında masa derinliği, resimdeki sıcak ışık hafifçe titreşir, havada ışığa yakalanan toz süzülür. Tıklama ve tahta geometrisi değişmez. */
+#stage.b25 #b3 canvas{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);
+  -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 0,#000 5%,#000 95%,transparent 100%),linear-gradient(180deg,transparent 0,#000 7%,#000 93%,transparent 100%);mask-composite:intersect}
+#stage>.hava{position:absolute;inset:0;pointer-events:none;z-index:3;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%)}
+#stage>.hava::before,#stage>.hava::after{content:'';display:block;position:absolute;pointer-events:none}
+/* Sıcak ışık: resimdeki ışığın geldiği sol üstten, yavaş nefes alan bir parıltı */
+#stage>.hava::after{inset:0;background:radial-gradient(ellipse 55% 45% at 22% 14%,rgba(255,196,120,.30),rgba(255,170,90,.10) 45%,transparent 70%),
+  radial-gradient(ellipse 80% 40% at 50% 100%,rgba(0,0,0,.35),transparent 70%);mix-blend-mode:screen;animation:b25isik 5.5s ease-in-out infinite}
+/* Toz: ışık huzmesinde süzülen ince parçacıklar */
+#stage>.hava::before{inset:4% 8%;opacity:.75;
+  background-image:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,226,170,.95),transparent),radial-gradient(1.2px 1.2px at 28% 64%,rgba(255,236,190,.8),transparent),
+    radial-gradient(1.8px 1.8px at 44% 34%,rgba(255,220,160,.85),transparent),radial-gradient(1.1px 1.1px at 63% 18%,rgba(255,240,200,.8),transparent),
+    radial-gradient(1.5px 1.5px at 78% 52%,rgba(255,226,170,.7),transparent),radial-gradient(1.2px 1.2px at 88% 28%,rgba(255,236,190,.75),transparent),
+    radial-gradient(1.4px 1.4px at 20% 82%,rgba(255,226,170,.6),transparent),radial-gradient(1.1px 1.1px at 55% 76%,rgba(255,240,200,.6),transparent);
+  background-size:100% 100%;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 30% 25%,#000,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 30% 25%,#000,transparent 75%);
+  animation:b25toz 14s linear infinite}
+@keyframes b25isik{0%,100%{opacity:.85}45%{opacity:1}60%{opacity:.78}}
+@keyframes b25toz{0%{transform:translate(0,0)}50%{transform:translate(2%,-3%)}100%{transform:translate(0,0)}}
+body.calm #stage>.hava::before,body.calm #stage>.hava::after{animation:none}
+@media (prefers-reduced-motion:reduce){#stage>.hava::before,#stage>.hava::after{animation:none}}
+/* Tahtanın altında yere düşen yumuşak gölge: resim zemine oturur */
+#stage{isolation:isolate}
+#stage.b25::before,#stage.b3on::before{content:'';position:absolute;left:12%;right:12%;bottom:4%;height:12%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);filter:blur(6px);z-index:0;pointer-events:none}
+#stage>#b3,#stage>svg{position:relative;z-index:1}
+#stage>#b3{position:absolute}

@@ -26,6 +26,11 @@
     if (typeof Kit !== 'undefined' && Kit.fitTop) Kit.fitTop();
   }
   // Bakiye Profil'in yanında (kullanıcı, 30 Kasım 2026: "profil sekmesinin yanına yazabilirsin"): Mağaza düğmesindeki sayıların aynası; dokununca Mağaza açılır.
+  // Bütün tahtalarda 3B hava katmanı (ışık, toz): sahne yeniden çizilse de yerinde kalır; dokunmaya engel olmaz.
+  function havaKur() {
+    const st = document.getElementById('stage'); if (!st || st.querySelector(':scope > .hava')) return;
+    const h = document.createElement('i'); h.className = 'hava'; h.setAttribute('aria-hidden', 'true'); st.appendChild(h);
+  }
   let bakGoz = null;
   function bakiyeKur() {
     const top = document.querySelector('.top'), pr = document.getElementById('bProfile'), sh = document.getElementById('bShop');
@@ -54,7 +59,7 @@
   window.MasaDuzen = {
     ustKur,
     seviye(G) {
-      kir(); if (!G || !G.players) return;
+      kir(); havaKur(); if (!G || !G.players) return;
       const sv = n => cevir('Seviye <b>{0}</b> · ', n).replace(/\s*·\s*$/, ''), eco = typeof Kit !== 'undefined' && Kit.eco && Kit.eco.p;   // Kit const ile tanımlıdır: window.Kit yoktur
       [0, 1].forEach(k => {
         const c = document.getElementById('chip' + k), sc = c && c.querySelector('.sc'); if (!sc) return;
