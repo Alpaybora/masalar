@@ -1,7 +1,10 @@
 # Değişiklikler
 
+## 22 (30 Kasım 2026)
+- oyunlar.json: Komikan'ın deposu github.com/Alpaybora/komikanadugo (klasör `komikanadugo`).
+
 ## 21 (30 Kasım 2026)
-- Yeni masa oyunu: **Komikan** (puma ve köpekler; Mapuche av oyunu, Adugo tahtasıyla). `oyunlar.json` içine yazıldı; beş modül de kurulu (ag, cekirdek, duzen, seramik, takim). Deposu henüz açılmadı.
+- Yeni masa oyunu: **Komikan** (puma ve köpekler; Mapuche av oyunu, Adugo tahtasıyla). `oyunlar.json` içine yazıldı; beş modül de kurulu (ag, cekirdek, duzen, seramik, takim). Deposu: github.com/Alpaybora/komikanadugo.
 - ag: Komikan Oyun Ağı kataloğunda, Bizingo gibi `gizli` (kendi kopyası çalışır, öteki oyunların listesinde ve yerel sorgularında görünmez). Kardeş oyun bilgisi `d_komikan`, `b_komikan` (TR ve EN). Tavlalar deposundaki katalog kopyasına da işlenmeli.
 - cekirdek: Figtree yazı tipleri (8 dosya, `fonts/`) modüle girdi; önce oyunlarda elle duruyordu, yeni oyunda eksik kalıp 404 veriyordu. İzkapan'daki kopyalar bayt bayt aynı.
 - test/kur-test.js: kopya depoya `fonts/` da alınır.
