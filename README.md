@@ -4,6 +4,8 @@ Bu depo, tüm Alpaybora masa oyunlarında kullanılan **ortak çekirdek** dosyal
 
 **Kural (29 Kasım 2026):** masa oyunlarında yapılan her düzenleme ve geliştirme önce bu depoya girer, oyunlara `kur.js` ile kurulur, sonra bütün masa oyunlarına uygulanır. Adımlar: `KURALLAR.md`.
 
+- **Android/iOS uygunluğu:** ölçüt `yerli.json`, denetim `node tools/yerli-denetle.js` (bkz. `KURALLAR.md`).
+
 ## Nedir?
 
 Tintema'nın (Triominos'tan esinlenen masaüstü platform oyunu) oyun kuralları **dışındaki** her şey: mağaza, ekonomi, günlük sistemler, avatarlar, güvenlik, IAP, reklamlar ve daha fazlası. Yeni bir oyuna başlarken bu repo temel alınır.

@@ -1,5 +1,16 @@
 # Değişiklikler
 
+## 16 · 30 Kasım 2026
+
+Kullanıcı kararı: "Tüm oyunlar Android ve iOS'un son sürümlerine uyumlu ve uygun hale getirilecek; tüm oyunlara uygula."
+
+- **`yerli.json`** (yeni, kök): Android ve iOS ölçütü tek dosyada — hedef/derleme API 36, en az API 24, Java 21, Gradle 8.14.3, AGP 8.13.0, iOS koşucusu `xcode-27`, en az iOS 26 SDK, en düşük iOS 15.0, Capacitor 8.6.3, Node 22. Gerekçeleri ve kaynakları dosyanın içinde. Tavlalar deposunda aynısı durur.
+- **`tools/yerli-denetle.js`** (yeni): bir oyun klasörünü ölçüte göre denetler (package.json, kilit dosyası, iş akışları, depoda duran `android/` ve `ios/`). `npm test` içinde.
+- `KURALLAR.md`: "Yerli uygunluk" bölümü.
+- Bulunan ve düzeltilenler: üç masa oyununun iOS iş akışı `macos-15` koşucusundaydı (en yeni Xcode 16.4 = iOS 18 SDK), App Store 28 Nisan 2026'dan beri bunu geri çeviriyor → `xcode-27`; iş akışlarına SDK denetimi eklendi; Android 36 SDK kurulum adımı altı oyuna yayıldı; Bizingo'da `npm ci` için kilit dosyası yoktu (derleme ilk adımda düşerdi); Tintema'nın `IPHONEOS_DEPLOYMENT_TARGET` değeri 27.0'dı (oyun yalnız iOS 27 telefonlara kurulurdu) → 15.0.
+
+Uygulandığı yerler: Bizingo, İzkapan, Tintema, Gulbaha, Hapis, Ters Tavla.
+
 ## 15 (30 Kasım 2026)
 - duzen: dik telefonda tek hat: oyuncu kartları, Kurallar (yarım boy, yalnız simge), Profil, Yeni oyun, Mağaza (simge + yazı), Hediye aynı hatta; oyun adı üstte ince satır. Bakiye üst satırdan kalktı (Yeni oyun penceresinde ve mağazada).
 - duzen: Yeni oyun penceresindeki bakiye rozeti her temada koyu yazılı (açık zemin üstünde açık yazı okunmuyordu).

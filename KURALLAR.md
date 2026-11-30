@@ -53,6 +53,16 @@ Bir oyunun kendi kopyası ortak sürümden ayrılmışsa ve hemen birleştirilem
 
 Bütün Alpaybora oyunlarının listesi tek yerdedir: `js/alpaybora-network.js` (OYUNLAR) ve `moduller/ag/dosyalar/ag_yerel.py` (OYUNLAR, GIZLI). İkisi aynı olmalıdır; `test/kur-test.js` bunu denetler. Tavla oyunları (Gulbaha, Hapis, Ters Tavla) aynı dosyayı kendi depolarında taşır: katalog değişince onlara da işlenmelidir.
 
+## Yerli uygunluk: Android ve iOS (kullanıcı kararı, 30 Kasım 2026)
+
+"Tüm oyunlar Android ve iOS'un son sürümlerine uyumlu ve uygun hale getirilecek." Ölçüt tek dosyadadır: **`yerli.json`** (bu depoda ve tavlalar deposunda aynı). Denetim: `node tools/yerli-denetle.js` (oyunlar yan yana indirilmişse hepsini denetler) ya da `node tools/yerli-denetle.js ../<oyun>`.
+
+- **Android:** hedef ve derleme API **36** (Android 16), en az API 24, Java 21, Gradle 8.14.3, AGP 8.13.0. Google Play 31 Ağustos 2026'dan beri yeni uygulama ve güncellemelerde API 36 ister. İş akışı SDK platformunu kendisi kurar (`platforms;android-36`, `build-tools;36.0.0`); koşucu imajında bulunmayabilir.
+- **iOS:** koşucu **`xcode-27`**, en az **iOS 26 SDK**. Apple 28 Nisan 2026'dan beri App Store Connect'e yüklenen paketlerde Xcode 26 / iOS 26 SDK ya da üstünü şart koşar. `macos-15` imajındaki en yeni Xcode 16.4'tür (iOS 18 SDK) ve yüklemeler geri çevrilir. İş akışı derlemeden önce SDK'nın ana sürümünü okur ve 26'nın altındaysa anlaşılır bir hatayla düşer.
+- **Uygulamanın çalıştığı en düşük iOS 15.0'dır ve öyle kalır.** `IPHONEOS_DEPLOYMENT_TARGET` ile SDK karıştırılmamalı: 27.0 yapılırsa oyun yalnız iOS 27 telefonlara kurulur (Tintema'da 30 Kasım 2026'da böyle bulundu, geri alındı).
+- **Capacitor:** en yeni kararlı sürüm (şu an 8.6.3). `npm ci` kullanan iş akışının deposunda `package-lock.json` bulunmalı, yoksa derleme ilk adımda düşer.
+- Yeni bir mağaza koşulu çıkınca önce `yerli.json` güncellenir (iki depoda birden), sonra bütün oyunlara uygulanır ve denetim koşulur.
+
 ## Düzen (kullanıcı kararı, 30 Kasım 2026: "üst menü barlarını tavla oyunlarındaki düzene al")
 
 Bütün masa oyunlarında oyun ekranının üst satırı tavla oyunlarındaki düzendedir; yeni masa oyunu da böyle açılır. Kaynak: `moduller/duzen/dosyalar/ortak-duzen.css` (tavlalar `kit/gorunum.css` bölüm 0-3 ile aynı kurallar) ve `masa-duzen.js`.

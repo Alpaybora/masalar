@@ -1,0 +1,28 @@
+{
+ "_": "Alpaybora oyunlarının yerli (Android/iOS) yapılandırma ölçütü. Kullanıcı kararı, 30 Kasım 2026: 'tüm oyunlar Android ve iOS'un son sürümlerine uyumlu ve uygun hale getirilecek; tüm oyunlara uygula.' Bu dosya tek kaynaktır; masalar ve tavlalar depolarında aynıdır. Denetim: node tools/yerli-denetle.js [oyun klasörü ...]",
+ "guncelleme": "2026-11-30",
+ "android": {
+  "hedefApi": 36,
+  "derlemeApi": 36,
+  "enAzApi": 24,
+  "neden": "Google Play: 31 Ağustos 2026'dan beri yeni uygulamalar ve güncellemeler Android 16 (API 36) ya da üstünü hedeflemek zorunda; yayında kalmak için en az API 35. Kaynak: developer.android.com/google/play/requirements/target-sdk",
+  "java": 21,
+  "gradle": "8.14.3",
+  "agp": "8.13.0",
+  "kosucu": "ubuntu-latest",
+  "sdkPaketleri": ["platform-tools", "platforms;android-36", "build-tools;36.0.0"],
+  "sdkNotu": "Koşucu imajında bulunmayabilir; iş akışı sdkmanager ile kurar (Ters Tavla'nın 22 Kasım 2026'daki derlemesi bu yüzden düşmüştü)."
+ },
+ "ios": {
+  "kosucu": "xcode-27",
+  "enAzSdk": 26,
+  "enAzSurum": "15.0",
+  "enCokSurum": "18.0",
+  "surumNotu": "IPHONEOS_DEPLOYMENT_TARGET uygulamanın ÇALIŞTIĞI en düşük iOS'tur; SDK ile karıştırılmamalı. Capacitor 8 varsayılanı 15.0'dır ve öyle kalır: 27.0 yapılırsa oyun yalnız iOS 27 telefonlara kurulur (Tintema'da 30 Kasım 2026'da böyle bulundu ve geri alındı). Yeni SDK ile derlemek bu sayıyı yükseltmeyi gerektirmez.",
+  "neden": "Apple: 28 Nisan 2026'dan beri App Store Connect'e yüklenen uygulamalar Xcode 26 / iOS 26 SDK ya da üstüyle derlenmiş olmalı. macos-15 imajındaki en yeni Xcode 16.4'tür (iOS 18 SDK) ve yüklemeler geri çevrilir; xcode-27 etiketi 16 Ekim 2026'dan beri genel kullanımdadır. Kaynak: developer.apple.com/news/upcoming-requirements",
+  "sdkDenetimi": "İş akışı derlemeden önce iphoneos SDK'sının ana sürümünü okur ve enAzSdk'dan küçükse anlaşılır bir hatayla düşer; koşucu etiketi yanlışsa eski SDK ile sessizce derlenmesin."
+ },
+ "capacitor": "8.6.3",
+ "capacitorNotu": "En yeni kararlı sürüm. 9.x şu an aday (rc); kararlı çıkınca bu dosyada yükseltilir ve bütün oyunlara uygulanır.",
+ "node": 22
+}
