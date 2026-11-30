@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 19 (30 Kasım 2026)
+- duzen: dik telefonda oyuncu kartları üst bantta, oyunun adıyla aynı hatta (masa-duzen.js adı kartların arasına taşır); düğmeler (Kurallar yarım, Profil, bakiye, Yeni oyun, Mağaza, Hediye) alttaki satırda bütün eni kullanır, yazılar 11 px.
+
 ## 18 · 30 Kasım 2026
 
 - **yerli.json**: iOS derlemesi en yeni SDK ile yapılır (kullanıcı: "ios son sürüm 27 sdk"). `ios.enAzSdk` 26 → **27**; `xcode-27` koşucusu bunu verir. Apple'ın alt sınırı hâlâ 26, Nisan 2027'de 27'ye çıkması bekleniyor.

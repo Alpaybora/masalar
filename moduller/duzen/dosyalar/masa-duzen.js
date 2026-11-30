@@ -15,6 +15,13 @@
     const c1 = document.getElementById('mid') || document.getElementById('chip1') || null, dar = !!(MQ && MQ.matches);
     if (dar && top.parentNode !== sc) { sc.insertBefore(top, c1); sc.classList.add('ust'); }
     else if (!dar && top.parentNode === sc) { app.insertBefore(top, sc); sc.classList.remove('ust'); }
+    // Oyuncu kartları üst bantta, oyunun adıyla aynı hatta (kullanıcı, 30 Kasım 2026: "Alpaybora ve yapay zekayı üst banda al;
+    // alttakileri enine genişlet"): dik ekranda ad .scores'un içine, kartların arasına taşınır; düğmeler alttaki satırda bütün eni kullanır.
+    const mk = document.querySelector('.top .mark, .scores > .mark');
+    if (mk) {
+      if (dar && mk.parentNode !== sc) { sc.insertBefore(mk, top); }
+      else if (!dar && mk.parentNode === sc) { top.insertBefore(mk, top.firstChild); }
+    }
     bakiyeKur();
     if (typeof Kit !== 'undefined' && Kit.fitTop) Kit.fitTop();
   }
