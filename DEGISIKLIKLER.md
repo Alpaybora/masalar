@@ -1,5 +1,18 @@
 # Değişiklikler
 
+## 14 · 30 Kasım 2026
+
+Kullanıcı kararı: "Üst menü barlarını tavla oyunlarındaki düzene al."
+
+- **duzen** (`ortak-duzen.css`, `masa-duzen.js`): masa oyunlarının üst satırı artık tavlalardaki kuralların kendisidir (tavlalar `kit/gorunum.css` bölüm 0-3, `kit/gorunum.js`). Dik ekranda: [oyuncu kartı: avatar, isim, seviye, puan] [oyunun adı + altın Mağaza] [oyuncu kartı]; altında Kurallar, Profil, Yeni oyun yazılı 3B şerit ve Hediye. `masa-duzen.js` üst şeridi puan kutularının arasına taşır (`.scores.ust`); yatık düzende eski yerine döner.
+- Sürüm 9 ve 11'deki dar kutulu, büyük yazılı menü düzeni (bölüm 8) kaldırıldı. Ondan kalan tek kural alt düğmelerin eni (ekranın %90'ı, ortada, dokunma alanı 44 px).
+- Masa oyunlarına uyarlama: avatar isimden ayrı çiziliyorsa (Bizingo'da `.bavx`, İzkapan'da kutunun `::before`'u) kart üç sütunlu olur (`.avx`).
+- Tavlalardan alınmayanlar: alt araç tuşlarının dar boyu (bölüm 4), tahtadaki oyuncu adları (bölüm 6).
+- Yeni sınama: `node test/duzen-test.js` (tavlalar deposu yanındaysa alınan bölümler aynen duruyor mu).
+- Tintema aynı düzeni kendi `www/css/app.css` dosyasındaki "Masa düzeni" bölümünde taşır; o da aynı gün güncellendi.
+
+Kurulduğu yerler: Bizingo, İzkapan.
+
 ## 13 · 29 Kasım 2026
 
 Kullanıcı kararı: "Bu taşlar ve tahtanın yüzey düzenlemesi çok iyi; bunlardan 6 tane takım yapalım; aynısını diğer oyunlar da alabilsin diye ortak repoya yolla."

@@ -1,102 +1,99 @@
 /* MASALAR · ortak düzen (modül: duzen). Bu dosya ortak depodan gelir (github.com/Alpaybora/masalar); oyunun içinde düzenlenmez.
-   Oyunun kendi game.css dosyasından SONRA yüklenir. Puan kutusunda avatar ayrı öğeyse sınıfı .bavx olmalıdır. */
-/* ---------- Gulbaha v92-v94'ten alınan düzen (29 Kasım 2026) ----------
-   Dikey telefonda tek üst satır: "Sen" ve rakip kutuları daralır; üst menü ve oyunun adı ikisinin arasına yerleşir. Üstte iki satır yerine tek satır kalır.
-   Seviye, isim ve avatarın altında yazar (orta yazı gerekmez). Alt araç çubuğu biraz incelir, dokunma alanı 40 px'in altına inmez.
-   Bizingo'ya uyarlama: avatar ayrı bir öğedir (.bavx), isimle aynı satırda durur. */
-.chip .lv{display:block;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+   Kullanıcı kararı (30 Kasım 2026): "üst menü barlarını tavla oyunlarındaki düzene al." Üst satır artık tavlalardaki kuralların kendisidir
+   (tavlalar deposu, kit/gorunum.css bölüm 0-3; masa-duzen.js üst şeridi puan kutularının arasına taşır: .scores.ust).
+   Dik ekranda: [oyuncu kartı: avatar, isim, seviye, puan] [oyunun adı + altın Mağaza] [oyuncu kartı]; altında Kurallar, Profil, Yeni oyun yazılı 3B şerit ve Hediye.
+   Tavlalardan alınmayanlar: alt araç tuşlarının dar boyu (bölüm 4) ve tahtadaki oyuncu adları (bölüm 6); masa oyunlarında alt düğmeler geniş kalır.
+   Tavlalarda bu bölümler değişirse buraya da işlenir (sınama: node test/duzen-test.js). */
+:root{--g3-gold1:#ffe9a6;--g3-gold2:#e0b445;--g3-gold3:#a8761a;--g3-gold4:#6e4a0c;--g3-ink:#2a1a04}
 .chip .lv b{color:var(--ink);font-weight:700}
 .chip .lv:empty{display:none!important}
-@media not ((orientation:portrait) and (max-width:699px)){ .chip .lv{display:none} }
-@media (orientation:portrait) and (max-width:699px){
-  .app{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;column-gap:6px;row-gap:5px}
-  .scores{display:contents}
-  #chip0{grid-column:1;grid-row:1} .top{grid-column:2;grid-row:1} #chip1{grid-column:3;grid-row:1}
-  .mid{display:none}
-  .stage{grid-column:1/-1;grid-row:2}.extra{grid-column:1/-1;grid-row:3}.timer{grid-column:1/-1;grid-row:4}.srow{grid-column:1/-1;grid-row:5}.actions{grid-column:1/-1;grid-row:6}.adband{grid-column:1/-1;grid-row:7}
-  .extra:empty,.timer:not(.on){display:none}
-  .timer.on{display:block}
-  .chip{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-rows:auto 1fr;align-items:end;column-gap:4px;row-gap:1px;padding:5px 7px 4px}
-  .chip .bavx{grid-column:1;grid-row:1;align-self:center;margin-inline-end:1px}
-  .chip .bavx .bav,.chip .bavx img,.chip .bavx svg{width:24px;height:24px}
-  .chip .nm{grid-column:2/-1;grid-row:1;align-self:center;font-size:13px;line-height:1.12;display:block;white-space:normal;overflow-wrap:normal;word-break:keep-all;overflow:hidden;text-overflow:ellipsis;max-height:2.3em}
-  .chip .nm::before{position:absolute;inset-inline-start:25px;top:23px;width:9px;height:9px;box-shadow:0 0 0 1.5px var(--panel)}   /* taş rengi noktası avatarın köşesine biner: dar kutuda isme yer kalır */
-  .chip .lv{display:block;grid-column:1/3;grid-row:2;align-self:end;padding-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;letter-spacing:-.02em;min-width:0}
-  .chip .sc{grid-column:3;grid-row:2;font-size:18px;text-align:end;align-self:end}
-  .top{flex-wrap:wrap;justify-content:center;align-content:center;align-self:center;column-gap:2px;row-gap:3px;max-width:178px;padding:0}
-  .top .sp{display:none}
-  .top .mark,.top.t-mark .mark{display:flex;flex:0 0 100%;justify-content:center;gap:5px;font-size:14px;letter-spacing:.1em}
-  .top .mark span,.top.tight .mark span{display:inline}
-  .top .mark svg{width:14px;height:13px}
-  .top .lnk.tl,.top.t-ico .lnk.tl{flex-direction:row;text-decoration:none;padding:4px;min-width:34px;min-height:34px;justify-content:center}
-  .top .lnk.tl svg,.top.t-ico .lnk.tl svg{display:block;width:21px;height:21px}
-  .top .lnk.tl span,.top.t-ico .lnk.tl span{display:none}
-  .top .giftb,.top.t-gift .giftb{padding:4px 8px;min-height:32px}
-  .top .giftb span{display:none}
-  .top .purse{min-height:30px;padding:3px 9px 3px 7px;font-size:12.5px}
-  .actions{gap:6px}
-  .actions .btn.tab{min-height:42px;padding:3px 2px 2px;gap:1px;font-size:11px}
-  .actions .btn.tab svg{width:19px;height:19px}
-}
-@media (orientation:portrait) and (max-width:699px) and (max-height:700px){
-  .actions .btn.tab{min-height:40px}
-  .chip .nm{font-size:12.5px}
-}
-@media (orientation:portrait) and (max-width:370px){
-  .top{max-width:150px}
-  .top .lnk.tl,.top.t-ico .lnk.tl{min-width:30px;padding:3px}
-  .top .purse .pl{display:none}
-  .chip{padding:4px 6px 3px}
-  .chip{column-gap:3px}
-  .chip .bavx .bav,.chip .bavx img,.chip .bavx svg{width:20px;height:20px}
-  .chip .nm{font-size:11.5px;letter-spacing:-.01em}
-  .chip .nm::before{inset-inline-start:19px;top:18px;width:8px;height:8px}
-}
-/* Üst menü düğmeleri artık kendi zeminiyle çizilir (kit.css, Gulbaha v94): görselli zeminde yazıları açık renge çeviren kural bu düğmelere uygulanmaz. */
-/* Mağaza daha okunur (Gulbaha v92): sekme düğmeleri biraz büyük ve koyu yazılı; yan tutulan telefonda sekmeler yana kayan tek satıra iner, ürünlere yer kalır. */
-.ctabs button{font-size:13.5px;min-height:42px;color:var(--ink)}
-.ctabs button.on{color:var(--on-accent,#fff)}
-.shop .it .tx b{line-height:1.25}
-.shop .it .tx small{line-height:1.35}
-@media (orientation:landscape) and (max-height:500px){
-  .ov{padding:6px 0 0}
-  .sheet{max-width:min(860px,96vw);padding:10px 16px calc(8px + env(safe-area-inset-bottom));gap:8px}
-  .sheet h2{font-size:18px}
-  .dtabs{margin:0 0 4px}.dtabs button{min-height:34px}
-  .ctabs{top:-10px;display:flex;flex-shrink:0;overflow-x:auto;overflow-y:hidden;gap:6px;margin:0 -2px 6px;padding:6px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  .ctabs::-webkit-scrollbar{display:none}
-  .ctabs button{flex:0 0 auto;min-height:38px;padding:6px 14px;white-space:nowrap}
-  .ctabs button br{display:none}
-  .foot{padding:6px 0 calc(8px + env(safe-area-inset-bottom));bottom:calc(-8px - env(safe-area-inset-bottom));margin-bottom:calc(-8px - env(safe-area-inset-bottom))}
-  .foot .btn{min-height:40px}
-}
 
-/* ================= Görünüm (Gulbaha v96-v99 gorunum.css'ten, masalar 3 · 29 Kasım 2026) =================
-   Kullanıcı isteği (28 Kasım 2026): Kurallar, Profil, Yeni oyun ve Hediye 3B şerit; düğmeler yazılarıyla ve büyük; Mağaza en belirgin düğme;
-   Çarşı / Koleksiyonum sekmeleri 3B şerit; menüler ve ürün tanıtımları daha okunur. Tavlalardaki kuralların aynısı; yalnız tahtaya özel
-   bölümler (oyuncu kartı yüksekliği, tahtadaki adlar) alınmadı. Dikey telefonda üst satırın ikinci sırası: masa-duzen.js .top içine bir satır kırıcı (.kir) koyar. */
-:root{--g3-gold1:#ffe9a6;--g3-gold2:#e0b445;--g3-gold3:#a8761a;--g3-gold4:#6e4a0c;--g3-ink:#2a1a04}
+/* ---------- 0. Dik telefonda tek üst satır (Hapis v4-v8'den, 29 Kasım 2026; kit/gorunum.js .top'u puan kutularının arasına taşır) ---------- */
+/* (kullanıcı, 28 Kasım 2026: "barları daralt, menüyü ve oyun ismini ortadaki boşluğa yerleştir;
+   isim ve avatarın olduğu yerde seviye yazsın; alttaki düğmeleri enlerinde biraz daralt, dokunmayı engellemeyecek kadar") ---------- */
+.chip .lv{display:block;font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.chip .lv[hidden]{display:none}
 .top .kir{display:none}
-@media (orientation:portrait) and (max-width:699px){
-  .app{grid-template-columns:clamp(84px,25vw,108px) minmax(0,1fr) clamp(84px,25vw,108px)}   /* kutular sabit en; menü ortadaki boşluğu doldurur */
-  .top{justify-content:space-between;max-width:none;min-width:0;column-gap:2px;row-gap:3px;align-self:stretch}
-  .top .mark,.top.t-mark .mark{order:0;flex:0 1 auto;min-width:0;font-size:12px;letter-spacing:.03em}
-  .top .mark svg{display:none}
-  .top .purse{order:1;margin-inline-start:auto;font-size:11.5px;padding:3px 7px;min-height:28px;gap:3px}
-  .top .purse .bag{display:none}
-  .top .kir{display:block;order:2;flex-basis:100%;height:0}
-  .top .lnk.tl,.top .giftb{order:3}
-  .top .lnk.tl,.top.t-ico .lnk.tl{flex:1 1 0;min-width:0;flex-direction:column;gap:1px;padding:2px 0;min-height:40px;align-items:center;align-self:stretch}
-  .top .lnk.tl svg,.top.t-ico .lnk.tl svg{width:21px;height:21px}
-  .top .lnk.tl span,.top.t-ico .lnk.tl span{display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;max-width:100%;white-space:normal;text-align:center;font-size:9.5px;font-weight:600;line-height:1.1;letter-spacing:-.02em}
-  .top .giftb,.top.t-gift .giftb{flex:0 0 auto;align-self:center;padding:2px 6px}
+.scores.ust{grid-template-columns:auto minmax(0,1fr) auto;gap:5px;align-items:stretch}
+.scores.ust .mid{display:none}
+.scores.ust .chip{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm nm" "lv sc";align-items:end;column-gap:6px;row-gap:1px;
+  width:clamp(84px,25vw,108px);max-width:none;padding:4px 7px 4px;justify-self:stretch}
+.scores.ust .chip .nm{grid-area:nm;font-size:12px;gap:4px;min-width:0}
+.scores.ust .chip .lv{grid-area:lv;align-self:center}
+.scores.ust .chip .sc{grid-area:sc;font-size:16px;line-height:1}
+.scores.ust .chip .sc small{font-size:10px}
+.scores.ust .chip .av{width:18px;height:18px}
+.scores.ust .top{flex-wrap:wrap;justify-content:center;align-content:center;align-items:center;gap:2px 3px;min-width:0}
+.scores.ust .top .sp{display:none}
+.scores.ust .top .mark{order:0;flex:0 1 auto;min-width:0;margin:0;font-size:13px;letter-spacing:.06em}
+.scores.ust .top .mark span{display:inline!important}
+.scores.ust .top .mark svg{width:15px;height:15px}
+.scores.ust .top .purse{order:1;font-size:12px;padding:3px 7px 3px 5px;gap:3px;min-height:28px}
+.scores.ust .top .purse .pl{display:none}
+.scores.ust .top .purse .bag{width:16px;height:16px}
+.scores.ust .top .kir{display:block;order:2;flex-basis:100%;height:0}
+.scores.ust .top .lnk.tl,.scores.ust .top .giftb{order:3}
+.scores.ust .top .lnk.tl{flex-direction:column;text-decoration:none;padding:0;min-width:36px;min-height:34px;justify-content:center;align-items:center}
+.scores.ust .top .lnk.tl svg{display:block;width:21px;height:21px}
+.scores.ust .top .lnk.tl span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}   /* yazı ekran okuyucuda kalır */
+.scores.ust .top .giftb{min-height:32px;padding:3px 7px}
+.scores.ust .top .giftb span{display:none}
+.scores.ust .top .mark{display:flex!important}
+/* düzeltme: üst satır iki sıra kalsın (ad + kese / düğmeler); adlar tek satır */
+.scores.ust .top .mark svg{display:none}
+.scores.ust .top .mark{font-size:12.5px;letter-spacing:.04em}
+.scores.ust .top .purse{font-size:11.5px;padding:2px 6px 2px 4px;gap:2px}
+.scores.ust .chip{width:clamp(84px,24vw,104px)}
+.scores.ust .chip .nm{white-space:nowrap!important;overflow:hidden;font-size:11.5px}
+.scores.ust .top .lnk.tl{min-height:32px}
+.scores.ust .top .giftb{min-height:30px;padding:2px 7px}
+.scores.ust .top .purse{min-height:24px}
+.scores.ust .top{row-gap:1px}
+@media (max-width:359px){
+  .scores.ust .chip{width:76px;padding:3px 5px}
+  .scores.ust .chip .sc{font-size:14px}
+  .scores.ust .top .lnk.tl{min-width:31px}
+  .scores.ust .top .giftb{padding:2px 5px}
+  .scores.ust .top .mark{font-size:11.5px}
 }
-@media (orientation:portrait) and (max-width:370px){
-  .app{grid-template-columns:78px minmax(0,1fr) 78px}
-  .top{max-width:none}
-  .top .purse .pl{display:none!important}
-  .top .lnk.tl span,.top.t-ico .lnk.tl span{font-size:9px}
+/* Üst satır: düğmeler yazılarıyla, büyük ve ortadaki boşluğa yayılmış (kullanıcı, 28 Kasım 2026: "profil, mağaza ve kurallar yazı ile de yazsın; çok küçük kalmışlar; ortadaki boşluğa dağılsınlar") */
+.scores.ust .top{justify-content:space-between;row-gap:3px}
+.scores.ust .top .mark{flex:0 0 auto}
+.scores.ust .top .purse{margin-inline-start:auto;font-size:12px;padding:3px 8px 3px 6px;gap:3px;min-height:28px}
+.scores.ust .top .purse .pl{display:inline!important;font-size:11.5px}
+.scores.ust .top .lnk.tl,.scores.ust .top .giftb{flex:1 1 0;min-width:0}
+.scores.ust .top .lnk.tl{gap:1px;min-height:38px}
+.scores.ust .top .lnk.tl svg{width:22px;height:22px}
+.scores.ust .top .lnk.tl span{position:static;width:auto;height:auto;clip:auto;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:block!important;font-size:10.5px;font-weight:600;line-height:1.1}
+.scores.ust .top .giftb{flex:0 0 auto;align-self:center}
+@media (max-width:374px){
+  .scores.ust .top .purse .pl{display:none!important}
+  .scores.ust .top .lnk.tl span{font-size:9.5px}
 }
+.scores.ust .top .purse .bag{display:none}
+.scores.ust .top .purse{font-size:11.5px;padding:3px 7px}
+.scores.ust .top .mark{font-size:12px;letter-spacing:.03em}
+.scores.ust .top .lnk.tl span{white-space:normal;text-align:center;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.scores.ust .top{column-gap:1px}
+.scores.ust .top .lnk.tl span{font-size:10px;letter-spacing:-.01em}
+.scores.ust .top .giftb{padding:2px 5px}
+
+/* ---------- 1. Oyuncu kartları (Sen / Yapay zeka): yükseklik yarıya ---------- */
+#chip0,#chip1{align-self:start;height:auto;display:grid;padding-left:5px!important;padding-right:6px!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm nm" "lv sc";align-items:center;column-gap:6px;row-gap:0;
+  padding:2px 8px 2px 6px;min-height:0;border-bottom-width:2px;border-radius:9px;line-height:1.05}
+#chip0 .nm,#chip1 .nm{grid-area:nm;font-size:12px;line-height:1.1;gap:3px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#chip0 .nm .av,#chip1 .nm .av{width:16px;height:16px;flex:none}
+#chip0 .nm::before,#chip1 .nm::before{width:7px;height:7px}
+#chip0 .sc,#chip1 .sc{grid-area:sc;font-size:14px;line-height:1;align-self:end;justify-self:end;text-align:end}
+#chip0 .sc small,#chip1 .sc small{font-size:10px}
+#chip0 .lv,#chip1 .lv{grid-area:lv;font-size:9.5px;line-height:1.05;padding:0;align-self:end}
+#chip0 .lv:empty,#chip1 .lv:empty,#chip0 .lv[hidden],#chip1 .lv[hidden]{display:none}
+/* Masa oyunlarına uyarlama: avatar isimden ayrı çizilir (Bizingo'da .bavx öğesi, İzkapan'da kutunun ::before'u); masa-duzen.js o kutuya .avx sınıfı verir, avatar ismin soluna oturur. */
+#chip0.avx,#chip1.avx,.scores.ust .chip.avx{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"av nm nm" "lv lv sc";column-gap:4px}
+.chip.avx .bavx{grid-area:av;align-self:center;margin:0}
+.chip.avx .bavx .bav,.chip.avx .bavx img,.chip.avx .bavx svg{width:18px;height:18px}
+#chip0.avx::before,#chip1.avx::before{grid-area:av;align-self:center;width:18px;height:18px}
+
 /* ---------- 2. Üst şerit: Kurallar, Profil, Yeni oyun, Hediye = 3B şerit ---------- */
 .top .lnk.tl{position:relative;background:linear-gradient(180deg,#5a3b4c 0%,#3d2533 55%,#2c1824 100%);color:#fbeedd;border:1px solid #7a5468;
   border-radius:11px;box-shadow:0 3px 0 #1a0d14,0 5px 10px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.22);text-shadow:0 1px 1px rgba(0,0,0,.55);
@@ -171,19 +168,6 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
 #sheet .vitrin{border-radius:16px;box-shadow:0 4px 0 rgba(0,0,0,.35),0 10px 22px rgba(0,0,0,.3);outline:1px solid rgba(240,200,110,.55);outline-offset:-1px}
 #sheet .vitrin .vt b{font-size:17px;text-shadow:0 2px 4px #000}
 
-/* Vitrin kartında yazı düğmelerin yanında sıkışmasın: yazı üstte tam satır, düğmeler altta */
-#sheet .vitrin{flex-wrap:wrap;align-content:flex-end;row-gap:8px}
-#sheet .vitrin .vt{flex:1 1 100%}
-/* Yatık ekranda Kurallar, Profil, Yeni oyun yazıyla; Mağaza adı görünür (Hapis'teki gibi; kullanıcı, 28 Kasım 2026: "yazı ile de yazsın") */
-@media (min-aspect-ratio:4/3) and (min-width:540px){
-  .top .lnk.tl,.top.t-ico .lnk.tl{flex-direction:row;padding:6px 10px;min-height:34px;min-width:0}
-  .top .lnk.tl svg,.top.t-ico .lnk.tl svg{display:none}
-  .top .lnk.tl span,.top.t-ico .lnk.tl span{display:inline!important;font-size:13px;font-weight:700;white-space:nowrap}
-  .top .giftb span,.top.t-gift .giftb span{display:inline!important}
-  .top #bShop.purse .pl{display:inline!important}
-}
-#sheet .bal{align-self:flex-start}   /* bakiye rozeti içeriği kadar geniş */
-
 /* ---------- 7. Oyun Ağı vitrini: "Kardeş oyunları oyna, inci kazan" (Öne çıkan ve Keşfet'in en üstü, 29 Kasım 2026) ---------- */
 #sheet .agvit{flex:none;position:relative;overflow:hidden;margin:2px 0 14px;padding:14px 14px 12px;border-radius:16px;color:#fff8ea;
   background:radial-gradient(120% 140% at 0% 0%,#3a6ad0 0%,rgba(58,106,208,0) 55%),radial-gradient(120% 140% at 100% 100%,#b23a7a 0%,rgba(178,58,122,0) 55%),linear-gradient(135deg,#1c2350 0%,#2b1a48 100%);
@@ -207,60 +191,28 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
 #sheet .agvit .agv-btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--g3-gold4)}
 @media (prefers-reduced-motion:reduce){#sheet .agvit::after,#sheet .agvit .agv-rozet{animation:none}}
 
-/* ---------- 8. Kullanıcı düzeni (masalar 9 · 29 Kasım 2026): bütün masa oyunlarında, dikey ekranın her eninde ----------
-   Kullanıcı kararı: "Barları daralt, menüyü ve oyun ismini ortadaki boşluğa yerleştir; isim ve avatarın olduğu yerde seviye yazsın;
-   alttaki düğmeleri enlerinde biraz daralt, dokunmayı engellemeyecek kadar." ve "Profil, mağaza ve kurallar yazı ile de yazsın;
-   çok küçük kalmışlar; ortadaki boşluğa dağılsınlar." Bundan sonra bütün masa oyunlarında düzen budur.
-   - Üstte tek satır: dar oyuncu kutusu | oyunun adı ve menü | dar oyuncu kutusu. Geniş dikey ekranlarda da (katlanır telefon, tablet) aynı.
-   - Oyuncu kutusu: avatar, onun yanında seviye, puan. İsim yazısı gizlenir (taş rengi noktası avatarın köşesinde kalır).
-   - Orta: üst sırada oyunun adı ve Hediye; alt sırada Kurallar, Profil, Yeni oyun ve Mağaza simgeli ve yazılı, boşluğa eşit dağılır.
-     Mağaza düğmesi bakiyeyi yazının altında gösterir.
-   - Alt düğmeler biraz daralır; dokunma alanı 44 px'in altına inmez. */
-@media (orientation:portrait){
-  body .app{display:grid;grid-template-columns:clamp(68px,18vw,180px) minmax(0,1fr) clamp(68px,18vw,180px);grid-template-rows:auto minmax(0,1fr) auto auto auto auto auto;column-gap:6px;row-gap:5px}
-  body .scores{display:contents}
-  body #chip0{grid-column:1;grid-row:1} body .top{grid-column:2;grid-row:1} body #chip1{grid-column:3;grid-row:1}
-  body .mid{display:none}
-  body .stage{grid-column:1/-1;grid-row:2} body .extra{grid-column:1/-1;grid-row:3} body .timer{grid-column:1/-1;grid-row:4}
-  body .srow{grid-column:1/-1;grid-row:5} body .actions{grid-column:1/-1;grid-row:6} body .adband{grid-column:1/-1;grid-row:7}
-  /* oyuncu kutusu: avatar + seviye + puan */
-  body .chip{position:relative;display:grid;grid-template-columns:auto auto minmax(0,1fr);grid-template-rows:auto auto;align-items:center;column-gap:4px;row-gap:3px;padding:6px 7px 5px;align-self:stretch;align-content:center}
-  body .chip .bavx{grid-column:1;grid-row:1;align-self:center;margin:0}
-  body .chip .bavx .bav,body .chip .bavx img,body .chip .bavx svg{width:clamp(28px,6vw,46px);height:clamp(28px,6vw,46px)}
-  body .chip .nm{position:static;grid-column:2;grid-row:1;align-self:center;display:flex;font-size:0!important;color:transparent;overflow:visible;max-height:none;gap:0}
-  body .chip .nm::before{position:static;width:10px;height:10px}   /* taş rengi noktası avatarın yanında; isim yazısı gizli */
-  body .chip .lv{display:block!important;grid-column:1/-1;grid-row:2;align-self:end;text-align:center;font-size:clamp(10.5px,2.6vw,17px);line-height:1.1;letter-spacing:-.01em;padding:0;white-space:nowrap;overflow:hidden;text-overflow:clip}
-  body .chip .lv:empty{display:none!important}
-  body .chip .sc{grid-column:3;grid-row:1;align-self:center;text-align:end;font-size:clamp(20px,4.6vw,32px);line-height:1}
-  /* orta: ad ve Hediye üstte, yazılı menü altta */
-  body .top{display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;align-self:stretch;max-width:none;min-width:0;column-gap:clamp(3px,1.2vw,12px);row-gap:clamp(3px,.8vw,8px);padding:0}
-  body .top .sp{display:none}
-  body .top .mark,body .top.t-mark .mark,body .top.tight .mark{display:flex;order:0;flex:0 1 auto;min-width:0;align-items:center;gap:6px;font-size:clamp(13px,3vw,24px);letter-spacing:.08em}
-  body .top .mark span{display:inline!important}
-  body .top .mark svg{display:block;width:clamp(14px,3vw,24px);height:clamp(13px,2.8vw,22px)}
-  body .top .giftb,body .top.t-gift .giftb{order:1;flex:0 0 auto;align-self:center;min-height:30px;padding:3px 8px}
-  body .top .giftb span,body .top.t-gift .giftb span{display:none!important}
-  body .top .kir{display:block!important;order:2;flex-basis:100%;height:0}
-  body .top .lnk.tl,body .top.t-ico .lnk.tl,body .top.tighter .lnk.tl,body .top #bShop.purse{order:3;flex:1 1 0;min-width:0;max-width:150px;min-height:clamp(52px,11vw,84px);
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 2px;text-decoration:none;align-self:stretch}
-  body .top #bShop.purse{order:4;border-radius:11px;font-size:clamp(9.5px,2.2vw,14px)}
-  body .top .lnk.tl svg,body .top.t-ico .lnk.tl svg,body .top.tighter .lnk.tl svg,body .top #bShop.purse .bag{display:block!important;width:clamp(19px,4.6vw,30px);height:clamp(19px,4.6vw,30px)}
-  body .top .lnk.tl span,body .top.t-ico .lnk.tl span,body .top.tighter .lnk.tl span,body .top #bShop.purse .pl{display:block!important;-webkit-line-clamp:unset;max-width:100%;white-space:normal;overflow-wrap:normal;word-break:keep-all;overflow:hidden;text-align:center;
-    font-size:clamp(12px,3vw,18px);font-weight:800;line-height:1.08;letter-spacing:-.03em}
-  /* Mağaza: çanta, "Mağaza" yazısı, altında bakiye */
-  body .top #bShop.purse{flex-wrap:wrap;flex-direction:row;align-content:center;column-gap:2px;row-gap:1px}
-  body .top #bShop.purse .bag,body .top #bShop.purse .pl{flex:0 0 100%;margin:0 auto}
-  body .top #bShop.purse .bag{width:clamp(17px,4vw,28px);height:clamp(17px,4vw,28px)}
-  body .top #bShop.purse i.akce,body .top #bShop.purse i.inci{width:clamp(9px,2.2vw,15px);height:clamp(9px,2.2vw,15px)}
-  body .top #bShop.purse #akceN,body .top #bShop.purse #inciN{font-size:clamp(9px,2.2vw,15px);line-height:1;letter-spacing:-.03em}
-  body .top #bShop.purse{column-gap:1px;padding-inline:1px}
-  /* alt düğmeler: biraz dar, ortada */
-  body .actions{width:min(90%,620px);margin-inline:auto;gap:clamp(6px,1.6vw,14px)}
-  body .actions .btn.tab{min-height:44px}
+/* ---------- Masa oyunlarına özel ---------- */
+/* Üst menü düğmeleri artık kendi zeminiyle çizilir (kit.css, Gulbaha v94): görselli zeminde yazıları açık renge çeviren kural bu düğmelere uygulanmaz. */
+/* Mağaza daha okunur (Gulbaha v92): sekme düğmeleri biraz büyük ve koyu yazılı; yan tutulan telefonda sekmeler yana kayan tek satıra iner, ürünlere yer kalır. */
+.ctabs button{font-size:13.5px;min-height:42px;color:var(--ink)}
+.ctabs button.on{color:var(--on-accent,#fff)}
+.shop .it .tx b{line-height:1.25}
+.shop .it .tx small{line-height:1.35}
+@media (orientation:landscape) and (max-height:500px){
+  .ov{padding:6px 0 0}
+  .sheet{max-width:min(860px,96vw);padding:10px 16px calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .sheet h2{font-size:18px}
+  .dtabs{margin:0 0 4px}.dtabs button{min-height:34px}
+  .ctabs{top:-10px;display:flex;flex-shrink:0;overflow-x:auto;overflow-y:hidden;gap:6px;margin:0 -2px 6px;padding:6px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ctabs::-webkit-scrollbar{display:none}
+  .ctabs button{flex:0 0 auto;min-height:38px;padding:6px 14px;white-space:nowrap}
+  .ctabs button br{display:none}
+  .foot{padding:6px 0 calc(8px + env(safe-area-inset-bottom));bottom:calc(-8px - env(safe-area-inset-bottom));margin-bottom:calc(-8px - env(safe-area-inset-bottom))}
+  .foot .btn{min-height:40px}
 }
-@media (orientation:portrait) and (max-width:360px){
-  body .app{grid-template-columns:64px minmax(0,1fr) 64px;column-gap:4px}
-  body .top .lnk.tl span,body .top #bShop.purse .pl{font-size:11px}
-  body .chip .lv{font-size:9.5px}
-  body .top .mark span{letter-spacing:.04em}
+#sheet .bal{align-self:flex-start}   /* bakiye rozeti içeriği kadar geniş */
+/* Alt düğmeler (kullanıcı, 29 Kasım 2026: "alttaki düğmeleri enlerinde biraz daralt, dokunmayı engellemeyecek kadar"): biraz dar, ortada; dokunma alanı 44 px'in altına inmez. */
+@media (orientation:portrait){
+  .actions{width:min(90%,620px);margin-inline:auto;gap:clamp(6px,1.6vw,14px)}
+  .actions .btn.tab{min-height:44px}
 }

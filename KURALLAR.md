@@ -53,12 +53,14 @@ Bir oyunun kendi kopyası ortak sürümden ayrılmışsa ve hemen birleştirilem
 
 Bütün Alpaybora oyunlarının listesi tek yerdedir: `js/alpaybora-network.js` (OYUNLAR) ve `moduller/ag/dosyalar/ag_yerel.py` (OYUNLAR, GIZLI). İkisi aynı olmalıdır; `test/kur-test.js` bunu denetler. Tavla oyunları (Gulbaha, Hapis, Ters Tavla) aynı dosyayı kendi depolarında taşır: katalog değişince onlara da işlenmelidir.
 
-## Düzen (kullanıcı kararı, 29 Kasım 2026)
+## Düzen (kullanıcı kararı, 30 Kasım 2026: "üst menü barlarını tavla oyunlarındaki düzene al")
 
-Bütün masa oyunlarında oyun ekranı şu düzendedir; yeni masa oyunu da böyle açılır. Kaynak: `moduller/duzen/dosyalar/ortak-duzen.css` bölüm 8.
+Bütün masa oyunlarında oyun ekranının üst satırı tavla oyunlarındaki düzendedir; yeni masa oyunu da böyle açılır. Kaynak: `moduller/duzen/dosyalar/ortak-duzen.css` (tavlalar `kit/gorunum.css` bölüm 0-3 ile aynı kurallar) ve `masa-duzen.js`.
 
-- Üstte tek satır: dar oyuncu kutusu | ortada oyunun adı ve menü | dar oyuncu kutusu.
-- Oyuncu kutusunda isim yazmaz; avatar, taş rengi ve puanın yanında **seviye** yazar.
-- Kurallar, Profil, Yeni oyun ve Mağaza simgeyle **ve yazıyla**, okunur büyüklükte, ortadaki boşluğa eşit dağılır. Hediye oyunun adının yanında.
-- Alt düğmeler ekran eninden biraz dardır, ortadadır; dokunma alanı 44 pikselin altına inmez.
-- Tintema kendi koduyla çalıştığı için aynı düzeni `www/css/app.css` sonundaki "Masa düzeni" bölümünde taşır; düzen değişince oraya da işlenir. Bizingo deposu açılınca `duzen` modülüyle kurulur.
+- Dik ekranda tek üst satır: oyuncu kartı | ortada oyunun adı ve altın Mağaza düğmesi (bakiyeyle) | oyuncu kartı.
+- Oyuncu kartında avatar ve **isim** üstte, **seviye** ve puan altta yazar.
+- Kurallar, Profil ve Yeni oyun simgeyle **ve yazıyla** 3B şerit olarak ortadaki sütunun ikinci sırasında durur; Hediye yanlarında.
+- Alt düğmeler ekran eninden biraz dardır (%90), ortadadır; dokunma alanı 44 pikselin altına inmez (29 Kasım kararı).
+- Tavlalarda üst satır değişirse buraya da işlenir; `node test/duzen-test.js` ayrışmayı gösterir.
+- Tintema kendi koduyla çalıştığı için aynı düzeni `www/css/app.css` sonundaki "Masa düzeni" bölümünde taşır; düzen değişince oraya da işlenir.
+- 29 Kasım'daki ilk düzen (dar kutu, isim yok, büyük yazılı dört düğme) bu kararla kalktı.
