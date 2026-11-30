@@ -57,9 +57,9 @@ Bütün Alpaybora oyunlarının listesi tek yerdedir: `js/alpaybora-network.js` 
 
 Bütün masa oyunlarında oyun ekranının üst satırı tavla oyunlarındaki düzendedir; yeni masa oyunu da böyle açılır. Kaynak: `moduller/duzen/dosyalar/ortak-duzen.css` (tavlalar `kit/gorunum.css` bölüm 0-3 ile aynı kurallar) ve `masa-duzen.js`.
 
-- Dik ekranda tek üst satır: oyuncu kartı | ortada oyunun adı ve altın Mağaza düğmesi (bakiyeyle) | oyuncu kartı.
+- Dik ekranda tek hat (30 Kasım 2026 kararı): üstte ince bir satırda oyunun adı; altında oyuncu kartı | Kurallar (yarım boy, yalnız simge) · Profil · Yeni oyun · altın Mağaza · Hediye | oyuncu kartı, hepsi aynı hatta. Bakiye bu satırda yazmaz; Yeni oyun penceresinde ve mağazada yazar.
 - Oyuncu kartında avatar ve **isim** üstte, **seviye** ve puan altta yazar.
-- Kurallar, Profil ve Yeni oyun simgeyle **ve yazıyla** 3B şerit olarak ortadaki sütunun ikinci sırasında durur; Hediye yanlarında.
+- Profil, Yeni oyun ve Mağaza simgeyle **ve yazıyla** 3B şerit olarak durur. Pencerelerdeki bakiye rozeti her temada koyu yazılıdır.
 - Alt düğmeler ekran eninden biraz dardır (%90), ortadadır; dokunma alanı 44 pikselin altına inmez (29 Kasım kararı).
 - Tavlalarda üst satır değişirse buraya da işlenir; `node test/duzen-test.js` ayrışmayı gösterir.
 - Tintema kendi koduyla çalıştığı için aynı düzeni `www/css/app.css` sonundaki "Masa düzeni" bölümünde taşır; düzen değişince oraya da işlenir.

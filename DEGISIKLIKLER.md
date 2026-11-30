@@ -1,5 +1,9 @@
 # Değişiklikler
 
+## 15 (30 Kasım 2026)
+- duzen: dik telefonda tek hat: oyuncu kartları, Kurallar (yarım boy, yalnız simge), Profil, Yeni oyun, Mağaza (simge + yazı), Hediye aynı hatta; oyun adı üstte ince satır. Bakiye üst satırdan kalktı (Yeni oyun penceresinde ve mağazada).
+- duzen: Yeni oyun penceresindeki bakiye rozeti her temada koyu yazılı (açık zemin üstünde açık yazı okunmuyordu).
+
 ## 14 · 30 Kasım 2026
 
 Kullanıcı kararı: "Üst menü barlarını tavla oyunlarındaki düzene al."

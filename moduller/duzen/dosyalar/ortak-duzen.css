@@ -78,6 +78,31 @@
 .scores.ust .top .lnk.tl span{font-size:10px;letter-spacing:-.01em}
 .scores.ust .top .giftb{padding:2px 5px}
 
+/* Tek hat (kullanıcı, 30 Kasım 2026: "kurallar kısmını yarı yarıya küçült; mağaza düğmesini profil ve yeni oyunun yanına koy;
+   Alpaybora ve yapay zekayı da onlarla aynı hatta getir"): oyun adı en üstte ince bir satır; altında oyuncu kartları ve
+   Kurallar (yarım), Profil, Yeni oyun, Mağaza, Hediye tek hatta. Bakiye Yeni oyun penceresinde ve mağazada görünür. */
+.scores.ust{align-items:end}
+.scores.ust .chip,#chip0,#chip1{align-self:end}
+.scores.ust .top{flex-wrap:wrap;justify-content:center;align-items:stretch;column-gap:3px;row-gap:2px}
+.scores.ust .top .mark{order:0;flex:0 0 100%;justify-content:center;font-size:11px;line-height:1.1;margin:0}
+.scores.ust .top .kir{display:none!important}
+.scores.ust .top .lnk.tl{order:3;flex:1 1 0}
+.scores.ust .top #bRules{flex:.5 1 0;min-width:24px}
+.scores.ust .top #bRules span{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.scores.ust .top #bRules svg{width:17px;height:17px}
+.scores.ust .top #bShop.purse{order:4;flex:1.1 1 0;min-width:0;margin:0;flex-direction:column;justify-content:center;align-items:center;gap:1px;padding:2px 3px;min-height:38px;border-radius:11px}
+.scores.ust .top #bShop.purse .bag{display:block!important;width:20px;height:20px}
+.scores.ust .top #bShop.purse .pl{display:block!important;font-size:10px;line-height:1.1;letter-spacing:0;font-weight:800}
+.scores.ust .top #bShop.purse>i.akce,.scores.ust .top #bShop.purse>i.inci,.scores.ust .top #bShop.purse #akceN,.scores.ust .top #bShop.purse #inciN{display:none}
+.scores.ust .top .giftb{order:5;flex:0 0 auto;align-self:stretch;min-height:38px;padding:2px 5px}
+.scores.ust .top .giftb svg{width:18px;height:18px}
+.scores.ust .top .lnk.tl span,.scores.ust .top #bShop.purse .pl{font-size:9.5px!important;letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:clip;max-width:100%}
+.scores.ust .top .lnk.tl span{-webkit-line-clamp:2;white-space:normal}
+.scores.ust .top .lnk.tl,.scores.ust .top #bShop.purse{min-height:40px;max-height:46px}
+.scores.ust>.chip,.scores.ust>#chip0,.scores.ust>#chip1{align-self:end!important;margin-bottom:2px}
+.scores.ust .chip,.scores.ust #chip0,.scores.ust #chip1{width:clamp(74px,22vw,104px)!important}
+@media (max-width:374px){.scores.ust .top{column-gap:2px}.scores.ust .top .giftb{padding:2px 3px}}
+
 /* ---------- 1. Oyuncu kartları (Sen / Yapay zeka): yükseklik yarıya ---------- */
 #chip0,#chip1{align-self:start;height:auto;display:grid;padding-left:5px!important;padding-right:6px!important;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"nm nm" "lv sc";align-items:center;column-gap:6px;row-gap:0;
   padding:2px 8px 2px 6px;min-height:0;border-bottom-width:2px;border-radius:9px;line-height:1.05}
@@ -211,6 +236,8 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
   .foot .btn{min-height:40px}
 }
 #sheet .bal{align-self:flex-start}   /* bakiye rozeti içeriği kadar geniş */
+/* Bakiye rozeti her temada okunur: açık zemin üstünde koyu yazı (kullanıcı, 30 Kasım 2026: "okunmuyor; yazı ve zemin renkleri çok yakın") */
+#sheet .bal,#sheet .bal span{color:#2b1c05!important;text-shadow:none}
 /* Alt düğmeler (kullanıcı, 29 Kasım 2026: "alttaki düğmeleri enlerinde biraz daralt, dokunmayı engellemeyecek kadar"): biraz dar, ortada; dokunma alanı 44 px'in altına inmez. */
 @media (orientation:portrait){
   .actions{width:min(90%,620px);margin-inline:auto;gap:clamp(6px,1.6vw,14px)}
