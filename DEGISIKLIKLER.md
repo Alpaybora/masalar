@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 21 (30 Kasım 2026)
+- Yeni masa oyunu: **Komikan** (puma ve köpekler; Mapuche av oyunu, Adugo tahtasıyla). `oyunlar.json` içine yazıldı; beş modül de kurulu (ag, cekirdek, duzen, seramik, takim). Deposu henüz açılmadı.
+- ag: Komikan Oyun Ağı kataloğunda, Bizingo gibi `gizli` (kendi kopyası çalışır, öteki oyunların listesinde ve yerel sorgularında görünmez). Kardeş oyun bilgisi `d_komikan`, `b_komikan` (TR ve EN). Tavlalar deposundaki katalog kopyasına da işlenmeli.
+- cekirdek: Figtree yazı tipleri (8 dosya, `fonts/`) modüle girdi; önce oyunlarda elle duruyordu, yeni oyunda eksik kalıp 404 veriyordu. İzkapan'daki kopyalar bayt bayt aynı.
+- test/kur-test.js: kopya depoya `fonts/` da alınır.
+
 ## 20 (30 Kasım 2026)
 - duzen (Sahne): yatık telefonda 3B/Görsel tahta ekran yüksekliğine sığar; tahtanın altındaki ikinci fon (sahne plakası, gölge, çerçeve) yok; bütün tahtalarda 3B hava: sıcak ışık nefes alır, havada toz (masa-duzen.js #stage'e .hava katmanını ekler), 3B ve Görsel tahtanın altında yere düşen gölge; Görsel tahtada resmin kare kenarları zemine erir. Önce İzkapan v67-v69'da denendi.
 

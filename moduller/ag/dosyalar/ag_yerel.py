@@ -5,8 +5,8 @@
 # Bu dosya ortak depodan gelir (github.com/Alpaybora/masalar, modül: ag); oyunun içinde düzenlenmez.
 # Tekrar çalıştırılırsa bir şey değiştirmez. Katalog kit/alpaybora-network.js içindeki OYUNLAR ile aynı olmalı.
 import os, re, sys
-OYUNLAR = {'tintema': 'com.cintemani.cintemani', 'izkapan': 'com.izkapan.izkapan', 'gulbaha': 'com.alpaybora.gulbaha', 'terstavla': 'com.alpaybora.terstavla', 'hapis': 'com.alpaybora.hapis', 'bizingo': 'com.bizingo.bizingo'}
-GIZLI = {'bizingo'}   # katalogda kayıtlı ama öteki oyunların sorgu listesine girmeyen oyunlar (alpaybora-network.js içindeki gizli: true ile aynı olmalı)
+OYUNLAR = {'tintema': 'com.cintemani.cintemani', 'izkapan': 'com.izkapan.izkapan', 'gulbaha': 'com.alpaybora.gulbaha', 'terstavla': 'com.alpaybora.terstavla', 'hapis': 'com.alpaybora.hapis', 'bizingo': 'com.bizingo.bizingo', 'komikan': 'com.alpaybora.komikan'}
+GIZLI = {'bizingo', 'komikan'}   # katalogda kayıtlı ama öteki oyunların sorgu listesine girmeyen oyunlar (alpaybora-network.js içindeki gizli: true ile aynı olmalı)
 BU = sys.argv[1]; R = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 assert BU in OYUNLAR, BU
 DIGER = [k for k in OYUNLAR if k != BU and k not in GIZLI]

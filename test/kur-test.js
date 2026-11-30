@@ -7,7 +7,7 @@ const KOK = path.join(__dirname, '..'), T = fs.mkdtempSync(path.join(os.tmpdir()
 const bak = (ok, ad, ek) => { if (!ok) kotu++; console.log((ok ? 'tamam  ' : 'SORUN  ') + ad + (ek ? ' · ' + ek : '')); };
 const kopya = (a, b) => cp.execSync('cp -r "' + a + '" "' + b + '"');
 // Ortak deponun kopyası (sürüm ilerletme denemesi için) ve boş bir oyun
-const depo = path.join(T, 'masalar'); fs.mkdirSync(depo); ['kur.js', 'SURUM', 'oyunlar.json', 'moduller', 'js'].forEach(f => kopya(path.join(KOK, f), path.join(depo, f)));
+const depo = path.join(T, 'masalar'); fs.mkdirSync(depo); ['kur.js', 'SURUM', 'oyunlar.json', 'moduller', 'js', 'fonts'].forEach(f => kopya(path.join(KOK, f), path.join(depo, f)));
 const oyun = path.join(T, 'deneme'); fs.mkdirSync(oyun);
 const calis = a => { try { return { kod: 0, cikti: cp.execSync('node "' + path.join(depo, 'kur.js') + '" ' + a, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) }; } catch (e) { return { kod: e.status, cikti: String(e.stdout || '') + String(e.stderr || '') }; } };
 const ayar = m => fs.writeFileSync(path.join(oyun, 'masalar.json'), JSON.stringify({ oyun: 'izkapan', yollar: { kit: 'kit', oyun: 'game', araclar: 'tools' }, moduller: m }));

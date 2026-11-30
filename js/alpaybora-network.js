@@ -33,6 +33,7 @@
     { id: 'hapis', ad: 'Hapis', paket: 'com.alpaybora.hapis', ikon: '⛓', renk: '#7a3550', yayin: { android: false, ios: false }, ios: null },
     // gizli: oyun kataloğa kayıtlıdır (kendi kopyası çalışsın diye) ama öteki oyunların listesinde ve yerel sorgularında görünmez. Paket kimliği kesinleşip oyun yayına yaklaşınca kaldırılır.
     { id: 'bizingo', ad: 'Bizingo', paket: 'com.bizingo.bizingo', ikon: '▲', renk: '#1e4442', yayin: { android: false, ios: false }, ios: null, gizli: true },
+    { id: 'komikan', ad: 'Komikan', paket: 'com.alpaybora.komikan', ikon: '◆', renk: '#b3261e', yayin: { android: false, ios: false }, ios: null, gizli: true },
   ];
   const sema = id => 'alpaybora-' + id;
 
@@ -92,7 +93,7 @@
   };
   T['sr-ME'] = T.cnr;
   const ANAHTAR = ['baslik', 'alt', 'indir', 'ac', 'yakinda', 'ilk', 'alindi', 'gorev', 'tamam', 'hatir', 'kesfet', 'kazanc', 'kapat', 'd_tintema', 'd_izkapan', 'd_gulbaha', 'd_terstavla', 'd_hapis', 'buyuk', 'buyukTamam', 'don', 'geri', 'd_bizingo',
-    'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo'];
+    'bilgi', 'oku', 'okuOdul', 'bilgiNot', 'okundu', 'b_tintema', 'b_izkapan', 'b_gulbaha', 'b_terstavla', 'b_hapis', 'b_bizingo', 'd_komikan', 'b_komikan'];
   // Son 4 anahtar şimdilik yalnız tr ve en'dedir; öteki diller İngilizceye düşer (dil kuralı: tam çeviri en sona).
   T.tr.push('Büyük görev: ağdan gittiğin oyunda bir maç bitir (+{0})', 'Büyük görev tamamlandı', '{0} görevi tamam! Dön ve +{1} inci ödülünü al.', 'Ödülü al');
   T.en.push('Big task: finish a match in the game you visited (+{0})', 'Big task complete', '{0} task done! Go back and claim your +{1} pearls.', 'Claim reward');
@@ -112,6 +113,9 @@
     'The backgammon you know, turned around: the checkers race the other way. You will have to rethink your usual moves.',
     'Backgammon with pinning. Land on a lone enemy checker to pin it; it cannot move until you leave.',
     'A strategy game on a board of triangles. Capture a stone by surrounding it on three sides.');
+  // d_komikan, b_komikan: yalnız tr ve en; öteki diller İngilizceye düşer.
+  T.tr.push('Puma köpekleri avlar', 'And dağlarının kadim av oyunu. Bir yanda tek puma, öbür yanda bir köpek sürüsü: puma atlayarak köpek yakalar, köpekler onu kıstırmaya çalışır.');
+  T.en.push('The puma hunts the dogs', 'An ancient hunt game of the Andes. One puma against a pack of dogs: the puma captures by jumping, the dogs try to corner it.');
   function dil() {
     let l = (typeof I18N !== 'undefined' && I18N && I18N.lang) || (typeof document !== 'undefined' && document.documentElement.lang) || 'tr';
     if (T[l]) return l; l = String(l).split('-')[0]; return T[l] ? l : 'en';
