@@ -299,8 +299,7 @@ body.calm .top #bShop.purse,body.calm .top #bShop.purse::after{animation:none}
 #stage>.hava{position:absolute;inset:0;pointer-events:none;z-index:3;-webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 50%,#000 55%,transparent 100%)}
 #stage>.hava::before,#stage>.hava::after{content:'';display:block;position:absolute;pointer-events:none}
 /* Sıcak ışık: resimdeki ışığın geldiği sol üstten, yavaş nefes alan bir parıltı */
-#stage>.hava::after{inset:0;background:radial-gradient(ellipse 55% 45% at 22% 14%,rgba(255,196,120,.30),rgba(255,170,90,.10) 45%,transparent 70%),
-  radial-gradient(ellipse 80% 40% at 50% 100%,rgba(0,0,0,.35),transparent 70%);mix-blend-mode:screen;animation:b25isik 5.5s ease-in-out infinite}
+#stage>.hava::after{inset:0;background:radial-gradient(ellipse 55% 45% at 22% 14%,rgba(255,196,120,.30),rgba(255,170,90,.10) 45%,transparent 70%);mix-blend-mode:screen;animation:b25isik 5.5s ease-in-out infinite}
 /* Toz: ışık huzmesinde süzülen ince parçacıklar */
 #stage>.hava::before{inset:4% 8%;opacity:.75;
   background-image:radial-gradient(1.6px 1.6px at 12% 22%,rgba(255,226,170,.95),transparent),radial-gradient(1.2px 1.2px at 28% 64%,rgba(255,236,190,.8),transparent),

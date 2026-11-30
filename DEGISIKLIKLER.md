@@ -1,5 +1,8 @@
 # Değişiklikler
 
+## 24 (30 Kasım 2026)
+- duzen (Sahne): 3B hava katmanının ışığından alttaki koyu leke kaldırıldı (açık zeminde 2B tahtanın altında gri leke gibi görünüyordu).
+
 ## 23 (30 Kasım 2026)
 - Diller: ortak depodan Türkçe ve İngilizce dışındaki bütün dil dosyaları kaldırıldı (çekirdek `lang/` 47 dosya, örnek uygulamanın `lang/` 48 dosyası). `LANG_LIST` yalnız TR ve EN; öteki satırlar `LANG_SONRA`da bekler. Cihaz dili başka bir dilse oyun İngilizce açılır. Oyunlarda eski `kit/lang/<kod>.js` dosyaları kur.js'ten sonra elle silinir (İzkapan'da silindi).
 
