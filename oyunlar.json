@@ -2,8 +2,8 @@
  "not": "Masa oyunlarının kaydı. klasor: depoların yan yana indirildiği üst klasördeki ad (kur.js --hepsi bunu kullanır). Yeni masa oyunu buraya eklenir.",
  "oyunlar": [
   { "id": "tintema", "ad": "Tintema", "depo": "github.com/Alpaybora/Tintema", "klasor": "tintema", "cekirdek": "kendi kodu (www/js/app.js); kit kullanmaz", "moduller": ["ag"] },
-  { "id": "izkapan", "ad": "İzkapan", "depo": "github.com/Alpaybora/izkapan", "klasor": "izkapan", "cekirdek": "kit (kökte)", "moduller": ["ag", "cekirdek", "duzen", "seramik", "takim"] },
-  { "id": "bizingo", "ad": "Bizingo", "depo": "github.com/Alpaybora/bizingo", "klasor": "bizingo", "cekirdek": "kit (www/kit)", "moduller": ["ag", "cekirdek", "duzen", "seramik", "takim"] },
-  { "id": "komikan", "ad": "Komikan", "depo": "github.com/Alpaybora/komikanadugo", "klasor": "komikanadugo", "cekirdek": "kit (kökte)", "moduller": ["ag", "cekirdek", "duzen", "seramik", "takim"] }
+  { "id": "izkapan", "ad": "İzkapan", "depo": "github.com/Alpaybora/izkapan", "klasor": "izkapan", "cekirdek": "kit (kökte)", "moduller": ["ag", "cekirdek", "duzen", "renk-tas", "seramik", "takim"] },
+  { "id": "bizingo", "ad": "Bizingo", "depo": "github.com/Alpaybora/bizingo", "klasor": "bizingo", "cekirdek": "kit (www/kit)", "moduller": ["ag", "cekirdek", "duzen", "renk-tas", "seramik", "takim"] },
+  { "id": "komikan", "ad": "Komikan", "depo": "github.com/Alpaybora/komikanadugo", "klasor": "komikanadugo", "cekirdek": "kit (kökte)", "moduller": ["ag", "cekirdek", "duzen", "renk-tas", "seramik", "takim"] }
  ]
 }

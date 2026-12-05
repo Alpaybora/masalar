@@ -1,5 +1,11 @@
 # Değişiklikler
 
+## 25
+
+- Yeni modül **renk-tas**: 12 renk takımı (24 taş) gerçek 3B model. Her takımın bir yüzü renk, karşısı beyaz. Renkler ΔE kuralıyla seçildi: beyazdan en az 40, takımlar birbirinden en az 22.
+- Model paketleri sıkıştırılmaz. Denendi: quantize + EXT_meshopt_compression ile paket 54 KB'a iniyor ama oyunların 3B katmanı modelin parçalarını tek geometride birleştirirken düğüm dönüşümlerini yok sayıyor; quantize ölçeği düğüme yazdığı için taş üstten kare ve çapraz çizgili çiziliyor. Sıkıştırmasız 148 KB ve doğru.
+- Bizingo bu modülü kullanıyor (`oyunlar.json`).
+
 ## 24 (30 Kasım 2026)
 - duzen (Sahne): 3B hava katmanının ışığından alttaki koyu leke kaldırıldı (açık zeminde 2B tahtanın altında gri leke gibi görünüyordu).
 

@@ -1,0 +1,110 @@
+{
+ "aciklama": "Renk takımları: 12 takım (24 taş) gerçek 3B disk. Her takımın bir yüzü renk, karşısı beyaz (#F4F2EC); takımı halkanın metali ve ortadaki süs taşının rengi ayırır. Renkler ΔE kuralıyla seçildi: beyazdan en az 40 (ölçülen en küçük 59,7), takımlar birbirinden en az 22 (ölçülen en küçük 23,7). Üstten görsel 256 px WebP, model paketi glTF 2.0 (gömülü, sıkıştırmasız).",
+ "dosyalar": [
+  {
+   "kaynak": "renk1.json",
+   "hedef": "{oyun}/glb/renk1.json"
+  },
+  {
+   "kaynak": "renk2.json",
+   "hedef": "{oyun}/glb/renk2.json"
+  },
+  {
+   "kaynak": "img/yakut.webp",
+   "hedef": "{oyun}/img/renk-tas/yakut.webp"
+  },
+  {
+   "kaynak": "img/yakut_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/yakut_ak.webp"
+  },
+  {
+   "kaynak": "img/kehribar.webp",
+   "hedef": "{oyun}/img/renk-tas/kehribar.webp"
+  },
+  {
+   "kaynak": "img/kehribar_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/kehribar_ak.webp"
+  },
+  {
+   "kaynak": "img/hardal.webp",
+   "hedef": "{oyun}/img/renk-tas/hardal.webp"
+  },
+  {
+   "kaynak": "img/hardal_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/hardal_ak.webp"
+  },
+  {
+   "kaynak": "img/yesim.webp",
+   "hedef": "{oyun}/img/renk-tas/yesim.webp"
+  },
+  {
+   "kaynak": "img/yesim_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/yesim_ak.webp"
+  },
+  {
+   "kaynak": "img/camgobegi.webp",
+   "hedef": "{oyun}/img/renk-tas/camgobegi.webp"
+  },
+  {
+   "kaynak": "img/camgobegi_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/camgobegi_ak.webp"
+  },
+  {
+   "kaynak": "img/kobalt.webp",
+   "hedef": "{oyun}/img/renk-tas/kobalt.webp"
+  },
+  {
+   "kaynak": "img/kobalt_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/kobalt_ak.webp"
+  },
+  {
+   "kaynak": "img/lacivert.webp",
+   "hedef": "{oyun}/img/renk-tas/lacivert.webp"
+  },
+  {
+   "kaynak": "img/lacivert_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/lacivert_ak.webp"
+  },
+  {
+   "kaynak": "img/erguvan.webp",
+   "hedef": "{oyun}/img/renk-tas/erguvan.webp"
+  },
+  {
+   "kaynak": "img/erguvan_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/erguvan_ak.webp"
+  },
+  {
+   "kaynak": "img/fusya.webp",
+   "hedef": "{oyun}/img/renk-tas/fusya.webp"
+  },
+  {
+   "kaynak": "img/fusya_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/fusya_ak.webp"
+  },
+  {
+   "kaynak": "img/kahve.webp",
+   "hedef": "{oyun}/img/renk-tas/kahve.webp"
+  },
+  {
+   "kaynak": "img/kahve_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/kahve_ak.webp"
+  },
+  {
+   "kaynak": "img/obsidyen.webp",
+   "hedef": "{oyun}/img/renk-tas/obsidyen.webp"
+  },
+  {
+   "kaynak": "img/obsidyen_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/obsidyen_ak.webp"
+  },
+  {
+   "kaynak": "img/gul.webp",
+   "hedef": "{oyun}/img/renk-tas/gul.webp"
+  },
+  {
+   "kaynak": "img/gul_ak.webp",
+   "hedef": "{oyun}/img/renk-tas/gul_ak.webp"
+  }
+ ],
+ "oyunda": "Taş kataloğuna 12 satır: img 'renk-tas/<ad>_ak' ve 'renk-tas/<ad>' (açık taş önce), glb 'game/glb/renk1.json#<ad>' (1-6) ya da renk2.json (7-12). Model paketleri quantize/meshopt ile SIKIŞTIRILMAZ: oyunların 3B katmanı modelin parçalarını birleştirirken düğüm dönüşümlerini yok sayar, quantize ölçeği düğüme yazdığı için taş bozuk çizilir. Bizingo: grup 'renk3b', fiyat 120, mağazada kendi rafı."
+}
